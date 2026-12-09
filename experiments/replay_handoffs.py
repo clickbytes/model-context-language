@@ -74,6 +74,18 @@ def report(directory, tokenizer):
         raise ValueError("A physical call was counted twice")
     by_id = {cap["id"]: cap for cap in all_caps}
     route_cost = {}
+    coverage = {}
+    for r in source:
+        case = r["case"]
+        enc_cap = parent if case == "base" else by_id["h5-twin-send"]
+        encoder_input = costs.text_size(tokenizer, enc_cap)
+        covered_full = costs.text_size(tokenizer, by_id[f"h5-{case}-R24-full"])
+        covered_compact = costs.text_size(tokenizer, by_id[f"h5-{case}-R24-compact"])
+        saving = covered_full - covered_compact
+        coverage[case] = {"encoder_input": encoder_input, "saving_per_covered_read": saving,
+                          "extra_compact_input_per_uncovered_reactive_read":
+                              costs.text_size(tokenizer, by_id[f"h5-{case}-R42-compact"]),
+                          "minimum_covered_reads_for_strict_text_saving": encoder_input // saving + 1 if saving > 0 else None}
     for name in ("full", "packet_only", "reactive", "schema"):
         encoders = [] if name == "full" else [parent, by_id["h5-twin-send"]]
         readers = [by_id[i] for cell in h5.values() for i in cell["routes"][name]["calls"]]
@@ -97,7 +109,8 @@ def report(directory, tokenizer):
         "H1c_exact": h1c, "H2c": h2, "H2d": h2d, "H3": h3,
         "H3_accounting": two_reader_cost(job, h3, tokenizer),
         "H4_design": design, "H4": h4, "H4_accounting": two_reader_cost(live, h4, tokenizer, dialect_live.ARMS),
-        "H5": h5, "H5_accounting": route_cost, "H6": h6, "H7": h7, "H7_accounting": transfer_cost,
+        "H5": h5, "H5_accounting": route_cost, "H5_break_even": coverage,
+        "H6": h6, "H7": h7, "H7_accounting": transfer_cost,
     }
 
 
