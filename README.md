@@ -2,7 +2,9 @@
 
 **Can one compact metaprompt tell different language models how to perform a task while preserving accuracy and saving context tokens?** MCL is a research project on that question. A candidate is a complete instruction program plus everything the model needs to read it. Its spelling can evolve across generations.
 
-The first offline measurement gives concise English **67 tokens**, English with evidence operators **97**, and MCL with its legend **98**, all under the same reference encoding. The current candidate loses the size comparison. Behavioral accuracy and transfer to other models are open questions. [Measurement and reproduction command](results/m0.md)
+The first offline measurement of a complete metaprompt gives concise English **67 tokens**, English with evidence operators **97**, and MCL with its legend **98** under the same reference encoding. The M0 instruction candidate loses this size comparison. [Measurement and reproduction command](results/m0.md)
+
+**208 real participant calls** explored a separate use: handing a compact state to another agent. A model-designed record with readable labels tied a simple English record on six fresh receiver contexts and saved 28 tokens against JSON across those reads. When a packet omitted a proposed time, only access to evidence retaining that fact could recover it. The experiments include actual corrections, two-reader workflows, conditional source lookup and transfer to theater and print on one model family. [Results, cost figure and offline replay](results/handoff-series.md)
 
 ![L0 program and legend and L1 user payload enter a participant model through separate channels. A scorer checks its L2 output.](docs/figures/context.svg)
 
@@ -48,6 +50,7 @@ The last command prints 12 paired assignments across three instruction arms and 
 | [Candidate texts](candidates/m0/) | Exact instructions sent for English, operators and MCL |
 | [Pilot runner](experiments/m0.py) | Request preparation, token measurement and semantic scoring |
 | [M0 results](results/m0.md) | Measured footprint, scope and generation decision |
+| [Handoff studies](results/handoff-series.md) | First-attempt records, model-authored dialects, source lookup, costs and domain transfer |
 | [Prior evidence](docs/evidence.md) | Findings and limitations from the G1–G15 operator studies |
 | [Operator submodule](vendor/prompt-syntax-operators) | Upstream experiments pinned to commit `5650eac` |
 
