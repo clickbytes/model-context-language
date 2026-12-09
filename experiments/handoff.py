@@ -75,13 +75,13 @@ def valid_answer(answer, key):
     return result == {"time": key[0], "open": key[1]}
 
 
-def verify_call(cap, expected_id, expected_messages):
+def verify_call(cap, expected_id, expected_messages, *, model="gpt-6-luna", effort="xhigh"):
     if cap["id"] != expected_id or cap["messages"] != expected_messages:
         raise ValueError(f"Incorrect message chain at {expected_id}")
     if not cap["error"]:
         expected_wrapper = ("Answer the user directly in English. Use no tools. "
                             "Return only your answer to the task.\n\n" + expected_messages[0]["content"])
-        if (cap["model"] != "gpt-6-luna" or cap["effort"] != "xhigh" or cap["exit_code"] != 0
+        if (cap["model"] != model or cap["effort"] != effort or cap["exit_code"] != 0
                 or cap["wrapper"] != expected_wrapper or not cap["answer"] or not cap["usage"]
                 or "agent_message" not in cap["item_types"]
                 or set(cap["item_types"]) - {"agent_message", "reasoning"}):

@@ -94,13 +94,13 @@ def schedule(panel):
     return rows
 
 
-def collect(panel, path, assignments=None, series=None):
+def collect(panel, path, assignments=None, series=None, client_factory=handoff.make_client):
     rows = schedule(panel) if assignments is None else assignments
     raw = handoff.ROOT / ".runs" / path.stem
     if raw.exists() or path.exists():
         raise FileExistsError("Choose a fresh archive for a new run")
     raw.mkdir(parents=True)
-    invoke = handoff.make_client(raw, series or "mcl-s3-" + panel)
+    invoke = client_factory(raw, series or "mcl-s3-" + panel)
     pending = iter(rows)
     with path.open("x", encoding="utf-8", newline="\n") as out, ThreadPoolExecutor(4) as pool:
         live = {}
