@@ -3,3 +3,7 @@ experiments/expanded-matrices.json text eol=lf
 results/s[3-7]-*.json text eol=lf
 results/s[3-7]-*.jsonl text eol=lf
 results/permutation-session.json text eol=lf
+results/s8-*.jsonl text eol=lf
+results/s9-*.jsonl text eol=lf
+results/s1[0-9]-*.jsonl text eol=lf
+results/dual-read*.json text eol=lf

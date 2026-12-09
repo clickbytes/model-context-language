@@ -1,4 +1,5 @@
 """S8 first-answer replication and shared two-profile collection for the dual-read studies."""
+
 from concurrent.futures import ThreadPoolExecutor
 import argparse
 import json
@@ -23,14 +24,25 @@ def contract_grid():
         if not r["arm"].startswith("projected_"):
             continue
         system, payload = [m["content"] for m in cap["messages"]]
-        arms = {"reference": system} if r["arm"] == "projected_english" else {
-            "plain": system, "scalar": system.replace("as JSON.", "as a JSON scalar.")}
+        arms = (
+            {"reference": system}
+            if r["arm"] == "projected_english"
+            else {"plain": system, "scalar": system.replace("as JSON.", "as a JSON scalar.")}
+        )
         for arm, prompt in arms.items():
             repeats = 5 if (r["case"], r["field"]) == ("clock-base", "time") else 1
             for rep in range(repeats):
-                rows.append(dict(id=f"s8-{r['case']}-{r['field']}-{arm}-{rep}", arm=arm,
-                                 case=r["case"], field=r["field"], rep=rep, key=r["key"],
-                                 messages=prior.messages(prompt, payload)))
+                rows.append(
+                    dict(
+                        id=f"s8-{r['case']}-{r['field']}-{arm}-{rep}",
+                        arm=arm,
+                        case=r["case"],
+                        field=r["field"],
+                        rep=rep,
+                        key=r["key"],
+                        messages=prior.messages(prompt, payload),
+                    )
+                )
     return rows
 
 
@@ -45,8 +57,15 @@ def profiled(study, profile, rows):
 def collect(study, rows):
     def run(profile):
         client = handoff.make_client if profile == "luna6" else positional_transfer.profile_client
-        prior.collect(f"{study}-{profile}", path(study, profile), assignments=profiled(study, profile, rows),
-                      series=f"mcl-{study}", client_factory=client, workers=3)
+        prior.collect(
+            f"{study}-{profile}",
+            path(study, profile),
+            assignments=profiled(study, profile, rows),
+            series=f"mcl-{study}",
+            client_factory=client,
+            workers=3,
+        )
+
     with ThreadPoolExecutor(2) as pool:
         list(pool.map(run, PROFILES))
 
@@ -80,6 +99,7 @@ if __name__ == "__main__":
         collect("s8", contract_grid())
     else:
         from collections import Counter
+
         for profile in PROFILES:
-            caps = handoff.read(path("s8",profile))
-            print(profile, Counter((r["arm"], g) for r, _, g in replay("s8",profile,contract_grid(),caps)))
+            caps = handoff.read(path("s8", profile))
+            print(profile, Counter((r["arm"], g) for r, _, g in replay("s8", profile, contract_grid(), caps)))
