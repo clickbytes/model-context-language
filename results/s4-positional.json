@@ -1,0 +1,105 @@
+{
+  "physical": {
+    "calls": 64,
+    "missing_usage": 0,
+    "uncached": 275886,
+    "cached": 493440,
+    "output": 3223,
+    "seconds": 309.815
+  },
+  "matrix": {
+    "full_english": {
+      "scheduled": 16,
+      "scores": {
+        "correct": 16
+      },
+      "complete_pairs": 8,
+      "pair_count": 8,
+      "supported": [
+        14,
+        14
+      ],
+      "l0": 976,
+      "app_input": 3108,
+      "app_per_correct": 194.25,
+      "usage": {
+        "calls": 16,
+        "missing_usage": 0,
+        "uncached": 63218,
+        "cached": 130176,
+        "output": 687,
+        "seconds": 73.688
+      }
+    },
+    "full_position": {
+      "scheduled": 16,
+      "scores": {
+        "correct": 14,
+        "wrong": 2
+      },
+      "complete_pairs": 6,
+      "pair_count": 8,
+      "supported": [
+        12,
+        14
+      ],
+      "l0": 432,
+      "app_input": 2564,
+      "app_per_correct": 183.14285714285714,
+      "usage": {
+        "calls": 16,
+        "missing_usage": 0,
+        "uncached": 76764,
+        "cached": 116096,
+        "output": 1056,
+        "seconds": 86.498
+      }
+    },
+    "projected_english": {
+      "scheduled": 16,
+      "scores": {
+        "correct": 16
+      },
+      "complete_pairs": 8,
+      "pair_count": 8,
+      "supported": [
+        14,
+        14
+      ],
+      "l0": 1184,
+      "app_input": 1502,
+      "app_per_correct": 93.875,
+      "usage": {
+        "calls": 16,
+        "missing_usage": 0,
+        "uncached": 64700,
+        "cached": 127104,
+        "output": 638,
+        "seconds": 74.144
+      }
+    },
+    "projected_position": {
+      "scheduled": 16,
+      "scores": {
+        "correct": 16
+      },
+      "complete_pairs": 8,
+      "pair_count": 8,
+      "supported": [
+        14,
+        14
+      ],
+      "l0": 640,
+      "app_input": 958,
+      "app_per_correct": 59.875,
+      "usage": {
+        "calls": 16,
+        "missing_usage": 0,
+        "uncached": 71204,
+        "cached": 120064,
+        "output": 842,
+        "seconds": 75.485
+      }
+    }
+  }
+}

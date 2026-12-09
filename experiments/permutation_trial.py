@@ -137,7 +137,7 @@ def grade(cap, key):
         value = json.loads(cap["answer"])
     except (ValueError, TypeError):
         return "malformed"
-    return "correct" if value == key else "wrong"
+    return "correct" if type(value) is type(key) and value == key else "wrong"
 
 
 def replay(panel, caps):
