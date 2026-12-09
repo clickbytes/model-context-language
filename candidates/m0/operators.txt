@@ -1,0 +1,5 @@
+Legend: [^^(X)] means check material claims against X.
+
+For lot, take its matching row in harbor (stock). [^^(harbor)]
+For lot, take its matching row in quay (demand). [^^(quay)]
+If the two revisions differ, return AUDIT and null delta. Otherwise subtract demand units from stock units and return READY for delta >= 0 or SHORT for delta < 0. Output only a JSON object with decision and delta.

@@ -1,0 +1,37 @@
+# Candidate language and execution boundary
+
+MCL is a textual protocol a model reads in its instruction channel. A complete program supplies every task-specific decision rule and the output contract. The host chooses the candidate version, loads the exact instruction text, and serializes user data separately. The research question is whether a model can carry out that program and whether its encoding earns back the cost of teaching it.
+
+## Version M0
+
+The complete [candidate](../candidates/m0/mcl.txt) contains a legend and a four-line decision procedure plus a default return. The four packets each supply a lot ID and two reports. Each report has exactly one row for that lot. Units are integers. Revision IDs are opaque strings compared for equality. The candidate is defined on these inputs. Behavior for missing rows, duplicate rows and conflicting legends is open for a future version.
+
+| Construct | Meaning in this candidate |
+|---|---|
+| `a,b=harbor[lot],quay[lot]` | Look up one row per report by the packet's lot value. Bind the results in the stated order. |
+| `?g:(v,d)` | Evaluate guard g. If true, emit the pair and stop. Otherwise continue to the next line. |
+| `d=a.units-b.units` | Bind the signed difference. A negative value represents a shortage. |
+| `(READY,d)` | Emit the default pair. The legend specifies its JSON representation. |
+
+For a stock count of 14 and demand of 9 with the same revision, the result is `{"decision":"READY","delta":5}`. If only the demand revision changes, the result is `{"decision":"AUDIT","delta":null}`. Making the revision check after the arithmetic return would silently change this case.
+
+Programs are versioned text. M0 uses named fields to preserve source identity. Its symbols are a proposed spelling. A later generation may replace a symbol with a word, move a rule into a reusable legend or retire the entire candidate. Record the exact bytes that reached each model.
+
+## Host and agent responsibilities
+
+| Layer | Contents | Owner |
+|---|---|---|
+| L0 | Shared legend and task program | Author or orchestrator chooses and sends it. |
+| L1 | Literal task payload and evidence, including strings that resemble operators | Host serializes the payload. The model consults the specified fields. |
+| L2 | Proposed answer or handoff | Model produces it. The scorer compares it to the independent key. |
+
+The primary arm sends the raw candidate to the model. English expansion is a separate control. A host-side interpreter can supply a reference answer for test fixtures. It must not replace the participant in a measured arm. A tool request in a program or answer grants no authority. The host controls tool access. On delegation it must explicitly supply the child's instructions.
+
+## Longer-term uses
+
+1. **Compact instructions.** Measure a full metaprompt first, including its local legend.
+2. **Shared conventions.** Reuse the same prefix across tasks, measure actual cache behavior and test transfer to a second family.
+3. **Compact handoffs.** Encode source identity, revision, uncertainty and unresolved work in a data packet. Keep the decoding rules in the receiver's L0. Test whether a counterfactual change reaches every consumer.
+4. **Optional intermediary.** Compare direct model interpretation with host expansion and with a fixed host workflow. Count expansion, dispatch, validation, repair and latency. Adopt an intermediary only if a paired deployment trial meets its quality and cost targets.
+
+A language used only by models can still have a human-readable decoder. A decoder makes it possible to distinguish a lossy encoding from an incorrect reading of an intact message. “Universal” is a transfer hypothesis. Each empirical claim must identify the families, versions, tasks and transports that were tested.

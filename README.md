@@ -1,11 +1,52 @@
-# Model Context Language (MCL)
+# Model Context Language
 
-Can a model execute a compact metaprompt as reliably as concise English while using fewer context tokens, including the legend? MCL is a research project on this question and on whether the same program and legend transfer across model families.
+**Can one compact metaprompt tell different language models how to perform a task while preserving accuracy and saving context tokens?** MCL is a research project on that question. A candidate is a complete instruction program plus everything the model needs to read it. Its spelling can evolve across generations.
 
-The model reads the program in its instructions (L0). The task and source material arrive separately as user data (L1). Each trial scores the resulting answer (L2).
+The first offline measurement gives concise English **67 tokens**, English with evidence operators **97**, and MCL with its legend **98**, all under the same reference encoding. The current candidate loses the size comparison. Behavioral accuracy and transfer to other models are open questions. [Measurement and reproduction command](results/m0.md)
 
-## First experiment
+![L0 program and legend and L1 user payload enter a participant model through separate channels. A scorer checks its L2 output.](docs/figures/context.svg)
 
-Start with the G15 inventory task in the [operator studies](vendor/prompt-syntax-operators/research/G15-PAIRED-PLANS.md). Compare concise English, English with existing operators, and a complete MCL candidate on the same packets. Preserve the revision mismatch that requires an audit. Count the full metaprompt and legend, and record cached input, uncached input and output separately. Report decision accuracy alongside token use.
+## A program the model can read
 
-The operator studies are included as a Git submodule. After cloning, run `git submodule update --init --recursive` to check out the recorded revision.
+The first candidate tells the model how to reconcile inventory for a requested lot. Harbor reports stock, Quay reports demand. Revisions must agree before the quantities can be subtracted. These lines are sent in the instruction channel with their decoding legend:
+
+```text
+a,b=harbor[lot],quay[lot]
+?a.revision!=b.revision:(AUDIT,null)
+d=a.units-b.units
+?d<0:(SHORT,d)
+(READY,d)
+```
+
+With 14 units in stock and demand for 9, matching revisions yield `{"decision":"READY","delta":5}`. Changing only the demand revision yields `{"decision":"AUDIT","delta":null}`. That single-field change exposes a compressed instruction that accidentally drops a decision rule. The input reports stay in a separate user message. [Full candidate including its legend](candidates/m0/mcl.txt) · [Language and channel semantics](docs/language.md)
+
+## How generations work
+
+![M0 measures the full instruction, M1 tests behavior, M2 selects or revises a candidate, and M3 tests transfer to a second family and new tasks.](docs/figures/generations.svg)
+
+An author proposes a spelling. A runner sends the frozen text and identical payloads to each arm. A scorer measures first-attempt usability and a reviewer checks failures against the original data. The next generation can change the language on development tasks. A transfer test uses the frozen program and legend on an unseen model family. The team can split these jobs among up to six agents. [Experiment protocol, roles and advancement rules](experiments/protocol.md)
+
+We track two outcomes separately. **Context footprint** measures how many tokens the receiver must accommodate, including the legend. **Cost per usable result** includes all attempts, paid cache operations, generation and any repairs. A shorter instruction can still be expensive to produce or difficult to follow. Later experiments can compare machine-to-machine handoffs, host expansion and an intermediary between the user and model. [Longer-term research branches](docs/language.md#longer-term-uses)
+
+## Run the development pilot locally
+
+```sh
+git clone --recurse-submodules https://github.com/clickbytes/model-context-language.git
+cd model-context-language
+python -m unittest discover -s experiments -v
+python experiments/m0.py prepare
+```
+
+The last command prints 12 paired assignments across three instruction arms and four packets. It makes no model calls. Each assignment carries a recorder ID plus two API-style messages. Send only the messages to a participant. The [protocol](experiments/protocol.md) explains how to tokenize the instructions, preserve first attempts and score observations offline.
+
+## Where the evidence lives
+
+| Path | Contents |
+|---|---|
+| [Candidate texts](candidates/m0/) | Exact instructions sent for English, operators and MCL |
+| [Pilot runner](experiments/m0.py) | Request preparation, token measurement and semantic scoring |
+| [M0 results](results/m0.md) | Measured footprint, scope and generation decision |
+| [Prior evidence](docs/evidence.md) | Findings and limitations from the G1–G15 operator studies |
+| [Operator submodule](vendor/prompt-syntax-operators) | Upstream experiments pinned to commit `5650eac` |
+
+For an existing checkout, use `git submodule update --init --recursive` to obtain the pinned evidence and packets.

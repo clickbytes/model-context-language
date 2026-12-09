@@ -1,0 +1,7 @@
+Legend: X[k] selects the row of report X whose lot equals k. a,b bind rows in order. ?g:V emits V and stops if guard g holds. d is an integer delta. Emit only JSON with keys decision,delta from the emitted pair.
+
+a,b=harbor[lot],quay[lot]
+?a.revision!=b.revision:(AUDIT,null)
+d=a.units-b.units
+?d<0:(SHORT,d)
+(READY,d)

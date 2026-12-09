@@ -1,0 +1,1 @@
+For lot, take its matching row in harbor (stock) and quay (demand). Check the two revisions. If they differ, return AUDIT and null delta. Otherwise subtract demand units from stock units and return READY for delta >= 0 or SHORT for delta < 0. Output only a JSON object with decision and delta.
