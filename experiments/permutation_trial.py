@@ -94,7 +94,7 @@ def schedule(panel):
     return rows
 
 
-def collect(panel, path, assignments=None, series=None, client_factory=handoff.make_client):
+def collect(panel, path, assignments=None, series=None, client_factory=handoff.make_client, workers=4):
     rows = schedule(panel) if assignments is None else assignments
     raw = handoff.ROOT / ".runs" / path.stem
     if raw.exists() or path.exists():
@@ -102,13 +102,13 @@ def collect(panel, path, assignments=None, series=None, client_factory=handoff.m
     raw.mkdir(parents=True)
     invoke = client_factory(raw, series or "mcl-s3-" + panel)
     pending = iter(rows)
-    with path.open("x", encoding="utf-8", newline="\n") as out, ThreadPoolExecutor(4) as pool:
+    with path.open("x", encoding="utf-8", newline="\n") as out, ThreadPoolExecutor(workers) as pool:
         live = {}
         failures = 0
         stopped = False
         count = 0
         while True:
-            while not stopped and len(live) < 4 and (row := next(pending, None)) is not None:
+            while not stopped and len(live) < workers and (row := next(pending, None)) is not None:
                 live[pool.submit(invoke, row["id"], row["messages"])] = row
             if not live:
                 break
