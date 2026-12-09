@@ -4,7 +4,13 @@
 
 | Month | Work recorded |
 |---|---|
-| [December 2026](journal/2026-12.md) | Initial metaprompt measurements, H1–H8 handoff series, exact-ID projection, second-family transport attempt, shorter inventory instructions, reporting and R1 memory representations |
+| [December 2026](journal/2026-12.md) | Initial metaprompt measurements, H1–H8 handoff series, exact-ID projection, second-family transport attempt, shorter inventory instructions, reporting, R1 handoffs and the expanded R2/S2 matrices |
+
+## Intermediate representations and syntax
+
+![R2 counts source histories with uniquely determined answers. S2 counts complete instruction tokens for each spelling and operation.](docs/figures/expanded-matrices.png)
+
+R2 compares 16 deterministic representations on 256 synthetic histories. S2 counts complete L0 tokens under o200k_base for eight spellings of four operations. The two panels report offline measurements. [Tables, method and reproduction](experiments/expanded-matrices.pl.md) · [Packets, programs and keys](experiments/expanded-matrices.json)
 
 ## What survives a handoff?
 

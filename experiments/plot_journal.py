@@ -1,4 +1,5 @@
 """Reproduce the figures embedded in the research log, using archived evidence."""
+import json
 import matplotlib.pyplot as plt
 import tiktoken
 
@@ -58,6 +59,31 @@ def projection_plot(encoder):
     plt.close(fig)
 
 
+def expanded_matrices_plot():
+    data = json.loads((handoff.ROOT / "experiments/expanded-matrices.json").read_bytes())
+    fig, panels = plt.subplots(1, 2, figsize=(14, 7.3), layout="constrained")
+    tables = [
+        (data["r2"]["determined_worlds"], ["Time", "Actor", "Latest ID", "Sequence"],
+         "R2 · Histories with a unique answer (of 256)", "Blues", 0, 256),
+        (data["s2"]["l0_tokens"], ["Field", "Filter/order", "Exception", "Source ID"],
+         "S2 · Instruction tokens including legend", "Purples", 50, 100),
+    ]
+    for ax, (table, columns, title, cmap, low, high) in zip(panels, tables, strict=True):
+        counts = [list(row.values()) for row in table.values()]
+        ax.imshow(counts, cmap=cmap, vmin=low, vmax=high, aspect="auto")
+        for y, row in enumerate(counts):
+            for x, val in enumerate(row):
+                color = "white" if (val - low) / (high - low) > .62 else INK
+                ax.text(x, y, str(val), ha="center", va="center", color=color)
+        ax.set_xticks(range(len(columns)), columns)
+        ax.set_yticks(range(len(table)), [name.replace("_", " ") for name in table])
+        ax.set_title(title, fontsize=13, pad=10)
+        ax.tick_params(length=0, pad=5)
+        ax.spines[:].set_visible(False)
+    fig.savefig(FIGURES / "expanded-matrices.png", dpi=150)
+    plt.close(fig)
+
+
 if __name__ == "__main__":
     encoder = tiktoken.get_encoding("o200k_base")
     plot_handoffs.plot(FIGURES / "handoff-input.png")
@@ -65,3 +91,4 @@ if __name__ == "__main__":
     projection_plot(encoder)
     rows = handoff.read(handoff.ROOT / "results/r1-first-attempts.jsonl")
     representation_report.plot(representation_report.report(rows, encoder)["matrix"], FIGURES / "r1-matrix.png")
+    expanded_matrices_plot()

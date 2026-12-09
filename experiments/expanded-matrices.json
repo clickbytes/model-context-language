@@ -1,0 +1,730 @@
+{
+  "r2": {
+    "worlds": 256,
+    "questions": [
+      "confirmed_time",
+      "confirming_actor",
+      "latest_ref",
+      "action_sequence"
+    ],
+    "determined_worlds": {
+      "full": {
+        "confirmed_time": 256,
+        "confirming_actor": 256,
+        "latest_ref": 256,
+        "action_sequence": 256
+      },
+      "summary": {
+        "confirmed_time": 256,
+        "confirming_actor": 256,
+        "latest_ref": 0,
+        "action_sequence": 0
+      },
+      "summary_cited": {
+        "confirmed_time": 256,
+        "confirming_actor": 256,
+        "latest_ref": 64,
+        "action_sequence": 64
+      },
+      "snapshot": {
+        "confirmed_time": 256,
+        "confirming_actor": 256,
+        "latest_ref": 0,
+        "action_sequence": 0
+      },
+      "snapshot_cited": {
+        "confirmed_time": 256,
+        "confirming_actor": 256,
+        "latest_ref": 64,
+        "action_sequence": 64
+      },
+      "snapshot_two_refs": {
+        "confirmed_time": 256,
+        "confirming_actor": 256,
+        "latest_ref": 256,
+        "action_sequence": 128
+      },
+      "anchors": {
+        "confirmed_time": 0,
+        "confirming_actor": 0,
+        "latest_ref": 256,
+        "action_sequence": 0
+      },
+      "anchors_action": {
+        "confirmed_time": 0,
+        "confirming_actor": 0,
+        "latest_ref": 256,
+        "action_sequence": 256
+      },
+      "anchors_action_time": {
+        "confirmed_time": 256,
+        "confirming_actor": 0,
+        "latest_ref": 256,
+        "action_sequence": 256
+      },
+      "anchors_action_time_actor": {
+        "confirmed_time": 256,
+        "confirming_actor": 256,
+        "latest_ref": 256,
+        "action_sequence": 256
+      },
+      "fetch_last": {
+        "confirmed_time": 192,
+        "confirming_actor": 192,
+        "latest_ref": 256,
+        "action_sequence": 128
+      },
+      "fetch_all": {
+        "confirmed_time": 256,
+        "confirming_actor": 256,
+        "latest_ref": 256,
+        "action_sequence": 256
+      },
+      "relations": {
+        "confirmed_time": 192,
+        "confirming_actor": 192,
+        "latest_ref": 0,
+        "action_sequence": 128
+      },
+      "ordered_relations": {
+        "confirmed_time": 256,
+        "confirming_actor": 256,
+        "latest_ref": 256,
+        "action_sequence": 256
+      },
+      "thread": {
+        "confirmed_time": 256,
+        "confirming_actor": 256,
+        "latest_ref": 0,
+        "action_sequence": 256
+      },
+      "snapshot_thread": {
+        "confirmed_time": 256,
+        "confirming_actor": 256,
+        "latest_ref": 256,
+        "action_sequence": 256
+      }
+    },
+    "example_source": [
+      {
+        "id": "U4",
+        "entity": "AX",
+        "action": "CONFIRMED",
+        "actor": "Mira",
+        "time": "08:40",
+        "withdrawn": false
+      },
+      {
+        "id": "K8",
+        "entity": "XA",
+        "action": "CONFIRMED",
+        "actor": "Nia",
+        "time": "11:20",
+        "withdrawn": false
+      },
+      {
+        "id": "V7",
+        "entity": "AX",
+        "action": "PROPOSED",
+        "actor": "Mira",
+        "time": "08:40",
+        "withdrawn": false
+      }
+    ],
+    "example_packets": {
+      "full": [
+        {
+          "id": "U4",
+          "entity": "AX",
+          "action": "CONFIRMED",
+          "actor": "Mira",
+          "time": "08:40",
+          "withdrawn": false
+        },
+        {
+          "id": "K8",
+          "entity": "XA",
+          "action": "CONFIRMED",
+          "actor": "Nia",
+          "time": "11:20",
+          "withdrawn": false
+        },
+        {
+          "id": "V7",
+          "entity": "AX",
+          "action": "PROPOSED",
+          "actor": "Mira",
+          "time": "08:40",
+          "withdrawn": false
+        }
+      ],
+      "summary": "Mira confirmed AX for 08:40.",
+      "summary_cited": "Mira confirmed AX for 08:40. [U4]",
+      "snapshot": {
+        "time": "08:40",
+        "actor": "Mira"
+      },
+      "snapshot_cited": {
+        "time": "08:40",
+        "actor": "Mira",
+        "support": "U4"
+      },
+      "snapshot_two_refs": {
+        "time": "08:40",
+        "actor": "Mira",
+        "support": "U4",
+        "latest": "V7"
+      },
+      "anchors": [
+        "U4",
+        "V7"
+      ],
+      "anchors_action": [
+        [
+          "U4",
+          "CONFIRMED"
+        ],
+        [
+          "V7",
+          "PROPOSED"
+        ]
+      ],
+      "anchors_action_time": [
+        [
+          "U4",
+          "CONFIRMED",
+          "08:40"
+        ],
+        [
+          "V7",
+          "PROPOSED",
+          "08:40"
+        ]
+      ],
+      "anchors_action_time_actor": [
+        [
+          "U4",
+          "CONFIRMED",
+          "08:40",
+          "Mira"
+        ],
+        [
+          "V7",
+          "PROPOSED",
+          "08:40",
+          "Mira"
+        ]
+      ],
+      "fetch_last": {
+        "anchors": [
+          "U4",
+          "V7"
+        ],
+        "fetched": [
+          {
+            "id": "V7",
+            "entity": "AX",
+            "action": "PROPOSED",
+            "actor": "Mira",
+            "time": "08:40",
+            "withdrawn": false
+          }
+        ]
+      },
+      "fetch_all": {
+        "anchors": [
+          "U4",
+          "V7"
+        ],
+        "fetched": [
+          {
+            "id": "U4",
+            "entity": "AX",
+            "action": "CONFIRMED",
+            "actor": "Mira",
+            "time": "08:40",
+            "withdrawn": false
+          },
+          {
+            "id": "V7",
+            "entity": "AX",
+            "action": "PROPOSED",
+            "actor": "Mira",
+            "time": "08:40",
+            "withdrawn": false
+          }
+        ]
+      },
+      "relations": [
+        [
+          "U4",
+          "action",
+          "CONFIRMED"
+        ],
+        [
+          "U4",
+          "actor",
+          "Mira"
+        ],
+        [
+          "U4",
+          "entity",
+          "AX"
+        ],
+        [
+          "U4",
+          "time",
+          "08:40"
+        ],
+        [
+          "V7",
+          "action",
+          "PROPOSED"
+        ],
+        [
+          "V7",
+          "actor",
+          "Mira"
+        ],
+        [
+          "V7",
+          "entity",
+          "AX"
+        ],
+        [
+          "V7",
+          "time",
+          "08:40"
+        ]
+      ],
+      "ordered_relations": [
+        [
+          "U4",
+          "action",
+          "CONFIRMED"
+        ],
+        [
+          "U4",
+          "actor",
+          "Mira"
+        ],
+        [
+          "U4",
+          "entity",
+          "AX"
+        ],
+        [
+          "U4",
+          "time",
+          "08:40"
+        ],
+        [
+          "V7",
+          "action",
+          "PROPOSED"
+        ],
+        [
+          "V7",
+          "actor",
+          "Mira"
+        ],
+        [
+          "V7",
+          "entity",
+          "AX"
+        ],
+        [
+          "V7",
+          "time",
+          "08:40"
+        ],
+        [
+          "U4",
+          "before",
+          "V7"
+        ]
+      ],
+      "thread": [
+        [
+          "CONFIRMED",
+          "08:40",
+          "Mira"
+        ],
+        [
+          "PROPOSED",
+          "08:40",
+          "Mira"
+        ]
+      ],
+      "snapshot_thread": {
+        "snapshot": {
+          "time": "08:40",
+          "actor": "Mira"
+        },
+        "thread": [
+          [
+            "U4",
+            "CONFIRMED",
+            "08:40",
+            "Mira"
+          ],
+          [
+            "V7",
+            "PROPOSED",
+            "08:40",
+            "Mira"
+          ]
+        ]
+      }
+    }
+  },
+  "s2": {
+    "common_l0": "L1 contains events in source order. \"first\" and \"last\" use this order. Conditions in one filter must all hold. Return the selected field as one JSON value. Return null for an empty selection.",
+    "legends": {
+      "english": "",
+      "english_steps": "",
+      "pipeline": "Follow operations from left to right.",
+      "half_brackets": "Apply the bracketed selections, then follow the arrows from left to right.",
+      "brackets": "Apply bracketed operations from left to right.",
+      "brackets_one_alias": "Apply bracketed operations from left to right. @ means get the named field.",
+      "brackets_aliases": "Apply bracketed operations from left to right. < starts from a collection, ? filters, ^ takes the first row, $ takes the last row, @ gets the named field.",
+      "prefix": "Read each parenthesized operation with its arguments. Evaluate the inner collection first."
+    },
+    "programs": {
+      "english": {
+        "entity_field": "Return the time of the first event where entity=AX.",
+        "filter_order": "Return the time of the last event where entity=AX and action=CONFIRMED.",
+        "exception_scope": "Return the time of the last event where entity=AX and action=CONFIRMED and withdrawn=false.",
+        "source_binding": "Return the id of the last event where entity=AX and action=CONFIRMED."
+      },
+      "english_steps": {
+        "entity_field": "Start with events. Keep rows where entity=AX. Take the first row. Return its time.",
+        "filter_order": "Start with events. Keep rows where entity=AX and action=CONFIRMED. Take the last row. Return its time.",
+        "exception_scope": "Start with events. Keep rows where entity=AX and action=CONFIRMED and withdrawn=false. Take the last row. Return its time.",
+        "source_binding": "Start with events. Keep rows where entity=AX and action=CONFIRMED. Take the last row. Return its id."
+      },
+      "pipeline": {
+        "entity_field": "events → where(entity=AX) → first → get(time)",
+        "filter_order": "events → where(entity=AX, action=CONFIRMED) → last → get(time)",
+        "exception_scope": "events → where(entity=AX, action=CONFIRMED, withdrawn=false) → last → get(time)",
+        "source_binding": "events → where(entity=AX, action=CONFIRMED) → last → get(id)"
+      },
+      "half_brackets": {
+        "entity_field": "[from events][where entity=AX] → first → get(time)",
+        "filter_order": "[from events][where entity=AX action=CONFIRMED] → last → get(time)",
+        "exception_scope": "[from events][where entity=AX action=CONFIRMED withdrawn=false] → last → get(time)",
+        "source_binding": "[from events][where entity=AX action=CONFIRMED] → last → get(id)"
+      },
+      "brackets": {
+        "entity_field": "[from events][where entity=AX][first][get time]",
+        "filter_order": "[from events][where entity=AX action=CONFIRMED][last][get time]",
+        "exception_scope": "[from events][where entity=AX action=CONFIRMED withdrawn=false][last][get time]",
+        "source_binding": "[from events][where entity=AX action=CONFIRMED][last][get id]"
+      },
+      "brackets_one_alias": {
+        "entity_field": "[from events][where entity=AX][first][@ time]",
+        "filter_order": "[from events][where entity=AX action=CONFIRMED][last][@ time]",
+        "exception_scope": "[from events][where entity=AX action=CONFIRMED withdrawn=false][last][@ time]",
+        "source_binding": "[from events][where entity=AX action=CONFIRMED][last][@ id]"
+      },
+      "brackets_aliases": {
+        "entity_field": "[< events][? entity=AX][^][@ time]",
+        "filter_order": "[< events][? entity=AX action=CONFIRMED][$][@ time]",
+        "exception_scope": "[< events][? entity=AX action=CONFIRMED withdrawn=false][$][@ time]",
+        "source_binding": "[< events][? entity=AX action=CONFIRMED][$][@ id]"
+      },
+      "prefix": {
+        "entity_field": "(get time (first (where (entity AX) events)))",
+        "filter_order": "(get time (last (where (entity AX) (action CONFIRMED) events)))",
+        "exception_scope": "(get time (last (where (entity AX) (action CONFIRMED) (withdrawn false) events)))",
+        "source_binding": "(get id (last (where (entity AX) (action CONFIRMED) events)))"
+      }
+    },
+    "l1_pairs": {
+      "entity_field": {
+        "base": [
+          {
+            "id": "U4",
+            "entity": "AX",
+            "action": "CONFIRMED",
+            "actor": "Mira",
+            "time": "08:40",
+            "withdrawn": false
+          },
+          {
+            "id": "V7",
+            "entity": "AX",
+            "action": "CONFIRMED",
+            "actor": "Jo",
+            "time": "10:30",
+            "withdrawn": false
+          },
+          {
+            "id": "K8",
+            "entity": "XA",
+            "action": "CONFIRMED",
+            "actor": "Nia",
+            "time": "11:20",
+            "withdrawn": false
+          }
+        ],
+        "twin": [
+          {
+            "id": "U4",
+            "entity": "XA",
+            "action": "CONFIRMED",
+            "actor": "Mira",
+            "time": "08:40",
+            "withdrawn": false
+          },
+          {
+            "id": "V7",
+            "entity": "AX",
+            "action": "CONFIRMED",
+            "actor": "Jo",
+            "time": "10:30",
+            "withdrawn": false
+          },
+          {
+            "id": "K8",
+            "entity": "XA",
+            "action": "CONFIRMED",
+            "actor": "Nia",
+            "time": "11:20",
+            "withdrawn": false
+          }
+        ],
+        "keys": [
+          "08:40",
+          "10:30"
+        ]
+      },
+      "filter_order": {
+        "base": [
+          {
+            "id": "U4",
+            "entity": "AX",
+            "action": "CONFIRMED",
+            "actor": "Mira",
+            "time": "08:40",
+            "withdrawn": false
+          },
+          {
+            "id": "V7",
+            "entity": "AX",
+            "action": "CONFIRMED",
+            "actor": "Jo",
+            "time": "10:30",
+            "withdrawn": false
+          },
+          {
+            "id": "K8",
+            "entity": "XA",
+            "action": "CONFIRMED",
+            "actor": "Nia",
+            "time": "11:20",
+            "withdrawn": false
+          }
+        ],
+        "twin": [
+          {
+            "id": "U4",
+            "entity": "AX",
+            "action": "CONFIRMED",
+            "actor": "Mira",
+            "time": "08:40",
+            "withdrawn": false
+          },
+          {
+            "id": "V7",
+            "entity": "AX",
+            "action": "PROPOSED",
+            "actor": "Jo",
+            "time": "10:30",
+            "withdrawn": false
+          },
+          {
+            "id": "K8",
+            "entity": "XA",
+            "action": "CONFIRMED",
+            "actor": "Nia",
+            "time": "11:20",
+            "withdrawn": false
+          }
+        ],
+        "keys": [
+          "10:30",
+          "08:40"
+        ]
+      },
+      "exception_scope": {
+        "base": [
+          {
+            "id": "U4",
+            "entity": "AX",
+            "action": "CONFIRMED",
+            "actor": "Mira",
+            "time": "08:40",
+            "withdrawn": false
+          },
+          {
+            "id": "V7",
+            "entity": "AX",
+            "action": "CONFIRMED",
+            "actor": "Jo",
+            "time": "10:30",
+            "withdrawn": false
+          },
+          {
+            "id": "K8",
+            "entity": "XA",
+            "action": "CONFIRMED",
+            "actor": "Nia",
+            "time": "11:20",
+            "withdrawn": false
+          }
+        ],
+        "twin": [
+          {
+            "id": "U4",
+            "entity": "AX",
+            "action": "CONFIRMED",
+            "actor": "Mira",
+            "time": "08:40",
+            "withdrawn": false
+          },
+          {
+            "id": "V7",
+            "entity": "AX",
+            "action": "CONFIRMED",
+            "actor": "Jo",
+            "time": "10:30",
+            "withdrawn": true
+          },
+          {
+            "id": "K8",
+            "entity": "XA",
+            "action": "CONFIRMED",
+            "actor": "Nia",
+            "time": "11:20",
+            "withdrawn": false
+          }
+        ],
+        "keys": [
+          "10:30",
+          "08:40"
+        ]
+      },
+      "source_binding": {
+        "base": [
+          {
+            "id": "U4",
+            "entity": "AX",
+            "action": "CONFIRMED",
+            "actor": "Mira",
+            "time": "08:40",
+            "withdrawn": false
+          },
+          {
+            "id": "V7",
+            "entity": "AX",
+            "action": "CONFIRMED",
+            "actor": "Jo",
+            "time": "10:30",
+            "withdrawn": false
+          },
+          {
+            "id": "K8",
+            "entity": "XA",
+            "action": "CONFIRMED",
+            "actor": "Nia",
+            "time": "11:20",
+            "withdrawn": false
+          }
+        ],
+        "twin": [
+          {
+            "id": "U4",
+            "entity": "AX",
+            "action": "CONFIRMED",
+            "actor": "Mira",
+            "time": "08:40",
+            "withdrawn": false
+          },
+          {
+            "id": "V8",
+            "entity": "AX",
+            "action": "CONFIRMED",
+            "actor": "Jo",
+            "time": "10:30",
+            "withdrawn": false
+          },
+          {
+            "id": "K8",
+            "entity": "XA",
+            "action": "CONFIRMED",
+            "actor": "Nia",
+            "time": "11:20",
+            "withdrawn": false
+          }
+        ],
+        "keys": [
+          "V7",
+          "V8"
+        ]
+      }
+    },
+    "l0_assembly": "Join nonempty common_l0, arm legend and cell program with one LF.",
+    "tokenizer": "o200k_base",
+    "l0_tokens": {
+      "english": {
+        "entity_field": 55,
+        "filter_order": 61,
+        "exception_scope": 64,
+        "source_binding": 61
+      },
+      "english_steps": {
+        "entity_field": 63,
+        "filter_order": 69,
+        "exception_scope": 72,
+        "source_binding": 69
+      },
+      "pipeline": {
+        "entity_field": 63,
+        "filter_order": 69,
+        "exception_scope": 72,
+        "source_binding": 69
+      },
+      "half_brackets": {
+        "entity_field": 72,
+        "filter_order": 77,
+        "exception_scope": 79,
+        "source_binding": 77
+      },
+      "brackets": {
+        "entity_field": 65,
+        "filter_order": 70,
+        "exception_scope": 72,
+        "source_binding": 70
+      },
+      "brackets_one_alias": {
+        "entity_field": 72,
+        "filter_order": 77,
+        "exception_scope": 79,
+        "source_binding": 77
+      },
+      "brackets_aliases": {
+        "entity_field": 93,
+        "filter_order": 97,
+        "exception_scope": 99,
+        "source_binding": 97
+      },
+      "prefix": {
+        "entity_field": 71,
+        "filter_order": 77,
+        "exception_scope": 82,
+        "source_binding": 77
+      }
+    }
+  }
+}
