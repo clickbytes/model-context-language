@@ -1,21 +1,35 @@
 # Research log
 
-## 2026-12-09 — earlier work
+## Chronology
 
-The [M0 report](results/m0.md) records the first full-instruction measurement. The [worked examples](docs/worked-examples.md) document the subsequent design exploration. The [H1–H8 series log](results/handoff-series.md) reconstructs the progression through correction, vocabulary changes, lost information, two-reader handoffs, dialect selection, routing and domain transfer. Its linked studies preserve the individual protocols, observations, closed gates and cost calculations.
+| Month | Work recorded |
+|---|---|
+| [December 2026](journal/2026-12.md) | Initial metaprompt measurements, H1–H8 handoff series, exact-ID projection, second-family transport attempt, shorter inventory instructions and changes to reporting |
 
-## 2026-12-09 — reduce the payload and shorten the metaprompt
+## Shortening the instruction
 
-Starting revision `e361bb9`. We investigated two independent sources of context cost: the rows sent to a reader and the instruction sent with a full packet. We also attempted to test the previous receiver messages on another model family.
+![M1s: original English used 67 tokens, terse English 40 and compact arithmetic 35. Each passed all eight Luna cases.](docs/figures/journal-m1s.png)
 
-| Step | Evidence | Decision |
-|---|---|---|
-| H9, offline | Across eight target IDs, projecting a single row reduced average complete JSON input from 218 to 65.75 tokens under o200k_base. [Measurements and reproduction command](results/h9.md) | For a typed exact-ID read, return the requested fields directly. Use projection when a subsequent reader needs them. |
-| H10, transport | Of 16 scheduled Claude assignments, the first returned a client error and 15 remained unsent. A separate neutral probe identified the weekly usage limit. A Gemini eligibility probe also failed before any H7 assignment. [Partial archive and protocol](results/h10.md) | Preserve the failed attempt. Cross-family behavioral accuracy remains unknown. |
-| M1s, live | Commit `b838207` froze three complete prompts and eight keys. All 24 Luna xhigh calls returned. Original English, terse English and compact arithmetic each passed 8/8 at 67, 40 and 35 L0 tokens. [First attempts, costs and replay](results/m1s.md) | Retain the 35-token instruction for further inventory trials. The 12.5% instruction saving over terse English became 3.1% over complete messages. |
+M1s counts the complete instruction (L0) using o200k_base. Each bar is a different instruction tested on the same eight inventory packets. The 24 first answers establish the displayed scores on this development set. [Study report](results/m1s.md) · [First attempts](results/m1s-first-attempts.jsonl) · [Candidate instructions](experiments/metaprompt_short.py)
 
-Published on `main` at `ed69cee`. A fresh recursive GitHub clone passed 23 tests and reproduced the 24 scores, projection counts, direct lookup and partial transfer archive. Generalization beyond the development tasks remains open.
+## Selecting data before dispatch
 
-## 2026-12-09 — make reporting persistent
+![H9: as batch size grows from one to eight records, full JSON input grows to 218 tokens while selecting one row gives a mean of 65.75.](docs/figures/journal-h9.png)
 
-Starting revision `ed69cee`. Inspection found detailed study reports and no top-level chronological log or repository agent instructions. Added this index and the [reporting rule](AGENTS.md), linked the log from the README and checked its local references. This documentation change involved zero participant calls.
+H9 is an offline measurement under o200k_base. At each batch size, every ID is requested once. Both curves include instruction and payload (L0 + L1). At eight records, row selection saved 69.8% of the mean JSON input. [Study report](results/h9.md) · [Input records](experiments/handoff_tables.py) · [Measurement](experiments/handoff_projection.py)
+
+## Charging for both ends of a handoff
+
+![H3 and H4 application input, broken down by encoder input, receiver instructions and receiver data.](docs/figures/handoff-input.png)
+
+Each bar sums application input across the jobs named in its panel. H3 compared four jobs per method; H4 compared three. In H4, writing the selected dialect required more encoder input than writing labeled English, while the two methods used the same total receiver input. [H3 first attempts](results/h3-first-attempts.jsonl) · [H4 first attempts](results/h4-live-first-attempts.jsonl) · [Accounting and decisions](results/handoff-series.md)
+
+## Reproduce the figures
+
+From a recursive checkout, run:
+
+```sh
+uv run --no-project --with tiktoken==0.12.0 --with matplotlib==3.10.8 python experiments/plot_journal.py
+```
+
+The [renderer](experiments/plot_journal.py) uses the archived answers and the original offline measurement code. It makes no participant calls. The [December entry](journal/2026-12.md) also records H10, where no second-family task answer was obtained.

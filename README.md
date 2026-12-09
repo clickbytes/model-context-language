@@ -47,7 +47,7 @@ The last command prints 12 paired assignments across three instruction arms and 
 
 ## Where the evidence lives
 
-The [research log](RESEARCH-LOG.md) follows each iteration from its starting revision through measurements, failures, decisions and verification.
+The [research log and figures](RESEARCH-LOG.md) link the monthly chronology to measured results, source data and the command for reproducing the plots.
 
 | Path | Contents |
 |---|---|
