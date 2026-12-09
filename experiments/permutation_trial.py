@@ -94,13 +94,14 @@ def schedule(panel):
     return rows
 
 
-def collect(panel, path):
+def collect(panel, path, assignments=None, series=None):
+    rows = schedule(panel) if assignments is None else assignments
     raw = handoff.ROOT / ".runs" / path.stem
     if raw.exists() or path.exists():
         raise FileExistsError("Choose a fresh archive for a new run")
     raw.mkdir(parents=True)
-    invoke = handoff.make_client(raw, "mcl-s3-" + panel)
-    pending = iter(schedule(panel))
+    invoke = handoff.make_client(raw, series or "mcl-s3-" + panel)
+    pending = iter(rows)
     with path.open("x", encoding="utf-8", newline="\n") as out, ThreadPoolExecutor(4) as pool:
         live = {}
         failures = 0
@@ -126,7 +127,7 @@ def collect(panel, path):
                         stopped = True
                 if count % 12 == 0 or cap["error"]:
                     print(panel, count, cap["id"], cap["error"] or "returned", flush=True)
-        print(panel, count, "of", len(schedule(panel)), flush=True)
+        print(panel, count, "of", len(rows), flush=True)
 
 
 def grade(cap, key):

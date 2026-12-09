@@ -1,0 +1,1873 @@
+{
+  "development_histories": 256,
+  "reserved_histories": 24576,
+  "reserved_cost_sample": 96,
+  "ordered_candidates": 65,
+  "winners": {
+    "latest_id": {
+      "fields": [
+        "id"
+      ],
+      "development_input_mean": 34.0,
+      "reserved_determined": 24576,
+      "reserved_input_mean_sample": 38.0
+    },
+    "sequence": {
+      "fields": [
+        "action"
+      ],
+      "development_input_mean": 36.0,
+      "reserved_determined": 24576,
+      "reserved_input_mean_sample": 41.0
+    },
+    "support_id": {
+      "fields": [
+        "action",
+        "id"
+      ],
+      "development_input_mean": 46.0,
+      "reserved_determined": 24576,
+      "reserved_input_mean_sample": 54.0
+    },
+    "time": {
+      "fields": [
+        "action",
+        "time"
+      ],
+      "development_input_mean": 48.0,
+      "reserved_determined": 24576,
+      "reserved_input_mean_sample": 57.0
+    },
+    "actor": {
+      "fields": [
+        "action",
+        "actor"
+      ],
+      "development_input_mean": 46.0,
+      "reserved_determined": 24576,
+      "reserved_input_mean_sample": 55.0
+    }
+  },
+  "candidates": [
+    {
+      "fields": [],
+      "dev_determined": {
+        "time": 0,
+        "actor": 0,
+        "latest_id": 0,
+        "support_id": 0,
+        "sequence": 0
+      },
+      "dev_input": {
+        "time": 7680,
+        "actor": 7680,
+        "latest_id": 6912,
+        "support_id": 7680,
+        "sequence": 6912
+      },
+      "reserved_determined": {
+        "time": 0,
+        "actor": 0,
+        "latest_id": 0,
+        "support_id": 0,
+        "sequence": 0
+      }
+    },
+    {
+      "fields": [
+        "id"
+      ],
+      "dev_determined": {
+        "time": 0,
+        "actor": 0,
+        "latest_id": 256,
+        "support_id": 128,
+        "sequence": 0
+      },
+      "dev_input": {
+        "time": 9472,
+        "actor": 9472,
+        "latest_id": 8704,
+        "support_id": 9472,
+        "sequence": 8704
+      },
+      "reserved_determined": {
+        "time": 0,
+        "actor": 0,
+        "latest_id": 24576,
+        "support_id": 0,
+        "sequence": 0
+      }
+    },
+    {
+      "fields": [
+        "action"
+      ],
+      "dev_determined": {
+        "time": 0,
+        "actor": 0,
+        "latest_id": 0,
+        "support_id": 0,
+        "sequence": 256
+      },
+      "dev_input": {
+        "time": 9984,
+        "actor": 9984,
+        "latest_id": 9216,
+        "support_id": 9984,
+        "sequence": 9216
+      },
+      "reserved_determined": {
+        "time": 3072,
+        "actor": 3072,
+        "latest_id": 0,
+        "support_id": 3072,
+        "sequence": 24576
+      }
+    },
+    {
+      "fields": [
+        "time"
+      ],
+      "dev_determined": {
+        "time": 128,
+        "actor": 0,
+        "latest_id": 0,
+        "support_id": 0,
+        "sequence": 0
+      },
+      "dev_input": {
+        "time": 9984,
+        "actor": 9984,
+        "latest_id": 9216,
+        "support_id": 9984,
+        "sequence": 9216
+      },
+      "reserved_determined": {
+        "time": 0,
+        "actor": 0,
+        "latest_id": 0,
+        "support_id": 0,
+        "sequence": 0
+      }
+    },
+    {
+      "fields": [
+        "actor"
+      ],
+      "dev_determined": {
+        "time": 0,
+        "actor": 128,
+        "latest_id": 0,
+        "support_id": 0,
+        "sequence": 0
+      },
+      "dev_input": {
+        "time": 9216,
+        "actor": 9216,
+        "latest_id": 8448,
+        "support_id": 9216,
+        "sequence": 8448
+      },
+      "reserved_determined": {
+        "time": 0,
+        "actor": 0,
+        "latest_id": 0,
+        "support_id": 0,
+        "sequence": 0
+      }
+    },
+    {
+      "fields": [
+        "id",
+        "action"
+      ],
+      "dev_determined": {
+        "time": 0,
+        "actor": 0,
+        "latest_id": 256,
+        "support_id": 256,
+        "sequence": 256
+      },
+      "dev_input": {
+        "time": 12032,
+        "actor": 12032,
+        "latest_id": 11264,
+        "support_id": 12032,
+        "sequence": 11264
+      },
+      "reserved_determined": {
+        "time": 3072,
+        "actor": 3072,
+        "latest_id": 24576,
+        "support_id": 24576,
+        "sequence": 24576
+      }
+    },
+    {
+      "fields": [
+        "action",
+        "id"
+      ],
+      "dev_determined": {
+        "time": 0,
+        "actor": 0,
+        "latest_id": 256,
+        "support_id": 256,
+        "sequence": 256
+      },
+      "dev_input": {
+        "time": 11776,
+        "actor": 11776,
+        "latest_id": 11008,
+        "support_id": 11776,
+        "sequence": 11008
+      },
+      "reserved_determined": {
+        "time": 3072,
+        "actor": 3072,
+        "latest_id": 24576,
+        "support_id": 24576,
+        "sequence": 24576
+      }
+    },
+    {
+      "fields": [
+        "id",
+        "time"
+      ],
+      "dev_determined": {
+        "time": 192,
+        "actor": 0,
+        "latest_id": 256,
+        "support_id": 128,
+        "sequence": 0
+      },
+      "dev_input": {
+        "time": 11776,
+        "actor": 11776,
+        "latest_id": 11008,
+        "support_id": 11776,
+        "sequence": 11008
+      },
+      "reserved_determined": {
+        "time": 0,
+        "actor": 0,
+        "latest_id": 24576,
+        "support_id": 0,
+        "sequence": 0
+      }
+    },
+    {
+      "fields": [
+        "time",
+        "id"
+      ],
+      "dev_determined": {
+        "time": 192,
+        "actor": 0,
+        "latest_id": 256,
+        "support_id": 128,
+        "sequence": 0
+      },
+      "dev_input": {
+        "time": 11776,
+        "actor": 11776,
+        "latest_id": 11008,
+        "support_id": 11776,
+        "sequence": 11008
+      },
+      "reserved_determined": {
+        "time": 0,
+        "actor": 0,
+        "latest_id": 24576,
+        "support_id": 0,
+        "sequence": 0
+      }
+    },
+    {
+      "fields": [
+        "id",
+        "actor"
+      ],
+      "dev_determined": {
+        "time": 0,
+        "actor": 192,
+        "latest_id": 256,
+        "support_id": 128,
+        "sequence": 0
+      },
+      "dev_input": {
+        "time": 11264,
+        "actor": 11264,
+        "latest_id": 10496,
+        "support_id": 11264,
+        "sequence": 10496
+      },
+      "reserved_determined": {
+        "time": 0,
+        "actor": 0,
+        "latest_id": 24576,
+        "support_id": 0,
+        "sequence": 0
+      }
+    },
+    {
+      "fields": [
+        "actor",
+        "id"
+      ],
+      "dev_determined": {
+        "time": 0,
+        "actor": 192,
+        "latest_id": 256,
+        "support_id": 128,
+        "sequence": 0
+      },
+      "dev_input": {
+        "time": 11008,
+        "actor": 11008,
+        "latest_id": 10240,
+        "support_id": 11008,
+        "sequence": 10240
+      },
+      "reserved_determined": {
+        "time": 0,
+        "actor": 0,
+        "latest_id": 24576,
+        "support_id": 0,
+        "sequence": 0
+      }
+    },
+    {
+      "fields": [
+        "action",
+        "time"
+      ],
+      "dev_determined": {
+        "time": 256,
+        "actor": 0,
+        "latest_id": 0,
+        "support_id": 0,
+        "sequence": 256
+      },
+      "dev_input": {
+        "time": 12288,
+        "actor": 12288,
+        "latest_id": 11520,
+        "support_id": 12288,
+        "sequence": 11520
+      },
+      "reserved_determined": {
+        "time": 24576,
+        "actor": 3072,
+        "latest_id": 0,
+        "support_id": 3072,
+        "sequence": 24576
+      }
+    },
+    {
+      "fields": [
+        "time",
+        "action"
+      ],
+      "dev_determined": {
+        "time": 256,
+        "actor": 0,
+        "latest_id": 0,
+        "support_id": 0,
+        "sequence": 256
+      },
+      "dev_input": {
+        "time": 12544,
+        "actor": 12544,
+        "latest_id": 11776,
+        "support_id": 12544,
+        "sequence": 11776
+      },
+      "reserved_determined": {
+        "time": 24576,
+        "actor": 3072,
+        "latest_id": 0,
+        "support_id": 3072,
+        "sequence": 24576
+      }
+    },
+    {
+      "fields": [
+        "action",
+        "actor"
+      ],
+      "dev_determined": {
+        "time": 0,
+        "actor": 256,
+        "latest_id": 0,
+        "support_id": 0,
+        "sequence": 256
+      },
+      "dev_input": {
+        "time": 11776,
+        "actor": 11776,
+        "latest_id": 11008,
+        "support_id": 11776,
+        "sequence": 11008
+      },
+      "reserved_determined": {
+        "time": 3072,
+        "actor": 24576,
+        "latest_id": 0,
+        "support_id": 3072,
+        "sequence": 24576
+      }
+    },
+    {
+      "fields": [
+        "actor",
+        "action"
+      ],
+      "dev_determined": {
+        "time": 0,
+        "actor": 256,
+        "latest_id": 0,
+        "support_id": 0,
+        "sequence": 256
+      },
+      "dev_input": {
+        "time": 11776,
+        "actor": 11776,
+        "latest_id": 11008,
+        "support_id": 11776,
+        "sequence": 11008
+      },
+      "reserved_determined": {
+        "time": 3072,
+        "actor": 24576,
+        "latest_id": 0,
+        "support_id": 3072,
+        "sequence": 24576
+      }
+    },
+    {
+      "fields": [
+        "time",
+        "actor"
+      ],
+      "dev_determined": {
+        "time": 128,
+        "actor": 128,
+        "latest_id": 0,
+        "support_id": 0,
+        "sequence": 0
+      },
+      "dev_input": {
+        "time": 11776,
+        "actor": 11776,
+        "latest_id": 11008,
+        "support_id": 11776,
+        "sequence": 11008
+      },
+      "reserved_determined": {
+        "time": 0,
+        "actor": 0,
+        "latest_id": 0,
+        "support_id": 0,
+        "sequence": 0
+      }
+    },
+    {
+      "fields": [
+        "actor",
+        "time"
+      ],
+      "dev_determined": {
+        "time": 128,
+        "actor": 128,
+        "latest_id": 0,
+        "support_id": 0,
+        "sequence": 0
+      },
+      "dev_input": {
+        "time": 11520,
+        "actor": 11520,
+        "latest_id": 10752,
+        "support_id": 11520,
+        "sequence": 10752
+      },
+      "reserved_determined": {
+        "time": 0,
+        "actor": 0,
+        "latest_id": 0,
+        "support_id": 0,
+        "sequence": 0
+      }
+    },
+    {
+      "fields": [
+        "id",
+        "action",
+        "time"
+      ],
+      "dev_determined": {
+        "time": 256,
+        "actor": 0,
+        "latest_id": 256,
+        "support_id": 256,
+        "sequence": 256
+      },
+      "dev_input": {
+        "time": 14336,
+        "actor": 14336,
+        "latest_id": 13568,
+        "support_id": 14336,
+        "sequence": 13568
+      },
+      "reserved_determined": {
+        "time": 24576,
+        "actor": 3072,
+        "latest_id": 24576,
+        "support_id": 24576,
+        "sequence": 24576
+      }
+    },
+    {
+      "fields": [
+        "id",
+        "time",
+        "action"
+      ],
+      "dev_determined": {
+        "time": 256,
+        "actor": 0,
+        "latest_id": 256,
+        "support_id": 256,
+        "sequence": 256
+      },
+      "dev_input": {
+        "time": 14336,
+        "actor": 14336,
+        "latest_id": 13568,
+        "support_id": 14336,
+        "sequence": 13568
+      },
+      "reserved_determined": {
+        "time": 24576,
+        "actor": 3072,
+        "latest_id": 24576,
+        "support_id": 24576,
+        "sequence": 24576
+      }
+    },
+    {
+      "fields": [
+        "action",
+        "id",
+        "time"
+      ],
+      "dev_determined": {
+        "time": 256,
+        "actor": 0,
+        "latest_id": 256,
+        "support_id": 256,
+        "sequence": 256
+      },
+      "dev_input": {
+        "time": 14080,
+        "actor": 14080,
+        "latest_id": 13312,
+        "support_id": 14080,
+        "sequence": 13312
+      },
+      "reserved_determined": {
+        "time": 24576,
+        "actor": 3072,
+        "latest_id": 24576,
+        "support_id": 24576,
+        "sequence": 24576
+      }
+    },
+    {
+      "fields": [
+        "action",
+        "time",
+        "id"
+      ],
+      "dev_determined": {
+        "time": 256,
+        "actor": 0,
+        "latest_id": 256,
+        "support_id": 256,
+        "sequence": 256
+      },
+      "dev_input": {
+        "time": 14080,
+        "actor": 14080,
+        "latest_id": 13312,
+        "support_id": 14080,
+        "sequence": 13312
+      },
+      "reserved_determined": {
+        "time": 24576,
+        "actor": 3072,
+        "latest_id": 24576,
+        "support_id": 24576,
+        "sequence": 24576
+      }
+    },
+    {
+      "fields": [
+        "time",
+        "id",
+        "action"
+      ],
+      "dev_determined": {
+        "time": 256,
+        "actor": 0,
+        "latest_id": 256,
+        "support_id": 256,
+        "sequence": 256
+      },
+      "dev_input": {
+        "time": 14336,
+        "actor": 14336,
+        "latest_id": 13568,
+        "support_id": 14336,
+        "sequence": 13568
+      },
+      "reserved_determined": {
+        "time": 24576,
+        "actor": 3072,
+        "latest_id": 24576,
+        "support_id": 24576,
+        "sequence": 24576
+      }
+    },
+    {
+      "fields": [
+        "time",
+        "action",
+        "id"
+      ],
+      "dev_determined": {
+        "time": 256,
+        "actor": 0,
+        "latest_id": 256,
+        "support_id": 256,
+        "sequence": 256
+      },
+      "dev_input": {
+        "time": 14336,
+        "actor": 14336,
+        "latest_id": 13568,
+        "support_id": 14336,
+        "sequence": 13568
+      },
+      "reserved_determined": {
+        "time": 24576,
+        "actor": 3072,
+        "latest_id": 24576,
+        "support_id": 24576,
+        "sequence": 24576
+      }
+    },
+    {
+      "fields": [
+        "id",
+        "action",
+        "actor"
+      ],
+      "dev_determined": {
+        "time": 0,
+        "actor": 256,
+        "latest_id": 256,
+        "support_id": 256,
+        "sequence": 256
+      },
+      "dev_input": {
+        "time": 13824,
+        "actor": 13824,
+        "latest_id": 13056,
+        "support_id": 13824,
+        "sequence": 13056
+      },
+      "reserved_determined": {
+        "time": 3072,
+        "actor": 24576,
+        "latest_id": 24576,
+        "support_id": 24576,
+        "sequence": 24576
+      }
+    },
+    {
+      "fields": [
+        "id",
+        "actor",
+        "action"
+      ],
+      "dev_determined": {
+        "time": 0,
+        "actor": 256,
+        "latest_id": 256,
+        "support_id": 256,
+        "sequence": 256
+      },
+      "dev_input": {
+        "time": 13824,
+        "actor": 13824,
+        "latest_id": 13056,
+        "support_id": 13824,
+        "sequence": 13056
+      },
+      "reserved_determined": {
+        "time": 3072,
+        "actor": 24576,
+        "latest_id": 24576,
+        "support_id": 24576,
+        "sequence": 24576
+      }
+    },
+    {
+      "fields": [
+        "action",
+        "id",
+        "actor"
+      ],
+      "dev_determined": {
+        "time": 0,
+        "actor": 256,
+        "latest_id": 256,
+        "support_id": 256,
+        "sequence": 256
+      },
+      "dev_input": {
+        "time": 13568,
+        "actor": 13568,
+        "latest_id": 12800,
+        "support_id": 13568,
+        "sequence": 12800
+      },
+      "reserved_determined": {
+        "time": 3072,
+        "actor": 24576,
+        "latest_id": 24576,
+        "support_id": 24576,
+        "sequence": 24576
+      }
+    },
+    {
+      "fields": [
+        "action",
+        "actor",
+        "id"
+      ],
+      "dev_determined": {
+        "time": 0,
+        "actor": 256,
+        "latest_id": 256,
+        "support_id": 256,
+        "sequence": 256
+      },
+      "dev_input": {
+        "time": 13568,
+        "actor": 13568,
+        "latest_id": 12800,
+        "support_id": 13568,
+        "sequence": 12800
+      },
+      "reserved_determined": {
+        "time": 3072,
+        "actor": 24576,
+        "latest_id": 24576,
+        "support_id": 24576,
+        "sequence": 24576
+      }
+    },
+    {
+      "fields": [
+        "actor",
+        "id",
+        "action"
+      ],
+      "dev_determined": {
+        "time": 0,
+        "actor": 256,
+        "latest_id": 256,
+        "support_id": 256,
+        "sequence": 256
+      },
+      "dev_input": {
+        "time": 13568,
+        "actor": 13568,
+        "latest_id": 12800,
+        "support_id": 13568,
+        "sequence": 12800
+      },
+      "reserved_determined": {
+        "time": 3072,
+        "actor": 24576,
+        "latest_id": 24576,
+        "support_id": 24576,
+        "sequence": 24576
+      }
+    },
+    {
+      "fields": [
+        "actor",
+        "action",
+        "id"
+      ],
+      "dev_determined": {
+        "time": 0,
+        "actor": 256,
+        "latest_id": 256,
+        "support_id": 256,
+        "sequence": 256
+      },
+      "dev_input": {
+        "time": 13568,
+        "actor": 13568,
+        "latest_id": 12800,
+        "support_id": 13568,
+        "sequence": 12800
+      },
+      "reserved_determined": {
+        "time": 3072,
+        "actor": 24576,
+        "latest_id": 24576,
+        "support_id": 24576,
+        "sequence": 24576
+      }
+    },
+    {
+      "fields": [
+        "id",
+        "time",
+        "actor"
+      ],
+      "dev_determined": {
+        "time": 192,
+        "actor": 192,
+        "latest_id": 256,
+        "support_id": 128,
+        "sequence": 0
+      },
+      "dev_input": {
+        "time": 13568,
+        "actor": 13568,
+        "latest_id": 12800,
+        "support_id": 13568,
+        "sequence": 12800
+      },
+      "reserved_determined": {
+        "time": 0,
+        "actor": 0,
+        "latest_id": 24576,
+        "support_id": 0,
+        "sequence": 0
+      }
+    },
+    {
+      "fields": [
+        "id",
+        "actor",
+        "time"
+      ],
+      "dev_determined": {
+        "time": 192,
+        "actor": 192,
+        "latest_id": 256,
+        "support_id": 128,
+        "sequence": 0
+      },
+      "dev_input": {
+        "time": 13568,
+        "actor": 13568,
+        "latest_id": 12800,
+        "support_id": 13568,
+        "sequence": 12800
+      },
+      "reserved_determined": {
+        "time": 0,
+        "actor": 0,
+        "latest_id": 24576,
+        "support_id": 0,
+        "sequence": 0
+      }
+    },
+    {
+      "fields": [
+        "time",
+        "id",
+        "actor"
+      ],
+      "dev_determined": {
+        "time": 192,
+        "actor": 192,
+        "latest_id": 256,
+        "support_id": 128,
+        "sequence": 0
+      },
+      "dev_input": {
+        "time": 13568,
+        "actor": 13568,
+        "latest_id": 12800,
+        "support_id": 13568,
+        "sequence": 12800
+      },
+      "reserved_determined": {
+        "time": 0,
+        "actor": 0,
+        "latest_id": 24576,
+        "support_id": 0,
+        "sequence": 0
+      }
+    },
+    {
+      "fields": [
+        "time",
+        "actor",
+        "id"
+      ],
+      "dev_determined": {
+        "time": 192,
+        "actor": 192,
+        "latest_id": 256,
+        "support_id": 128,
+        "sequence": 0
+      },
+      "dev_input": {
+        "time": 13568,
+        "actor": 13568,
+        "latest_id": 12800,
+        "support_id": 13568,
+        "sequence": 12800
+      },
+      "reserved_determined": {
+        "time": 0,
+        "actor": 0,
+        "latest_id": 24576,
+        "support_id": 0,
+        "sequence": 0
+      }
+    },
+    {
+      "fields": [
+        "actor",
+        "id",
+        "time"
+      ],
+      "dev_determined": {
+        "time": 192,
+        "actor": 192,
+        "latest_id": 256,
+        "support_id": 128,
+        "sequence": 0
+      },
+      "dev_input": {
+        "time": 13312,
+        "actor": 13312,
+        "latest_id": 12544,
+        "support_id": 13312,
+        "sequence": 12544
+      },
+      "reserved_determined": {
+        "time": 0,
+        "actor": 0,
+        "latest_id": 24576,
+        "support_id": 0,
+        "sequence": 0
+      }
+    },
+    {
+      "fields": [
+        "actor",
+        "time",
+        "id"
+      ],
+      "dev_determined": {
+        "time": 192,
+        "actor": 192,
+        "latest_id": 256,
+        "support_id": 128,
+        "sequence": 0
+      },
+      "dev_input": {
+        "time": 13312,
+        "actor": 13312,
+        "latest_id": 12544,
+        "support_id": 13312,
+        "sequence": 12544
+      },
+      "reserved_determined": {
+        "time": 0,
+        "actor": 0,
+        "latest_id": 24576,
+        "support_id": 0,
+        "sequence": 0
+      }
+    },
+    {
+      "fields": [
+        "action",
+        "time",
+        "actor"
+      ],
+      "dev_determined": {
+        "time": 256,
+        "actor": 256,
+        "latest_id": 0,
+        "support_id": 0,
+        "sequence": 256
+      },
+      "dev_input": {
+        "time": 14080,
+        "actor": 14080,
+        "latest_id": 13312,
+        "support_id": 14080,
+        "sequence": 13312
+      },
+      "reserved_determined": {
+        "time": 24576,
+        "actor": 24576,
+        "latest_id": 0,
+        "support_id": 3072,
+        "sequence": 24576
+      }
+    },
+    {
+      "fields": [
+        "action",
+        "actor",
+        "time"
+      ],
+      "dev_determined": {
+        "time": 256,
+        "actor": 256,
+        "latest_id": 0,
+        "support_id": 0,
+        "sequence": 256
+      },
+      "dev_input": {
+        "time": 14080,
+        "actor": 14080,
+        "latest_id": 13312,
+        "support_id": 14080,
+        "sequence": 13312
+      },
+      "reserved_determined": {
+        "time": 24576,
+        "actor": 24576,
+        "latest_id": 0,
+        "support_id": 3072,
+        "sequence": 24576
+      }
+    },
+    {
+      "fields": [
+        "time",
+        "action",
+        "actor"
+      ],
+      "dev_determined": {
+        "time": 256,
+        "actor": 256,
+        "latest_id": 0,
+        "support_id": 0,
+        "sequence": 256
+      },
+      "dev_input": {
+        "time": 14336,
+        "actor": 14336,
+        "latest_id": 13568,
+        "support_id": 14336,
+        "sequence": 13568
+      },
+      "reserved_determined": {
+        "time": 24576,
+        "actor": 24576,
+        "latest_id": 0,
+        "support_id": 3072,
+        "sequence": 24576
+      }
+    },
+    {
+      "fields": [
+        "time",
+        "actor",
+        "action"
+      ],
+      "dev_determined": {
+        "time": 256,
+        "actor": 256,
+        "latest_id": 0,
+        "support_id": 0,
+        "sequence": 256
+      },
+      "dev_input": {
+        "time": 14336,
+        "actor": 14336,
+        "latest_id": 13568,
+        "support_id": 14336,
+        "sequence": 13568
+      },
+      "reserved_determined": {
+        "time": 24576,
+        "actor": 24576,
+        "latest_id": 0,
+        "support_id": 3072,
+        "sequence": 24576
+      }
+    },
+    {
+      "fields": [
+        "actor",
+        "action",
+        "time"
+      ],
+      "dev_determined": {
+        "time": 256,
+        "actor": 256,
+        "latest_id": 0,
+        "support_id": 0,
+        "sequence": 256
+      },
+      "dev_input": {
+        "time": 14080,
+        "actor": 14080,
+        "latest_id": 13312,
+        "support_id": 14080,
+        "sequence": 13312
+      },
+      "reserved_determined": {
+        "time": 24576,
+        "actor": 24576,
+        "latest_id": 0,
+        "support_id": 3072,
+        "sequence": 24576
+      }
+    },
+    {
+      "fields": [
+        "actor",
+        "time",
+        "action"
+      ],
+      "dev_determined": {
+        "time": 256,
+        "actor": 256,
+        "latest_id": 0,
+        "support_id": 0,
+        "sequence": 256
+      },
+      "dev_input": {
+        "time": 14080,
+        "actor": 14080,
+        "latest_id": 13312,
+        "support_id": 14080,
+        "sequence": 13312
+      },
+      "reserved_determined": {
+        "time": 24576,
+        "actor": 24576,
+        "latest_id": 0,
+        "support_id": 3072,
+        "sequence": 24576
+      }
+    },
+    {
+      "fields": [
+        "id",
+        "action",
+        "time",
+        "actor"
+      ],
+      "dev_determined": {
+        "time": 256,
+        "actor": 256,
+        "latest_id": 256,
+        "support_id": 256,
+        "sequence": 256
+      },
+      "dev_input": {
+        "time": 16128,
+        "actor": 16128,
+        "latest_id": 15360,
+        "support_id": 16128,
+        "sequence": 15360
+      },
+      "reserved_determined": {
+        "time": 24576,
+        "actor": 24576,
+        "latest_id": 24576,
+        "support_id": 24576,
+        "sequence": 24576
+      }
+    },
+    {
+      "fields": [
+        "id",
+        "action",
+        "actor",
+        "time"
+      ],
+      "dev_determined": {
+        "time": 256,
+        "actor": 256,
+        "latest_id": 256,
+        "support_id": 256,
+        "sequence": 256
+      },
+      "dev_input": {
+        "time": 16128,
+        "actor": 16128,
+        "latest_id": 15360,
+        "support_id": 16128,
+        "sequence": 15360
+      },
+      "reserved_determined": {
+        "time": 24576,
+        "actor": 24576,
+        "latest_id": 24576,
+        "support_id": 24576,
+        "sequence": 24576
+      }
+    },
+    {
+      "fields": [
+        "id",
+        "time",
+        "action",
+        "actor"
+      ],
+      "dev_determined": {
+        "time": 256,
+        "actor": 256,
+        "latest_id": 256,
+        "support_id": 256,
+        "sequence": 256
+      },
+      "dev_input": {
+        "time": 16128,
+        "actor": 16128,
+        "latest_id": 15360,
+        "support_id": 16128,
+        "sequence": 15360
+      },
+      "reserved_determined": {
+        "time": 24576,
+        "actor": 24576,
+        "latest_id": 24576,
+        "support_id": 24576,
+        "sequence": 24576
+      }
+    },
+    {
+      "fields": [
+        "id",
+        "time",
+        "actor",
+        "action"
+      ],
+      "dev_determined": {
+        "time": 256,
+        "actor": 256,
+        "latest_id": 256,
+        "support_id": 256,
+        "sequence": 256
+      },
+      "dev_input": {
+        "time": 16128,
+        "actor": 16128,
+        "latest_id": 15360,
+        "support_id": 16128,
+        "sequence": 15360
+      },
+      "reserved_determined": {
+        "time": 24576,
+        "actor": 24576,
+        "latest_id": 24576,
+        "support_id": 24576,
+        "sequence": 24576
+      }
+    },
+    {
+      "fields": [
+        "id",
+        "actor",
+        "action",
+        "time"
+      ],
+      "dev_determined": {
+        "time": 256,
+        "actor": 256,
+        "latest_id": 256,
+        "support_id": 256,
+        "sequence": 256
+      },
+      "dev_input": {
+        "time": 16128,
+        "actor": 16128,
+        "latest_id": 15360,
+        "support_id": 16128,
+        "sequence": 15360
+      },
+      "reserved_determined": {
+        "time": 24576,
+        "actor": 24576,
+        "latest_id": 24576,
+        "support_id": 24576,
+        "sequence": 24576
+      }
+    },
+    {
+      "fields": [
+        "id",
+        "actor",
+        "time",
+        "action"
+      ],
+      "dev_determined": {
+        "time": 256,
+        "actor": 256,
+        "latest_id": 256,
+        "support_id": 256,
+        "sequence": 256
+      },
+      "dev_input": {
+        "time": 16128,
+        "actor": 16128,
+        "latest_id": 15360,
+        "support_id": 16128,
+        "sequence": 15360
+      },
+      "reserved_determined": {
+        "time": 24576,
+        "actor": 24576,
+        "latest_id": 24576,
+        "support_id": 24576,
+        "sequence": 24576
+      }
+    },
+    {
+      "fields": [
+        "action",
+        "id",
+        "time",
+        "actor"
+      ],
+      "dev_determined": {
+        "time": 256,
+        "actor": 256,
+        "latest_id": 256,
+        "support_id": 256,
+        "sequence": 256
+      },
+      "dev_input": {
+        "time": 15872,
+        "actor": 15872,
+        "latest_id": 15104,
+        "support_id": 15872,
+        "sequence": 15104
+      },
+      "reserved_determined": {
+        "time": 24576,
+        "actor": 24576,
+        "latest_id": 24576,
+        "support_id": 24576,
+        "sequence": 24576
+      }
+    },
+    {
+      "fields": [
+        "action",
+        "id",
+        "actor",
+        "time"
+      ],
+      "dev_determined": {
+        "time": 256,
+        "actor": 256,
+        "latest_id": 256,
+        "support_id": 256,
+        "sequence": 256
+      },
+      "dev_input": {
+        "time": 15872,
+        "actor": 15872,
+        "latest_id": 15104,
+        "support_id": 15872,
+        "sequence": 15104
+      },
+      "reserved_determined": {
+        "time": 24576,
+        "actor": 24576,
+        "latest_id": 24576,
+        "support_id": 24576,
+        "sequence": 24576
+      }
+    },
+    {
+      "fields": [
+        "action",
+        "time",
+        "id",
+        "actor"
+      ],
+      "dev_determined": {
+        "time": 256,
+        "actor": 256,
+        "latest_id": 256,
+        "support_id": 256,
+        "sequence": 256
+      },
+      "dev_input": {
+        "time": 15872,
+        "actor": 15872,
+        "latest_id": 15104,
+        "support_id": 15872,
+        "sequence": 15104
+      },
+      "reserved_determined": {
+        "time": 24576,
+        "actor": 24576,
+        "latest_id": 24576,
+        "support_id": 24576,
+        "sequence": 24576
+      }
+    },
+    {
+      "fields": [
+        "action",
+        "time",
+        "actor",
+        "id"
+      ],
+      "dev_determined": {
+        "time": 256,
+        "actor": 256,
+        "latest_id": 256,
+        "support_id": 256,
+        "sequence": 256
+      },
+      "dev_input": {
+        "time": 15872,
+        "actor": 15872,
+        "latest_id": 15104,
+        "support_id": 15872,
+        "sequence": 15104
+      },
+      "reserved_determined": {
+        "time": 24576,
+        "actor": 24576,
+        "latest_id": 24576,
+        "support_id": 24576,
+        "sequence": 24576
+      }
+    },
+    {
+      "fields": [
+        "action",
+        "actor",
+        "id",
+        "time"
+      ],
+      "dev_determined": {
+        "time": 256,
+        "actor": 256,
+        "latest_id": 256,
+        "support_id": 256,
+        "sequence": 256
+      },
+      "dev_input": {
+        "time": 15872,
+        "actor": 15872,
+        "latest_id": 15104,
+        "support_id": 15872,
+        "sequence": 15104
+      },
+      "reserved_determined": {
+        "time": 24576,
+        "actor": 24576,
+        "latest_id": 24576,
+        "support_id": 24576,
+        "sequence": 24576
+      }
+    },
+    {
+      "fields": [
+        "action",
+        "actor",
+        "time",
+        "id"
+      ],
+      "dev_determined": {
+        "time": 256,
+        "actor": 256,
+        "latest_id": 256,
+        "support_id": 256,
+        "sequence": 256
+      },
+      "dev_input": {
+        "time": 15872,
+        "actor": 15872,
+        "latest_id": 15104,
+        "support_id": 15872,
+        "sequence": 15104
+      },
+      "reserved_determined": {
+        "time": 24576,
+        "actor": 24576,
+        "latest_id": 24576,
+        "support_id": 24576,
+        "sequence": 24576
+      }
+    },
+    {
+      "fields": [
+        "time",
+        "id",
+        "action",
+        "actor"
+      ],
+      "dev_determined": {
+        "time": 256,
+        "actor": 256,
+        "latest_id": 256,
+        "support_id": 256,
+        "sequence": 256
+      },
+      "dev_input": {
+        "time": 16128,
+        "actor": 16128,
+        "latest_id": 15360,
+        "support_id": 16128,
+        "sequence": 15360
+      },
+      "reserved_determined": {
+        "time": 24576,
+        "actor": 24576,
+        "latest_id": 24576,
+        "support_id": 24576,
+        "sequence": 24576
+      }
+    },
+    {
+      "fields": [
+        "time",
+        "id",
+        "actor",
+        "action"
+      ],
+      "dev_determined": {
+        "time": 256,
+        "actor": 256,
+        "latest_id": 256,
+        "support_id": 256,
+        "sequence": 256
+      },
+      "dev_input": {
+        "time": 16128,
+        "actor": 16128,
+        "latest_id": 15360,
+        "support_id": 16128,
+        "sequence": 15360
+      },
+      "reserved_determined": {
+        "time": 24576,
+        "actor": 24576,
+        "latest_id": 24576,
+        "support_id": 24576,
+        "sequence": 24576
+      }
+    },
+    {
+      "fields": [
+        "time",
+        "action",
+        "id",
+        "actor"
+      ],
+      "dev_determined": {
+        "time": 256,
+        "actor": 256,
+        "latest_id": 256,
+        "support_id": 256,
+        "sequence": 256
+      },
+      "dev_input": {
+        "time": 16128,
+        "actor": 16128,
+        "latest_id": 15360,
+        "support_id": 16128,
+        "sequence": 15360
+      },
+      "reserved_determined": {
+        "time": 24576,
+        "actor": 24576,
+        "latest_id": 24576,
+        "support_id": 24576,
+        "sequence": 24576
+      }
+    },
+    {
+      "fields": [
+        "time",
+        "action",
+        "actor",
+        "id"
+      ],
+      "dev_determined": {
+        "time": 256,
+        "actor": 256,
+        "latest_id": 256,
+        "support_id": 256,
+        "sequence": 256
+      },
+      "dev_input": {
+        "time": 16128,
+        "actor": 16128,
+        "latest_id": 15360,
+        "support_id": 16128,
+        "sequence": 15360
+      },
+      "reserved_determined": {
+        "time": 24576,
+        "actor": 24576,
+        "latest_id": 24576,
+        "support_id": 24576,
+        "sequence": 24576
+      }
+    },
+    {
+      "fields": [
+        "time",
+        "actor",
+        "id",
+        "action"
+      ],
+      "dev_determined": {
+        "time": 256,
+        "actor": 256,
+        "latest_id": 256,
+        "support_id": 256,
+        "sequence": 256
+      },
+      "dev_input": {
+        "time": 16128,
+        "actor": 16128,
+        "latest_id": 15360,
+        "support_id": 16128,
+        "sequence": 15360
+      },
+      "reserved_determined": {
+        "time": 24576,
+        "actor": 24576,
+        "latest_id": 24576,
+        "support_id": 24576,
+        "sequence": 24576
+      }
+    },
+    {
+      "fields": [
+        "time",
+        "actor",
+        "action",
+        "id"
+      ],
+      "dev_determined": {
+        "time": 256,
+        "actor": 256,
+        "latest_id": 256,
+        "support_id": 256,
+        "sequence": 256
+      },
+      "dev_input": {
+        "time": 16128,
+        "actor": 16128,
+        "latest_id": 15360,
+        "support_id": 16128,
+        "sequence": 15360
+      },
+      "reserved_determined": {
+        "time": 24576,
+        "actor": 24576,
+        "latest_id": 24576,
+        "support_id": 24576,
+        "sequence": 24576
+      }
+    },
+    {
+      "fields": [
+        "actor",
+        "id",
+        "action",
+        "time"
+      ],
+      "dev_determined": {
+        "time": 256,
+        "actor": 256,
+        "latest_id": 256,
+        "support_id": 256,
+        "sequence": 256
+      },
+      "dev_input": {
+        "time": 15872,
+        "actor": 15872,
+        "latest_id": 15104,
+        "support_id": 15872,
+        "sequence": 15104
+      },
+      "reserved_determined": {
+        "time": 24576,
+        "actor": 24576,
+        "latest_id": 24576,
+        "support_id": 24576,
+        "sequence": 24576
+      }
+    },
+    {
+      "fields": [
+        "actor",
+        "id",
+        "time",
+        "action"
+      ],
+      "dev_determined": {
+        "time": 256,
+        "actor": 256,
+        "latest_id": 256,
+        "support_id": 256,
+        "sequence": 256
+      },
+      "dev_input": {
+        "time": 15872,
+        "actor": 15872,
+        "latest_id": 15104,
+        "support_id": 15872,
+        "sequence": 15104
+      },
+      "reserved_determined": {
+        "time": 24576,
+        "actor": 24576,
+        "latest_id": 24576,
+        "support_id": 24576,
+        "sequence": 24576
+      }
+    },
+    {
+      "fields": [
+        "actor",
+        "action",
+        "id",
+        "time"
+      ],
+      "dev_determined": {
+        "time": 256,
+        "actor": 256,
+        "latest_id": 256,
+        "support_id": 256,
+        "sequence": 256
+      },
+      "dev_input": {
+        "time": 15872,
+        "actor": 15872,
+        "latest_id": 15104,
+        "support_id": 15872,
+        "sequence": 15104
+      },
+      "reserved_determined": {
+        "time": 24576,
+        "actor": 24576,
+        "latest_id": 24576,
+        "support_id": 24576,
+        "sequence": 24576
+      }
+    },
+    {
+      "fields": [
+        "actor",
+        "action",
+        "time",
+        "id"
+      ],
+      "dev_determined": {
+        "time": 256,
+        "actor": 256,
+        "latest_id": 256,
+        "support_id": 256,
+        "sequence": 256
+      },
+      "dev_input": {
+        "time": 15872,
+        "actor": 15872,
+        "latest_id": 15104,
+        "support_id": 15872,
+        "sequence": 15104
+      },
+      "reserved_determined": {
+        "time": 24576,
+        "actor": 24576,
+        "latest_id": 24576,
+        "support_id": 24576,
+        "sequence": 24576
+      }
+    },
+    {
+      "fields": [
+        "actor",
+        "time",
+        "id",
+        "action"
+      ],
+      "dev_determined": {
+        "time": 256,
+        "actor": 256,
+        "latest_id": 256,
+        "support_id": 256,
+        "sequence": 256
+      },
+      "dev_input": {
+        "time": 15872,
+        "actor": 15872,
+        "latest_id": 15104,
+        "support_id": 15872,
+        "sequence": 15104
+      },
+      "reserved_determined": {
+        "time": 24576,
+        "actor": 24576,
+        "latest_id": 24576,
+        "support_id": 24576,
+        "sequence": 24576
+      }
+    },
+    {
+      "fields": [
+        "actor",
+        "time",
+        "action",
+        "id"
+      ],
+      "dev_determined": {
+        "time": 256,
+        "actor": 256,
+        "latest_id": 256,
+        "support_id": 256,
+        "sequence": 256
+      },
+      "dev_input": {
+        "time": 15872,
+        "actor": 15872,
+        "latest_id": 15104,
+        "support_id": 15872,
+        "sequence": 15104
+      },
+      "reserved_determined": {
+        "time": 24576,
+        "actor": 24576,
+        "latest_id": 24576,
+        "support_id": 24576,
+        "sequence": 24576
+      }
+    }
+  ]
+}

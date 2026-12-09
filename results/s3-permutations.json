@@ -1,0 +1,430 @@
+{
+  "offline": {
+    "factorial_cells": 1056,
+    "by_task": {
+      "entity_field": {
+        "per_arm_cells": 12,
+        "changed_pairs_of_six": 3,
+        "select_before_filter_wrong_of_twelve": 6,
+        "l0_range": {
+          "english": [
+            55,
+            55
+          ],
+          "english_steps": [
+            63,
+            63
+          ],
+          "pipeline": [
+            63,
+            63
+          ],
+          "half_brackets": [
+            72,
+            72
+          ],
+          "brackets": [
+            65,
+            65
+          ],
+          "brackets_one_alias": [
+            72,
+            72
+          ],
+          "brackets_aliases": [
+            93,
+            93
+          ],
+          "prefix": [
+            71,
+            71
+          ]
+        }
+      },
+      "filter_order": {
+        "per_arm_cells": 24,
+        "changed_pairs_of_six": 3,
+        "select_before_filter_wrong_of_twelve": 6,
+        "l0_range": {
+          "english": [
+            61,
+            61
+          ],
+          "english_steps": [
+            69,
+            69
+          ],
+          "pipeline": [
+            69,
+            69
+          ],
+          "half_brackets": [
+            77,
+            77
+          ],
+          "brackets": [
+            70,
+            70
+          ],
+          "brackets_one_alias": [
+            77,
+            77
+          ],
+          "brackets_aliases": [
+            97,
+            97
+          ],
+          "prefix": [
+            77,
+            77
+          ]
+        }
+      },
+      "exception_scope": {
+        "per_arm_cells": 72,
+        "changed_pairs_of_six": 3,
+        "select_before_filter_wrong_of_twelve": 6,
+        "l0_range": {
+          "english": [
+            64,
+            64
+          ],
+          "english_steps": [
+            72,
+            72
+          ],
+          "pipeline": [
+            72,
+            74
+          ],
+          "half_brackets": [
+            79,
+            79
+          ],
+          "brackets": [
+            72,
+            72
+          ],
+          "brackets_one_alias": [
+            79,
+            79
+          ],
+          "brackets_aliases": [
+            99,
+            99
+          ],
+          "prefix": [
+            82,
+            82
+          ]
+        }
+      },
+      "source_binding": {
+        "per_arm_cells": 24,
+        "changed_pairs_of_six": 3,
+        "select_before_filter_wrong_of_twelve": 4,
+        "l0_range": {
+          "english": [
+            61,
+            61
+          ],
+          "english_steps": [
+            69,
+            69
+          ],
+          "pipeline": [
+            69,
+            69
+          ],
+          "half_brackets": [
+            77,
+            77
+          ],
+          "brackets": [
+            70,
+            70
+          ],
+          "brackets_one_alias": [
+            77,
+            77
+          ],
+          "brackets_aliases": [
+            97,
+            97
+          ],
+          "prefix": [
+            77,
+            77
+          ]
+        }
+      }
+    }
+  },
+  "panels": {
+    "a": {
+      "english": {
+        "scheduled": 48,
+        "scores": {
+          "correct": 48
+        },
+        "usage": {
+          "calls": 48,
+          "missing_usage": 0,
+          "uncached": 233436,
+          "cached": 344832,
+          "output": 2381,
+          "seconds": 241.682
+        },
+        "l0": 2892,
+        "app_input": 7404,
+        "app_input_per_correct": 154.25,
+        "median_call_seconds": 4.8960228997748345,
+        "changed_pairs": [
+          12,
+          12
+        ],
+        "invariant_pairs": [
+          12,
+          12
+        ]
+      },
+      "english_steps": {
+        "scheduled": 48,
+        "scores": {
+          "correct": 48
+        },
+        "usage": {
+          "calls": 48,
+          "missing_usage": 0,
+          "uncached": 266488,
+          "cached": 312192,
+          "output": 2421,
+          "seconds": 237.826
+        },
+        "l0": 3276,
+        "app_input": 7788,
+        "app_input_per_correct": 162.25,
+        "median_call_seconds": 4.588692050194368,
+        "changed_pairs": [
+          12,
+          12
+        ],
+        "invariant_pairs": [
+          12,
+          12
+        ]
+      },
+      "pipeline": {
+        "scheduled": 48,
+        "scores": {
+          "wrong": 1,
+          "correct": 47
+        },
+        "usage": {
+          "calls": 48,
+          "missing_usage": 0,
+          "uncached": 269930,
+          "cached": 308736,
+          "output": 2395,
+          "seconds": 236.504
+        },
+        "l0": 3276,
+        "app_input": 7788,
+        "app_input_per_correct": 165.70212765957447,
+        "median_call_seconds": 4.735186350299045,
+        "changed_pairs": [
+          12,
+          12
+        ],
+        "invariant_pairs": [
+          11,
+          12
+        ]
+      }
+    },
+    "b": {
+      "english": {
+        "scheduled": 12,
+        "scores": {
+          "correct": 12
+        },
+        "usage": {
+          "calls": 12,
+          "missing_usage": 0,
+          "uncached": 65118,
+          "cached": 79872,
+          "output": 590,
+          "seconds": 64.567
+        },
+        "l0": 768,
+        "app_input": 2256,
+        "app_input_per_correct": 188.0,
+        "median_call_seconds": 4.985492200125009,
+        "breakdown": {
+          "empty": {
+            "correct": 6,
+            "scheduled": 6,
+            "attempted": 6,
+            "app_input": 1128
+          },
+          "survivor": {
+            "correct": 6,
+            "scheduled": 6,
+            "attempted": 6,
+            "app_input": 1128
+          }
+        }
+      },
+      "english_steps": {
+        "scheduled": 12,
+        "scores": {
+          "correct": 12
+        },
+        "usage": {
+          "calls": 12,
+          "missing_usage": 0,
+          "uncached": 57904,
+          "cached": 87168,
+          "output": 530,
+          "seconds": 56.224
+        },
+        "l0": 864,
+        "app_input": 2352,
+        "app_input_per_correct": 196.0,
+        "median_call_seconds": 4.666677150176838,
+        "breakdown": {
+          "survivor": {
+            "correct": 6,
+            "scheduled": 6,
+            "attempted": 6,
+            "app_input": 1176
+          },
+          "empty": {
+            "correct": 6,
+            "scheduled": 6,
+            "attempted": 6,
+            "app_input": 1176
+          }
+        }
+      },
+      "pipeline": {
+        "scheduled": 12,
+        "scores": {
+          "correct": 12
+        },
+        "usage": {
+          "calls": 12,
+          "missing_usage": 0,
+          "uncached": 54074,
+          "cached": 91008,
+          "output": 546,
+          "seconds": 64.25
+        },
+        "l0": 872,
+        "app_input": 2360,
+        "app_input_per_correct": 196.66666666666666,
+        "median_call_seconds": 5.251526649808511,
+        "breakdown": {
+          "empty": {
+            "correct": 6,
+            "scheduled": 6,
+            "attempted": 6,
+            "app_input": 1180
+          },
+          "survivor": {
+            "correct": 6,
+            "scheduled": 6,
+            "attempted": 6,
+            "app_input": 1180
+          }
+        }
+      }
+    },
+    "c": {
+      "english_steps": {
+        "scheduled": 12,
+        "scores": {
+          "correct": 12
+        },
+        "usage": {
+          "calls": 12,
+          "missing_usage": 0,
+          "uncached": 63974,
+          "cached": 80256,
+          "output": 670,
+          "seconds": 57.563
+        },
+        "l0": 1100,
+        "app_input": 1516,
+        "app_input_per_correct": 126.33333333333333,
+        "median_call_seconds": 4.484378600027412,
+        "breakdown": {
+          "anchors_time": {
+            "correct": 4,
+            "scheduled": 4,
+            "attempted": 4,
+            "app_input": 484
+          },
+          "full": {
+            "correct": 4,
+            "scheduled": 4,
+            "attempted": 4,
+            "app_input": 584
+          },
+          "anchors_status": {
+            "correct": 4,
+            "scheduled": 4,
+            "attempted": 4,
+            "app_input": 448
+          }
+        }
+      },
+      "pipeline": {
+        "scheduled": 12,
+        "scores": {
+          "correct": 12
+        },
+        "usage": {
+          "calls": 12,
+          "missing_usage": 0,
+          "uncached": 49768,
+          "cached": 94464,
+          "output": 632,
+          "seconds": 56.372
+        },
+        "l0": 1100,
+        "app_input": 1516,
+        "app_input_per_correct": 126.33333333333333,
+        "median_call_seconds": 4.581424000207335,
+        "breakdown": {
+          "anchors_time": {
+            "correct": 4,
+            "scheduled": 4,
+            "attempted": 4,
+            "app_input": 484
+          },
+          "anchors_status": {
+            "correct": 4,
+            "scheduled": 4,
+            "attempted": 4,
+            "app_input": 448
+          },
+          "full": {
+            "correct": 4,
+            "scheduled": 4,
+            "attempted": 4,
+            "app_input": 584
+          }
+        }
+      }
+    }
+  },
+  "physical": {
+    "calls": 204,
+    "missing_usage": 0,
+    "uncached": 1060692,
+    "cached": 1398528,
+    "output": 10165,
+    "seconds": 1014.989
+  }
+}
