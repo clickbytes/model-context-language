@@ -7,6 +7,7 @@ from pathlib import Path
 import handoff
 import handoff_design as h1
 import handoff_ids as h1b
+import handoff_encoder as h1c
 
 BASE = h1.CASES["base"]
 HISTORIES = {"base": BASE, "later": BASE.replace("11:00 dispatch time PROPOSED",
@@ -27,8 +28,14 @@ def schedule():
     return cells
 
 
-def base_senders(rows, series):
-    if series == "h2b":
+def base_senders(rows, series, encoder_rows=None):
+    saved = {r["arm"]: r["calls"][0] for r in rows if r["case"] == "base" and r["arm"] != "history"}
+    if series == "h2c":
+        scores = h1c.replay(encoder_rows, rows)
+        eligible = [v["sender_and_receiver_ids"] for v in scores.values()]
+        eligible += [v for k, v in h1b.replay(rows).items() if k.endswith("/summary/ids")]
+        saved.update({r["arm"]: r["calls"][0] for r in encoder_rows if r["case"] == "base"})
+    elif series == "h2b":
         scores = h1b.replay(rows)
         eligible = [v for k, v in scores.items() if k.endswith("/ids") and "/history/" not in k]
     else:
@@ -36,7 +43,11 @@ def base_senders(rows, series):
         eligible = [v for k, v in scores.items() if not k.endswith("/history")]
     if not all(eligible):
         raise ValueError(f"{series} gate closed: a compressed arm failed the prerequisite task")
-    return {r["arm"]: r["calls"][0] for r in rows if r["case"] == "base" and r["arm"] != "history"}
+    return saved
+
+
+def sender(series, arm, history):
+    return h1c.sender(arm, history) if series == "h2c" and arm in h1c.ARMS else h1.sender(arm, history)
 
 
 def get_packet(case, arm, saved, new, histories):
@@ -53,7 +64,7 @@ def run_cell(case, arm, call, saved, series, histories):
         if case == "base":
             reused = saved[arm]["id"]
         else:
-            calls.append(call(f"{series}-{case}-{arm}-send", h1.sender(arm, histories[case])))
+            calls.append(call(f"{series}-{case}-{arm}-send", sender(series, arm, histories[case])))
     packet = get_packet(case, arm, saved, calls[0] if calls else None, histories)
     if packet is not None:
         calls.append(call(f"{series}-{case}-{arm}-receive", h1.messages(QUESTION + HELP[arm], packet)))
@@ -74,7 +85,7 @@ def replay(rows, saved, series, histories, keys):
             raise ValueError("Wrong reused sender reference")
         if arm != "history" and case != "base":
             send = next(cap_iter)
-            handoff.verify_call(send, f"{series}-{case}-{arm}-send", h1.sender(arm, histories[case]))
+            handoff.verify_call(send, f"{series}-{case}-{arm}-send", sender(series, arm, histories[case]))
         packet = get_packet(case, arm, saved, send, histories)
         packets[case, arm] = packet
         category = "sender failure"
@@ -105,10 +116,13 @@ if __name__ == "__main__":
     cli.add_argument("command", choices=["collect", "replay"])
     cli.add_argument("h1", type=Path)
     cli.add_argument("archive", type=Path)
-    cli.add_argument("--series", choices=("h2", "h2b"), default="h2")
+    cli.add_argument("--series", choices=("h2", "h2b", "h2c"), default="h2")
+    cli.add_argument("--encoder", type=Path, help="H1c encoder archive, required for h2c")
     args = cli.parse_args()
-    saved = base_senders(handoff.read(args.h1), args.series)
-    histories, keys = (H1B_TWIN, H1B_KEYS) if args.series == "h2b" else (HISTORIES, KEYS)
+    if args.series == "h2c" and not args.encoder:
+        cli.error("--encoder is required for h2c")
+    saved = base_senders(handoff.read(args.h1), args.series, handoff.read(args.encoder) if args.encoder else None)
+    histories, keys = (HISTORIES, KEYS) if args.series == "h2" else (H1B_TWIN, H1B_KEYS)
     if args.command == "collect":
         handoff.collect(args.archive, schedule(),
                         lambda case, arm, call: run_cell(case, arm, call, saved, args.series, histories),
