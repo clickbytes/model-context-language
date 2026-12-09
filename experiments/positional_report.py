@@ -10,11 +10,12 @@ from handoff_cost import text_size, usage
 import positional_trial as trial
 
 
-def report(caps, encoder):
-    scored = trial.replay(caps)
+def report(caps, encoder, *, assignments=trial.schedule, replay=trial.replay):
+    scored = replay(caps)
+    grid = assignments()
     matrix = {}
     for arm in trial.ARMS:
-        rows = [r for r in trial.schedule() if r["arm"] == arm]
+        rows = [r for r in grid if r["arm"] == arm]
         observed = [(r, c, s) for r, c, s in scored if r["arm"] == arm]
         marks = {r["id"]: s for r, c, s in observed}
         calls = [c for _, c, _ in observed]

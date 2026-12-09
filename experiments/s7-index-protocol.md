@@ -1,0 +1,7 @@
+# S7 — compiled index versus field-name lookup
+
+In S5 all 36 paired host/model reader inputs were byte-identical. Two paired outcomes differed, both on the latest ID in the twin history. A routing policy must avoid choosing a layout on the basis of such single-return differences.
+
+For a query whose answer is the last row's ID, the host already knows the column schema. Compare (a) the exact S5 named-column scalar instruction, (b) plain English with the ordinal compiled into L0, and (c) a compact Python-style index compiled into L0. For a given case and layout all arms receive byte-identical L1. The host supplies the index before reading the payload and does not compute the value. Preserve all complete legends. This optimization assumes ordered arrays, a known layout, a trusted preceding job selection and a scalar answer.
+
+Cross all six column orders with three arms. Use two new nonempty histories made by changing row order, including a numeric-looking ID and a final pending row, plus an empty array. Schedule two independent first answers in each nonempty cell and one in each empty cell. This totals 90 calls: 72 nonempty and 18 empty. Freeze prompts, keys, shuffle and stop rules before collection. Use GPT-6 Luna/xhigh. A first-answer pass requires the correct JSON type and value. For each nonempty cell count whether both planned repetitions pass or disagree. Advance the shortest complete L0 among those with perfect correctness on all 30 scheduled answers per arm. If no arm passes this gate, preserve the incumbent and report the failure.

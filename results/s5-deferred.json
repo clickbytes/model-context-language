@@ -1,0 +1,388 @@
+{
+  "physical": {
+    "calls": 108,
+    "missing_usage": 0,
+    "uncached": 503791,
+    "cached": 781184,
+    "output": 6822,
+    "seconds": 591.167
+  },
+  "direct_contract": {
+    "plain": {
+      "scheduled": 12,
+      "scores": {
+        "correct": 10,
+        "wrong": 2
+      },
+      "correct_value_in_singleton": 2,
+      "app_input": 2023,
+      "usage": {
+        "calls": 12,
+        "missing_usage": 0,
+        "uncached": 54984,
+        "cached": 87552,
+        "output": 785,
+        "seconds": 74.202
+      }
+    },
+    "scalar": {
+      "scheduled": 12,
+      "scores": {
+        "correct": 12
+      },
+      "correct_value_in_singleton": 0,
+      "app_input": 2047,
+      "usage": {
+        "calls": 12,
+        "missing_usage": 0,
+        "uncached": 52902,
+        "cached": 90752,
+        "output": 572,
+        "seconds": 55.62
+      }
+    }
+  },
+  "shared_direct": {
+    "scheduled": 6,
+    "scores": {
+      "correct": 6
+    },
+    "input": 1025,
+    "usage": {
+      "calls": 6,
+      "missing_usage": 0,
+      "uncached": 28000,
+      "cached": 43776,
+      "output": 292,
+      "seconds": 28.424
+    }
+  },
+  "by_layout": [
+    {
+      "fields": [
+        "id",
+        "status",
+        "copies"
+      ],
+      "sender_fidelity": [
+        2,
+        2
+      ],
+      "sender_input": 391,
+      "sender_usage": {
+        "calls": 2,
+        "missing_usage": 0,
+        "uncached": 9583,
+        "cached": 14592,
+        "output": 217,
+        "seconds": 11.099
+      },
+      "host": {
+        "scheduled": 6,
+        "scores": {
+          "correct": 6
+        },
+        "receiver_input": 479,
+        "standalone_input": 479,
+        "usage": {
+          "calls": 6,
+          "missing_usage": 0,
+          "uncached": 34871,
+          "cached": 36480,
+          "output": 391,
+          "seconds": 34.06
+        },
+        "reads_to_break_even": 1
+      },
+      "model": {
+        "scheduled": 6,
+        "scores": {
+          "correct": 6
+        },
+        "receiver_input": 479,
+        "standalone_input": 870,
+        "usage": {
+          "calls": 8,
+          "missing_usage": 0,
+          "uncached": 37026,
+          "cached": 58368,
+          "output": 599,
+          "seconds": 48.906
+        },
+        "reads_to_break_even": 3
+      }
+    },
+    {
+      "fields": [
+        "id",
+        "copies",
+        "status"
+      ],
+      "sender_fidelity": [
+        2,
+        2
+      ],
+      "sender_input": 391,
+      "sender_usage": {
+        "calls": 2,
+        "missing_usage": 0,
+        "uncached": 16881,
+        "cached": 7296,
+        "output": 194,
+        "seconds": 10.662
+      },
+      "host": {
+        "scheduled": 6,
+        "scores": {
+          "correct": 6
+        },
+        "receiver_input": 479,
+        "standalone_input": 479,
+        "usage": {
+          "calls": 6,
+          "missing_usage": 0,
+          "uncached": 20917,
+          "cached": 50176,
+          "output": 267,
+          "seconds": 31.628
+        },
+        "reads_to_break_even": 1
+      },
+      "model": {
+        "scheduled": 6,
+        "scores": {
+          "correct": 6
+        },
+        "receiver_input": 479,
+        "standalone_input": 870,
+        "usage": {
+          "calls": 8,
+          "missing_usage": 0,
+          "uncached": 41122,
+          "cached": 54272,
+          "output": 562,
+          "seconds": 38.181
+        },
+        "reads_to_break_even": 3
+      }
+    },
+    {
+      "fields": [
+        "status",
+        "id",
+        "copies"
+      ],
+      "sender_fidelity": [
+        2,
+        2
+      ],
+      "sender_input": 391,
+      "sender_usage": {
+        "calls": 2,
+        "missing_usage": 0,
+        "uncached": 9585,
+        "cached": 14592,
+        "output": 200,
+        "seconds": 11.56
+      },
+      "host": {
+        "scheduled": 6,
+        "scores": {
+          "correct": 6
+        },
+        "receiver_input": 479,
+        "standalone_input": 479,
+        "usage": {
+          "calls": 6,
+          "missing_usage": 0,
+          "uncached": 27435,
+          "cached": 43776,
+          "output": 382,
+          "seconds": 28.195
+        },
+        "reads_to_break_even": 1
+      },
+      "model": {
+        "scheduled": 6,
+        "scores": {
+          "correct": 5,
+          "wrong": 1
+        },
+        "receiver_input": 479,
+        "standalone_input": 870,
+        "usage": {
+          "calls": 8,
+          "missing_usage": 0,
+          "uncached": 37144,
+          "cached": 58368,
+          "output": 536,
+          "seconds": 39.174
+        },
+        "reads_to_break_even": null
+      }
+    },
+    {
+      "fields": [
+        "status",
+        "copies",
+        "id"
+      ],
+      "sender_fidelity": [
+        2,
+        2
+      ],
+      "sender_input": 391,
+      "sender_usage": {
+        "calls": 2,
+        "missing_usage": 0,
+        "uncached": 9585,
+        "cached": 14592,
+        "output": 192,
+        "seconds": 11.998
+      },
+      "host": {
+        "scheduled": 6,
+        "scores": {
+          "correct": 5,
+          "wrong": 1
+        },
+        "receiver_input": 479,
+        "standalone_input": 479,
+        "usage": {
+          "calls": 6,
+          "missing_usage": 0,
+          "uncached": 26488,
+          "cached": 43776,
+          "output": 287,
+          "seconds": 27.98
+        },
+        "reads_to_break_even": null
+      },
+      "model": {
+        "scheduled": 6,
+        "scores": {
+          "correct": 6
+        },
+        "receiver_input": 479,
+        "standalone_input": 870,
+        "usage": {
+          "calls": 8,
+          "missing_usage": 0,
+          "uncached": 44448,
+          "cached": 51072,
+          "output": 506,
+          "seconds": 42.622
+        },
+        "reads_to_break_even": 3
+      }
+    },
+    {
+      "fields": [
+        "copies",
+        "id",
+        "status"
+      ],
+      "sender_fidelity": [
+        2,
+        2
+      ],
+      "sender_input": 389,
+      "sender_usage": {
+        "calls": 2,
+        "missing_usage": 0,
+        "uncached": 9585,
+        "cached": 14592,
+        "output": 207,
+        "seconds": 11.212
+      },
+      "host": {
+        "scheduled": 6,
+        "scores": {
+          "correct": 6
+        },
+        "receiver_input": 467,
+        "standalone_input": 467,
+        "usage": {
+          "calls": 6,
+          "missing_usage": 0,
+          "uncached": 24101,
+          "cached": 46976,
+          "output": 371,
+          "seconds": 40.2
+        },
+        "reads_to_break_even": 1
+      },
+      "model": {
+        "scheduled": 6,
+        "scores": {
+          "correct": 6
+        },
+        "receiver_input": 467,
+        "standalone_input": 856,
+        "usage": {
+          "calls": 8,
+          "missing_usage": 0,
+          "uncached": 37014,
+          "cached": 58368,
+          "output": 616,
+          "seconds": 44.764
+        },
+        "reads_to_break_even": 3
+      }
+    },
+    {
+      "fields": [
+        "copies",
+        "status",
+        "id"
+      ],
+      "sender_fidelity": [
+        2,
+        2
+      ],
+      "sender_input": 389,
+      "sender_usage": {
+        "calls": 2,
+        "missing_usage": 0,
+        "uncached": 9585,
+        "cached": 14592,
+        "output": 240,
+        "seconds": 11.568
+      },
+      "host": {
+        "scheduled": 6,
+        "scores": {
+          "correct": 6
+        },
+        "receiver_input": 467,
+        "standalone_input": 467,
+        "usage": {
+          "calls": 6,
+          "missing_usage": 0,
+          "uncached": 31397,
+          "cached": 39680,
+          "output": 376,
+          "seconds": 35.354
+        },
+        "reads_to_break_even": 1
+      },
+      "model": {
+        "scheduled": 6,
+        "scores": {
+          "correct": 6
+        },
+        "receiver_input": 467,
+        "standalone_input": 856,
+        "usage": {
+          "calls": 8,
+          "missing_usage": 0,
+          "uncached": 33942,
+          "cached": 61568,
+          "output": 572,
+          "seconds": 50.283
+        },
+        "reads_to_break_even": 3
+      }
+    }
+  ]
+}
