@@ -1,0 +1,5 @@
+# The replay writes canonical LF bytes for the permutation evidence and input matrix.
+experiments/expanded-matrices.json text eol=lf
+results/s[3-7]-*.json text eol=lf
+results/s[3-7]-*.jsonl text eol=lf
+results/permutation-session.json text eol=lf
