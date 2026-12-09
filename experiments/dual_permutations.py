@@ -18,6 +18,10 @@ EVENTS = (("CONFIRMED", "16:55", "F1"), ("CONFIRMED", "05:05", "H8"), ("PROPOSED
 
 
 def instruction(arm, mode, layout, field, label):
+    if mode not in MODES or len(layout) != len(FIELDS) or set(layout) != set(FIELDS):
+        raise ValueError("Expected a known read mode and three distinct schema columns")
+    if field not in layout or (mode == "qualified" and not isinstance(label, str)):
+        raise ValueError("The requested column must exist and a qualified read needs a status literal")
     dest = layout.index(field)
     test = layout.index("status")
     literal = json.dumps(label, ensure_ascii=False)
