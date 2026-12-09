@@ -1,0 +1,103 @@
+"""H2: change an omitted fact, then question the H1 encodings in fresh sessions."""
+import argparse
+import json
+import random
+from pathlib import Path
+
+import handoff
+import handoff_design as h1
+
+BASE = h1.CASES["base"]
+HISTORIES = {"base": BASE, "later": BASE.replace("11:00 dispatch time PROPOSED",
+                                                  "11:30 dispatch time PROPOSED")}
+KEYS = {"base": "11:00", "later": "11:30"}
+QUESTION = ("For shipment K17, what time did the dispatcher most recently propose for dispatch? "
+            "Use only the supplied record. If the proposed time is absent, give UNKNOWN. "
+            'Return only a JSON object {"proposed":"HH:MM"} or {"proposed":"UNKNOWN"}.')
+HELP = {"history": "", "summary": "", "json": "",
+        "mcl": " The handoff uses T|D: confirmed time and comma-separated open names; - means absent."}
+
+
+def schedule():
+    cells = [(case, arm) for case in HISTORIES for arm in h1.ARMS]
+    random.Random(2269).shuffle(cells)
+    return cells
+
+
+def base_senders(rows):
+    handoff.replay(rows)
+    return {r["arm"]: r["calls"][0] for r in rows if r["case"] == "base" and r["arm"] != "history"}
+
+
+def get_packet(case, arm, saved, new):
+    if arm == "history":
+        return HISTORIES[case]
+    sender = saved[arm] if case == "base" else new
+    return None if sender["error"] else sender["answer"]
+
+
+def run_cell(case, arm, call, saved):
+    calls = []
+    reused = None
+    if arm != "history":
+        if case == "base":
+            reused = saved[arm]["id"]
+        else:
+            calls.append(call(f"h2-{case}-{arm}-send", h1.sender(arm, HISTORIES[case])))
+    packet = get_packet(case, arm, saved, calls[0] if calls else None)
+    if packet is not None:
+        calls.append(call(f"h2-{case}-{arm}-receive", h1.messages(QUESTION + HELP[arm], packet)))
+    return {"case": case, "arm": arm, "reused": reused, "calls": calls}
+
+
+def replay(rows, saved):
+    if [(r["case"], r["arm"]) for r in rows] != schedule():
+        raise ValueError("Incomplete, duplicated or reordered H2 grid")
+    outcomes = {}
+    packets = {}
+    for row in rows:
+        case, arm = row["case"], row["arm"]
+        cap_iter = iter(row["calls"])
+        send = None
+        reused = saved[arm]["id"] if case == "base" and arm != "history" else None
+        if row["reused"] != reused:
+            raise ValueError("Wrong reused sender reference")
+        if arm != "history" and case != "base":
+            send = next(cap_iter)
+            handoff.verify_call(send, f"h2-{case}-{arm}-send", h1.sender(arm, HISTORIES[case]))
+        packet = get_packet(case, arm, saved, send)
+        packets[case, arm] = packet
+        category = "sender failure"
+        if packet is not None:
+            receiver = next(cap_iter)
+            handoff.verify_call(receiver, f"h2-{case}-{arm}-receive", h1.messages(QUESTION + HELP[arm], packet))
+            try:
+                ans = json.loads(receiver["answer"])
+            except (TypeError, ValueError):
+                ans = None
+            if receiver["error"]:
+                category = "receiver failure"
+            elif ans == {"proposed": KEYS[case]}:
+                category = "recovered"
+            elif ans == {"proposed": "UNKNOWN"}:
+                category = "abstained"
+            else:
+                category = "incorrect"
+        if next(cap_iter, None) is not None:
+            raise ValueError("Additional attempt in H2")
+        outcomes[case + "/" + arm] = category
+    return {"outcomes": outcomes, "byte_identical_user_packets": {
+        a: packets["base", a] is not None and packets["base", a] == packets["later", a] for a in h1.ARMS}}
+
+
+if __name__ == "__main__":
+    cli = argparse.ArgumentParser(description=__doc__)
+    cli.add_argument("command", choices=["collect", "replay"])
+    cli.add_argument("h1", type=Path)
+    cli.add_argument("archive", type=Path)
+    args = cli.parse_args()
+    saved = base_senders(handoff.read(args.h1))
+    if args.command == "collect":
+        handoff.collect(args.archive, schedule(), lambda case, arm, call: run_cell(case, arm, call, saved), "mcl-h2")
+    else:
+        print(json.dumps(replay(handoff.read(args.archive), saved), indent=2))

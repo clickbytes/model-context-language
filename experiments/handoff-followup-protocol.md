@@ -1,0 +1,9 @@
+# H2 — can the handoff answer a different question?
+
+Conditional launch: run after H1 if all compressed arms recover the primary task on all four packets. Otherwise address the observed H1 failure first. Freeze H2 before reading H1 trial results.
+
+Use the actual base handoff from H1 and a twin history differing only in the proposed time for K17 (11:00 versus 11:30). Both primary keys remain 10:00 and carrier open. Encode the twin under the original H1 instructions; encoders receive no hint of the follow-up. Send the actual encoded packet to a fresh receiver asked for the latest proposed time. Provide the original decoding legend when needed. The history arm receives the actual history. Use the same profile and no-tools client with fresh first attempts. Up to 11 new calls: three encoders for the twin and eight receivers. Original base encodings are reused and identified; separate physical collection expense from the logical standalone cost.
+
+**Prediction.** A compact two-field packet can support the primary question yet omit the proposal. Two byte-identical receiver inputs paired to distinct truth values identify an information loss at the handoff. Different byte strings can still omit the same fact; inspect their actual contents. Count factual recovery, explicit UNKNOWN, other incorrect answers and client failures separately. UNKNOWN is appropriate when information is unavailable; an abstention does not recover the historical answer. Exact decoded JSON is required. Inspect unsupported lucky guesses independently. The same compact legend applies to both twins.
+
+If H2 observes loss, give all three encoders the same extra requirement to preserve proposal information. Compare an explicit third field, plain English and JSON on fresh cases. If coverage is complete already, test a narrower or cheaper encoding on a fresh pair. Any follow-up study should preserve the original inability to answer unannounced questions as an explicit boundary.
