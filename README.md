@@ -4,6 +4,8 @@
 
 The first offline measurement of a complete metaprompt gives concise English **67 tokens**, English with evidence operators **97**, and MCL with its legend **98** under the same reference encoding. The M0 instruction candidate loses this size comparison. [Measurement and reproduction command](results/m0.md)
 
+The follow-up inventory study produced a **35-token complete instruction**. Original English (67 tokens), terse English (40) and the compact candidate (35) each passed **8/8** first attempts on Luna xhigh. [Candidate and behavioral results](results/m1s.md)
+
 **208 real participant calls** explored a separate use: handing a compact state to another agent. A model-designed record with readable labels tied a simple English record on six fresh receiver contexts and saved 28 tokens against JSON across those reads. When a packet omitted a proposed time, only access to evidence retaining that fact could recover it. The experiments include actual corrections, two-reader workflows, conditional source lookup and transfer to theater and print on one model family. [Results, cost figure and offline replay](results/handoff-series.md)
 
 ![L0 program and legend and L1 user payload enter a participant model through separate channels. A scorer checks its L2 output.](docs/figures/context.svg)
@@ -51,6 +53,8 @@ The last command prints 12 paired assignments across three instruction arms and 
 | [Pilot runner](experiments/m0.py) | Request preparation, token measurement and semantic scoring |
 | [M0 results](results/m0.md) | Measured footprint, scope and generation decision |
 | [Handoff studies](results/handoff-series.md) | First-attempt records, model-authored dialects, source lookup, costs and domain transfer |
+| [Exact-ID projection](results/h9.md) | Select one structured record before sending a packet, or return the lookup directly |
+| [Second-family transport](results/h10.md) | Frozen comparison and first-attempt quota failure; behavioral transfer remains open |
 | [Prior evidence](docs/evidence.md) | Findings and limitations from the G1–G15 operator studies |
 | [Operator submodule](vendor/prompt-syntax-operators) | Upstream experiments pinned to commit `5650eac` |
 

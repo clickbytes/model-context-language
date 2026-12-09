@@ -1,0 +1,1 @@
+Match lot. JSON only {decision,delta}. Revisions differ: AUDIT,null. Else delta=harbor.units-quay.units; negative: SHORT, otherwise READY.

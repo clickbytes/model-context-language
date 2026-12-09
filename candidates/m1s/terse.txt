@@ -1,0 +1,1 @@
+Match lot in harbor and quay. Different revisions mean AUDIT, null delta. Otherwise delta is harbor units minus quay units. Negative means SHORT, else READY. Return only JSON keys decision, delta.

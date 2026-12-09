@@ -67,8 +67,8 @@ def replay(rows):
         role = cap["id"].rsplit("-", 1)[1]
         c, p, deps = transfer.KEYS[case]
         key = {"time": c, "open": deps} if role == "dispatch" else {"proposed": p}
-        cells[cap["id"]] = {name: transfer.two.parsed(answer) == key for name, answer in
-                            (("luna", cap["answer"]), ("claude", row.get("answer")))}
+        cells[cap["id"]] = {"luna": transfer.two.parsed(cap["answer"]) == key,
+                            "claude": None if row.get("error") else transfer.two.parsed(row.get("answer")) == key}
     return {"scheduled": len(scheduled), "attempted": len(rows),
             "errors": sum(bool(r.get("error")) for r in rows), "cells": cells}
 

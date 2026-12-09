@@ -10,10 +10,8 @@ import m0
 
 ARMS = {
     "original": m0.instructions("english"),
-    "terse": ("Match lot in harbor and quay. Different revisions mean AUDIT, null delta. Otherwise delta is "
-              "harbor units minus quay units. Negative means SHORT, else READY. Return only JSON keys decision, delta."),
-    "compact": ("Match lot. JSON only {decision,delta}. Revisions differ: AUDIT,null. Else delta=harbor.units-quay.units; "
-                "negative: SHORT, otherwise READY."),
+    **{arm: (m0.ROOT / "candidates/m1s" / (arm + ".txt")).read_text(encoding="utf-8").strip()
+       for arm in ("terse", "compact")},
 }
 KEY = dict(m0.KEY, zero=("READY", 0), other=("SHORT", -1), permuted=("READY", 5), cancel=("AUDIT", None))
 
