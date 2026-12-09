@@ -8,6 +8,7 @@ import handoff_projection
 import metaprompt_short
 import plot_handoffs
 import representation_report
+import replay_permutations
 
 FIGURES = handoff.ROOT / "docs" / "figures"
 INK, TEAL, GOLD = "#233e52", "#247769", "#ae6617"
@@ -92,3 +93,6 @@ if __name__ == "__main__":
     rows = handoff.read(handoff.ROOT / "results/r1-first-attempts.jsonl")
     representation_report.plot(representation_report.report(rows, encoder)["matrix"], FIGURES / "r1-matrix.png")
     expanded_matrices_plot()
+    session = {name: json.loads((handoff.ROOT / "results" / (name + ".json")).read_bytes())
+               for name in ("s3-permutations", "s4-positional", "s5-deferred", "s6-transfer", "s7-index")}
+    replay_permutations.all_plots(session, FIGURES)

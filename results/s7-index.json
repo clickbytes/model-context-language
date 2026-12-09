@@ -1,0 +1,72 @@
+{
+  "physical": {
+    "calls": 90,
+    "missing_usage": 0,
+    "uncached": 371030,
+    "cached": 692352,
+    "output": 5928,
+    "seconds": 458.965
+  },
+  "matrix": {
+    "named": {
+      "scores": {
+        "correct": 30
+      },
+      "scheduled": 30,
+      "correct_empty": 6,
+      "both_repeats_correct": 12,
+      "repeat_disagreements": 0,
+      "nonempty_pairs": 12,
+      "l0": 1190,
+      "app_input": 1884,
+      "usage": {
+        "calls": 30,
+        "missing_usage": 0,
+        "uncached": 131460,
+        "cached": 223488,
+        "output": 2678,
+        "seconds": 172.595
+      }
+    },
+    "ordinal": {
+      "scores": {
+        "correct": 30
+      },
+      "scheduled": 30,
+      "correct_empty": 6,
+      "both_repeats_correct": 12,
+      "repeat_disagreements": 0,
+      "nonempty_pairs": 12,
+      "l0": 480,
+      "app_input": 1174,
+      "usage": {
+        "calls": 30,
+        "missing_usage": 0,
+        "uncached": 126624,
+        "cached": 227584,
+        "output": 1455,
+        "seconds": 134.663
+      }
+    },
+    "index": {
+      "scores": {
+        "correct": 30
+      },
+      "scheduled": 30,
+      "correct_empty": 6,
+      "both_repeats_correct": 12,
+      "repeat_disagreements": 0,
+      "nonempty_pairs": 12,
+      "l0": 510,
+      "app_input": 1204,
+      "usage": {
+        "calls": 30,
+        "missing_usage": 0,
+        "uncached": 112946,
+        "cached": 241280,
+        "output": 1795,
+        "seconds": 151.707
+      }
+    }
+  }
+}

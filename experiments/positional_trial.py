@@ -1,7 +1,6 @@
 """S4 first answers on new histories, full and query-specific inputs."""
 import argparse
 from functools import lru_cache
-import json
 from pathlib import Path
 import random
 

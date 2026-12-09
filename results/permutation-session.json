@@ -1,0 +1,49 @@
+{
+  "physical": {
+    "calls": 530,
+    "missing_usage": 0,
+    "uncached": 2612665,
+    "cached": 3612416,
+    "output": 29237,
+    "seconds": 2793.767
+  },
+  "scheduled": 530,
+  "s5_identical_message_pairs": 36,
+  "s5_discordant_identical_message_pairs": 2,
+  "profile_scores": {
+    "full_english": {
+      "gpt-6-luna/xhigh": {
+        "correct": 16
+      },
+      "gpt-5.6-luna/xhigh": {
+        "correct": 16
+      }
+    },
+    "full_position": {
+      "gpt-6-luna/xhigh": {
+        "correct": 14,
+        "wrong": 2
+      },
+      "gpt-5.6-luna/xhigh": {
+        "correct": 16
+      }
+    },
+    "projected_english": {
+      "gpt-6-luna/xhigh": {
+        "correct": 16
+      },
+      "gpt-5.6-luna/xhigh": {
+        "correct": 16
+      }
+    },
+    "projected_position": {
+      "gpt-6-luna/xhigh": {
+        "correct": 16
+      },
+      "gpt-5.6-luna/xhigh": {
+        "correct": 15,
+        "wrong": 1
+      }
+    }
+  }
+}

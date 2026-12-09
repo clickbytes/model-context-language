@@ -2,8 +2,6 @@
 
 import argparse
 from itertools import permutations
-import json
-from pathlib import Path
 import random
 
 import handoff

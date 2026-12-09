@@ -4,7 +4,17 @@
 
 | Month | Work recorded |
 |---|---|
-| [December 2026](journal/2026-12.md) | Initial metaprompt measurements, H1–H8 handoff series, exact-ID projection, second-family transport attempt, shorter inventory instructions, reporting, R1 handoffs and the expanded R2/S2 matrices |
+| [December 2026](journal/2026-12.md) | Initial metaprompts, H1–H10 handoff series, R1 handoffs, expanded R2/S2 matrices and live S3–S7 permutations across two Luna profiles |
+
+## Live permutations of syntax, fields and source order
+
+![S4 compares full and projected inputs on two instructions. Each arm saw the same eight source histories and two questions.](docs/figures/s4-positional.png)
+
+The four S4 arms received different combinations of instruction and payload. The positional instruction with two projected fields used 59.875 mean application input tokens and passed 16/16 on GPT-6 Luna xhigh. The same candidate produced one wrong output type on GPT-5.6 Luna xhigh. Projected data with terse S3 English passed 16/16 on each profile. [Series report and permutation figures](results/permutation-series.pl.md) · [Cross-profile matrix](results/s6-transfer.json)
+
+![Strict cross-profile scores beside the S7 instruction footprints and correct-answer counts.](docs/figures/s6-s7.png)
+
+S7 repeats nonempty last-ID reads on all six column orders; empty arrays test abstention. Each arm has 30 scheduled answers on GPT-6 Luna xhigh. [First attempts](results/s7-first-attempts.jsonl) · [Complete programs](experiments/index_permutations.py)
 
 ## Intermediate representations and syntax
 
