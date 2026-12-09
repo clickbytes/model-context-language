@@ -47,6 +47,8 @@ The last command prints 12 paired assignments across three instruction arms and 
 
 ## Where the evidence lives
 
+The [research log](RESEARCH-LOG.md) follows each iteration from its starting revision through measurements, failures, decisions and verification.
+
 | Path | Contents |
 |---|---|
 | [Candidate texts](candidates/m0/) | Exact instructions sent for English, operators and MCL |
