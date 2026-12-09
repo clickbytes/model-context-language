@@ -1,0 +1,4 @@
+[submodule "vendor/prompt-syntax-operators"]
+	path = vendor/prompt-syntax-operators
+	url = https://github.com/clickbytes/prompt-syntax-operators.git
+	branch = research/generation-pilot
