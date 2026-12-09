@@ -1,4 +1,4 @@
-"""Reproduce the three figures embedded in the research log, using archived evidence."""
+"""Reproduce the figures embedded in the research log, using archived evidence."""
 import matplotlib.pyplot as plt
 import tiktoken
 
@@ -6,6 +6,7 @@ import handoff
 import handoff_projection
 import metaprompt_short
 import plot_handoffs
+import representation_report
 
 FIGURES = handoff.ROOT / "docs" / "figures"
 INK, TEAL, GOLD = "#233e52", "#247769", "#ae6617"
@@ -62,3 +63,5 @@ if __name__ == "__main__":
     plot_handoffs.plot(FIGURES / "handoff-input.png")
     prompt_plot(encoder)
     projection_plot(encoder)
+    rows = handoff.read(handoff.ROOT / "results/r1-first-attempts.jsonl")
+    representation_report.plot(representation_report.report(rows, encoder)["matrix"], FIGURES / "r1-matrix.png")

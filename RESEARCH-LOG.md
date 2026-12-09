@@ -4,7 +4,13 @@
 
 | Month | Work recorded |
 |---|---|
-| [December 2026](journal/2026-12.md) | Initial metaprompt measurements, H1–H8 handoff series, exact-ID projection, second-family transport attempt, shorter inventory instructions and changes to reporting |
+| [December 2026](journal/2026-12.md) | Initial metaprompt measurements, H1–H8 handoff series, exact-ID projection, second-family transport attempt, shorter inventory instructions, reporting and R1 memory representations |
+
+## What survives a handoff?
+
+![R1 correct first answers on two counterfactual histories for eight strategies and four questions.](docs/figures/r1-matrix.png)
+
+R1 changes one proposed event into a confirmation. Closed anchors identified the latest source twice and abstained on the other fields. Providing their three referenced entries per case let a fresh reader recover the full sequence and its consequences. Full history and relation triples also passed both cases. Lowercase action labels explain three exact-match errors elsewhere. [Study report](results/r1.md) · [Measured matrix](results/r1-matrix.json) · [First attempts](results/r1-first-attempts.jsonl)
 
 ## Shortening the instruction
 

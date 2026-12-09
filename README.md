@@ -6,6 +6,8 @@ The first offline measurement of a complete metaprompt gives concise English **6
 
 The follow-up inventory study produced a **35-token complete instruction**. Original English (67 tokens), terse English (40) and the compact candidate (35) each passed **8/8** first attempts on Luna xhigh. [Candidate and behavioral results](results/m1s.md)
 
+The **R1 representation study** asks what a metaprompt should tell an agent to retain. Across 28 calls on one pair of short histories, full history, relation triples and anchors with source access each supported two fully correct reads. Full history cost the fewest end-to-end input tokens here. The next generation can choose a representation and an eligible sender/reader pair for a given task. [Complete coordinator prompt in Polish](candidates/r1/metaprompt.pl.md) · [Pilot results and costs](results/r1.md) · [Matrix in JSON](results/r1-matrix.json)
+
 **208 real participant calls** explored a separate use: handing a compact state to another agent. A model-designed record with readable labels tied a simple English record on six fresh receiver contexts and saved 28 tokens against JSON across those reads. When a packet omitted a proposed time, only access to evidence retaining that fact could recover it. The experiments include actual corrections, two-reader workflows, conditional source lookup and transfer to theater and print on one model family. [Results, cost figure and offline replay](results/handoff-series.md)
 
 ![L0 program and legend and L1 user payload enter a participant model through separate channels. A scorer checks its L2 output.](docs/figures/context.svg)

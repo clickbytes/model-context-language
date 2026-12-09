@@ -1,0 +1,397 @@
+{
+  "physical": {
+    "calls": 28,
+    "missing_usage": 0,
+    "uncached": 147458,
+    "cached": 189696,
+    "output": 9762,
+    "seconds": 267.476
+  },
+  "matrix": {
+    "thread": {
+      "encoder": "gpt-6-luna/xhigh",
+      "decoder": "gpt-6-luna/xhigh",
+      "access": "supplied packet",
+      "per_question": {
+        "time": {
+          "pass": 2
+        },
+        "actor": {
+          "pass": 2
+        },
+        "ref": {
+          "pass": 2
+        },
+        "thread": {
+          "wrong": 2
+        }
+      },
+      "complete": 0,
+      "scheduled_histories": 2,
+      "fetched_entries": 0,
+      "receiver_input_text_tokens": 344,
+      "total_input_text_tokens": 618,
+      "sender_usage": {
+        "calls": 2,
+        "missing_usage": 0,
+        "uncached": 9466,
+        "cached": 14592,
+        "output": 833,
+        "seconds": 22.025
+      },
+      "receiver_usage": {
+        "calls": 2,
+        "missing_usage": 0,
+        "uncached": 9542,
+        "cached": 14592,
+        "output": 321,
+        "seconds": 11.991
+      },
+      "usage": {
+        "calls": 4,
+        "missing_usage": 0,
+        "uncached": 19008,
+        "cached": 29184,
+        "output": 1154,
+        "seconds": 34.016
+      }
+    },
+    "full": {
+      "encoder": "host copy",
+      "decoder": "gpt-6-luna/xhigh",
+      "access": "supplied packet",
+      "per_question": {
+        "time": {
+          "pass": 2
+        },
+        "actor": {
+          "pass": 2
+        },
+        "ref": {
+          "pass": 2
+        },
+        "thread": {
+          "pass": 2
+        }
+      },
+      "complete": 2,
+      "scheduled_histories": 2,
+      "fetched_entries": 0,
+      "receiver_input_text_tokens": 276,
+      "total_input_text_tokens": 276,
+      "sender_usage": {
+        "calls": 0,
+        "missing_usage": 0,
+        "uncached": 0,
+        "cached": 0,
+        "output": 0,
+        "seconds": 0
+      },
+      "receiver_usage": {
+        "calls": 2,
+        "missing_usage": 0,
+        "uncached": 9470,
+        "cached": 14592,
+        "output": 363,
+        "seconds": 12.884
+      },
+      "usage": {
+        "calls": 2,
+        "missing_usage": 0,
+        "uncached": 9470,
+        "cached": 14592,
+        "output": 363,
+        "seconds": 12.884
+      }
+    },
+    "relations": {
+      "encoder": "gpt-6-luna/xhigh",
+      "decoder": "gpt-6-luna/xhigh",
+      "access": "supplied packet",
+      "per_question": {
+        "time": {
+          "pass": 2
+        },
+        "actor": {
+          "pass": 2
+        },
+        "ref": {
+          "pass": 2
+        },
+        "thread": {
+          "pass": 2
+        }
+      },
+      "complete": 2,
+      "scheduled_histories": 2,
+      "fetched_entries": 0,
+      "receiver_input_text_tokens": 511,
+      "total_input_text_tokens": 783,
+      "sender_usage": {
+        "calls": 2,
+        "missing_usage": 0,
+        "uncached": 9468,
+        "cached": 14592,
+        "output": 1332,
+        "seconds": 30.791
+      },
+      "receiver_usage": {
+        "calls": 2,
+        "missing_usage": 0,
+        "uncached": 9708,
+        "cached": 14592,
+        "output": 211,
+        "seconds": 10.181
+      },
+      "usage": {
+        "calls": 4,
+        "missing_usage": 0,
+        "uncached": 19176,
+        "cached": 29184,
+        "output": 1543,
+        "seconds": 40.972
+      }
+    },
+    "summary": {
+      "encoder": "gpt-6-luna/xhigh",
+      "decoder": "gpt-6-luna/xhigh",
+      "access": "supplied packet",
+      "per_question": {
+        "time": {
+          "pass": 2
+        },
+        "actor": {
+          "pass": 2
+        },
+        "ref": {
+          "pass": 2
+        },
+        "thread": {
+          "wrong": 2
+        }
+      },
+      "complete": 0,
+      "scheduled_histories": 2,
+      "fetched_entries": 0,
+      "receiver_input_text_tokens": 253,
+      "total_input_text_tokens": 505,
+      "sender_usage": {
+        "calls": 2,
+        "missing_usage": 0,
+        "uncached": 16744,
+        "cached": 7296,
+        "output": 1221,
+        "seconds": 28.075
+      },
+      "receiver_usage": {
+        "calls": 2,
+        "missing_usage": 0,
+        "uncached": 9449,
+        "cached": 14592,
+        "output": 789,
+        "seconds": 20.369
+      },
+      "usage": {
+        "calls": 4,
+        "missing_usage": 0,
+        "uncached": 26193,
+        "cached": 21888,
+        "output": 2010,
+        "seconds": 48.444
+      }
+    },
+    "object": {
+      "encoder": "gpt-6-luna/xhigh",
+      "decoder": "gpt-6-luna/xhigh",
+      "access": "supplied packet",
+      "per_question": {
+        "time": {
+          "pass": 2
+        },
+        "actor": {
+          "pass": 2
+        },
+        "ref": {
+          "pass": 2
+        },
+        "thread": {
+          "wrong": 1,
+          "pass": 1
+        }
+      },
+      "complete": 1,
+      "scheduled_histories": 2,
+      "fetched_entries": 0,
+      "receiver_input_text_tokens": 400,
+      "total_input_text_tokens": 666,
+      "sender_usage": {
+        "calls": 2,
+        "missing_usage": 0,
+        "uncached": 9458,
+        "cached": 14592,
+        "output": 1254,
+        "seconds": 27.943
+      },
+      "receiver_usage": {
+        "calls": 2,
+        "missing_usage": 0,
+        "uncached": 9595,
+        "cached": 14592,
+        "output": 743,
+        "seconds": 19.863
+      },
+      "usage": {
+        "calls": 4,
+        "missing_usage": 0,
+        "uncached": 19053,
+        "cached": 29184,
+        "output": 1997,
+        "seconds": 47.806
+      }
+    },
+    "anchors": {
+      "encoder": "gpt-6-luna/xhigh",
+      "decoder": "gpt-6-luna/xhigh",
+      "access": "supplied packet",
+      "per_question": {
+        "time": {
+          "abstain": 2
+        },
+        "actor": {
+          "abstain": 2
+        },
+        "ref": {
+          "pass": 2
+        },
+        "thread": {
+          "abstain": 2
+        }
+      },
+      "complete": 0,
+      "scheduled_histories": 2,
+      "fetched_entries": 0,
+      "receiver_input_text_tokens": 152,
+      "total_input_text_tokens": 422,
+      "sender_usage": {
+        "calls": 2,
+        "missing_usage": 0,
+        "uncached": 9468,
+        "cached": 14592,
+        "output": 284,
+        "seconds": 11.166
+      },
+      "receiver_usage": {
+        "calls": 2,
+        "missing_usage": 0,
+        "uncached": 9348,
+        "cached": 14592,
+        "output": 1053,
+        "seconds": 26.91
+      },
+      "usage": {
+        "calls": 4,
+        "missing_usage": 0,
+        "uncached": 18816,
+        "cached": 29184,
+        "output": 1337,
+        "seconds": 38.076
+      }
+    },
+    "anchors+source": {
+      "encoder": "gpt-6-luna/xhigh",
+      "decoder": "gpt-6-luna/xhigh",
+      "access": "referenced entries",
+      "per_question": {
+        "time": {
+          "pass": 2
+        },
+        "actor": {
+          "pass": 2
+        },
+        "ref": {
+          "pass": 2
+        },
+        "thread": {
+          "pass": 2
+        }
+      },
+      "complete": 2,
+      "scheduled_histories": 2,
+      "fetched_entries": 6,
+      "receiver_input_text_tokens": 242,
+      "total_input_text_tokens": 512,
+      "sender_usage": {
+        "calls": 2,
+        "missing_usage": 0,
+        "uncached": 9468,
+        "cached": 14592,
+        "output": 284,
+        "seconds": 11.166
+      },
+      "receiver_usage": {
+        "calls": 2,
+        "missing_usage": 0,
+        "uncached": 9440,
+        "cached": 14592,
+        "output": 273,
+        "seconds": 11.671
+      },
+      "usage": {
+        "calls": 4,
+        "missing_usage": 0,
+        "uncached": 18908,
+        "cached": 29184,
+        "output": 557,
+        "seconds": 22.837
+      }
+    },
+    "hybrid": {
+      "encoder": "gpt-6-luna/xhigh",
+      "decoder": "gpt-6-luna/xhigh",
+      "access": "supplied packet",
+      "per_question": {
+        "time": {
+          "pass": 2
+        },
+        "actor": {
+          "pass": 2
+        },
+        "ref": {
+          "pass": 2
+        },
+        "thread": {
+          "wrong": 2
+        }
+      },
+      "complete": 0,
+      "scheduled_histories": 2,
+      "fetched_entries": 0,
+      "receiver_input_text_tokens": 343,
+      "total_input_text_tokens": 611,
+      "sender_usage": {
+        "calls": 2,
+        "missing_usage": 0,
+        "uncached": 16762,
+        "cached": 7296,
+        "output": 706,
+        "seconds": 20.581
+      },
+      "receiver_usage": {
+        "calls": 2,
+        "missing_usage": 0,
+        "uncached": 9540,
+        "cached": 14592,
+        "output": 379,
+        "seconds": 13.026
+      },
+      "usage": {
+        "calls": 4,
+        "missing_usage": 0,
+        "uncached": 26302,
+        "cached": 21888,
+        "output": 1085,
+        "seconds": 33.607
+      }
+    }
+  }
+}
