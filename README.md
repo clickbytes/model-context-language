@@ -22,6 +22,8 @@ With 14 units in stock and demand for 9, matching revisions yield `{"decision":"
 
 ## How generations work
 
+The [nine worked research examples](docs/worked-examples.md) explore repeated rules, pending evidence, ranking, corrections, multi-agent handoffs, literal payloads, artifact references, shared dictionaries and cross-family transfer. Each supplies a changed input and an expected outcome. An additional offline measurement compares five spellings of a repeated stock-check task, including English that uses regular field names.
+
 ![M0 measures the full instruction, M1 tests behavior, M2 selects or revises a candidate, and M3 tests transfer to a second family and new tasks.](docs/figures/generations.svg)
 
 An author proposes a spelling. A runner sends the frozen text and identical payloads to each arm. A scorer measures first-attempt usability and a reviewer checks failures against the original data. The next generation can change the language on development tasks. A transfer test uses the frozen program and legend on an unseen model family. The team can split these jobs among up to six agents. [Experiment protocol, roles and advancement rules](experiments/protocol.md)
