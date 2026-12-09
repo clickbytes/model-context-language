@@ -6,11 +6,14 @@ from pathlib import Path
 
 import handoff
 import handoff_design as h1
+import handoff_ids as h1b
 
 BASE = h1.CASES["base"]
 HISTORIES = {"base": BASE, "later": BASE.replace("11:00 dispatch time PROPOSED",
                                                   "11:30 dispatch time PROPOSED")}
 KEYS = {"base": "11:00", "later": "11:30"}
+H1B_TWIN = {"base": h1b.HISTORY, "later": h1b.HISTORY.replace("14:45 dispatch", "15:10 dispatch")}
+H1B_KEYS = {"base": "14:45", "later": "15:10"}
 QUESTION = ("For shipment K17, what time did the dispatcher most recently propose for dispatch? "
             "Use only the supplied record. If the proposed time is absent, give UNKNOWN. "
             'Return only a JSON object {"proposed":"HH:MM"} or {"proposed":"UNKNOWN"}.')
@@ -24,33 +27,40 @@ def schedule():
     return cells
 
 
-def base_senders(rows):
-    handoff.replay(rows)
+def base_senders(rows, series):
+    if series == "h2b":
+        scores = h1b.replay(rows)
+        eligible = [v for k, v in scores.items() if k.endswith("/ids") and "/history/" not in k]
+    else:
+        scores = handoff.replay(rows)
+        eligible = [v for k, v in scores.items() if not k.endswith("/history")]
+    if not all(eligible):
+        raise ValueError(f"{series} gate closed: a compressed arm failed the prerequisite task")
     return {r["arm"]: r["calls"][0] for r in rows if r["case"] == "base" and r["arm"] != "history"}
 
 
-def get_packet(case, arm, saved, new):
+def get_packet(case, arm, saved, new, histories):
     if arm == "history":
-        return HISTORIES[case]
+        return histories[case]
     sender = saved[arm] if case == "base" else new
     return None if sender["error"] else sender["answer"]
 
 
-def run_cell(case, arm, call, saved):
+def run_cell(case, arm, call, saved, series, histories):
     calls = []
     reused = None
     if arm != "history":
         if case == "base":
             reused = saved[arm]["id"]
         else:
-            calls.append(call(f"h2-{case}-{arm}-send", h1.sender(arm, HISTORIES[case])))
-    packet = get_packet(case, arm, saved, calls[0] if calls else None)
+            calls.append(call(f"{series}-{case}-{arm}-send", h1.sender(arm, histories[case])))
+    packet = get_packet(case, arm, saved, calls[0] if calls else None, histories)
     if packet is not None:
-        calls.append(call(f"h2-{case}-{arm}-receive", h1.messages(QUESTION + HELP[arm], packet)))
+        calls.append(call(f"{series}-{case}-{arm}-receive", h1.messages(QUESTION + HELP[arm], packet)))
     return {"case": case, "arm": arm, "reused": reused, "calls": calls}
 
 
-def replay(rows, saved):
+def replay(rows, saved, series, histories, keys):
     if [(r["case"], r["arm"]) for r in rows] != schedule():
         raise ValueError("Incomplete, duplicated or reordered H2 grid")
     outcomes = {}
@@ -64,20 +74,20 @@ def replay(rows, saved):
             raise ValueError("Wrong reused sender reference")
         if arm != "history" and case != "base":
             send = next(cap_iter)
-            handoff.verify_call(send, f"h2-{case}-{arm}-send", h1.sender(arm, HISTORIES[case]))
-        packet = get_packet(case, arm, saved, send)
+            handoff.verify_call(send, f"{series}-{case}-{arm}-send", h1.sender(arm, histories[case]))
+        packet = get_packet(case, arm, saved, send, histories)
         packets[case, arm] = packet
         category = "sender failure"
         if packet is not None:
             receiver = next(cap_iter)
-            handoff.verify_call(receiver, f"h2-{case}-{arm}-receive", h1.messages(QUESTION + HELP[arm], packet))
+            handoff.verify_call(receiver, f"{series}-{case}-{arm}-receive", h1.messages(QUESTION + HELP[arm], packet))
             try:
                 ans = json.loads(receiver["answer"])
             except (TypeError, ValueError):
                 ans = None
             if receiver["error"]:
                 category = "receiver failure"
-            elif ans == {"proposed": KEYS[case]}:
+            elif ans == {"proposed": keys[case]}:
                 category = "recovered"
             elif ans == {"proposed": "UNKNOWN"}:
                 category = "abstained"
@@ -95,9 +105,13 @@ if __name__ == "__main__":
     cli.add_argument("command", choices=["collect", "replay"])
     cli.add_argument("h1", type=Path)
     cli.add_argument("archive", type=Path)
+    cli.add_argument("--series", choices=("h2", "h2b"), default="h2")
     args = cli.parse_args()
-    saved = base_senders(handoff.read(args.h1))
+    saved = base_senders(handoff.read(args.h1), args.series)
+    histories, keys = (H1B_TWIN, H1B_KEYS) if args.series == "h2b" else (HISTORIES, KEYS)
     if args.command == "collect":
-        handoff.collect(args.archive, schedule(), lambda case, arm, call: run_cell(case, arm, call, saved), "mcl-h2")
+        handoff.collect(args.archive, schedule(),
+                        lambda case, arm, call: run_cell(case, arm, call, saved, args.series, histories),
+                        "mcl-" + args.series)
     else:
-        print(json.dumps(replay(handoff.read(args.archive), saved), indent=2))
+        print(json.dumps(replay(handoff.read(args.archive), saved, args.series, histories, keys), indent=2))
