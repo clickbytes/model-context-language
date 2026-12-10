@@ -12,3 +12,4 @@ results/s20-*.jsonl text eol=lf
 results/s20-portfolio.json text eol=lf
 results/s21-*.jsonl text eol=lf
 results/s21-clarification.json text eol=lf
+results/s2[2-4]-*.jsonl text eol=lf
