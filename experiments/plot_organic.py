@@ -216,7 +216,9 @@ def stopping(s):
 
 
 def pointers(s):
-    fig, axes = plt.subplots(1, 2, figsize=(10.2, 4.1), layout="constrained")
+    fig = plt.figure(figsize=(10.2, 6.7), layout="constrained")
+    grid = fig.add_gridspec(2, 2, height_ratios=(1.65, 1))
+    axes = [fig.add_subplot(grid[0, col]) for col in (0, 1)]
     fig.suptitle(
         "How should the agent return two pieces of evidence?",
         weight="bold",
@@ -262,6 +264,36 @@ def pointers(s):
             fontsize=10.4,
             pad=9,
         )
+    detail = fig.add_subplot(grid[1, :])
+    strata = (("s38", 1), ("s38", 3), ("s39", 2), ("s39", 4))
+    depth_cells = {
+        (r["join"], r["study"], r["depth"]): r["exact"]
+        for r in s["threads_terminal_by_depth"]
+        if r["study"] in ("s38", "s39")
+        and r["profile"] == "qwen35"
+        and r["view"] == "rows"
+    }
+    heat(
+        detail,
+        [
+            [depth_cells[j, study, depth] for study, depth in strata]
+            for j in ("literal", "object")
+        ],
+        [
+            "Development · 1 read\nStart is the terminal",
+            "Development · 3 reads",
+            "Transfer · 2 reads",
+            "Transfer · 4 reads",
+        ],
+        ["Full answer", "Named references"],
+        16,
+    )
+    detail.set_title(
+        "Qwen3.5 4B by reads per thread  ·  Exact episodes out of 16 per cell",
+        loc="left",
+        fontsize=10.4,
+        pad=7,
+    )
     output(fig, "organic-pointers.png")
 
 

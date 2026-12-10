@@ -85,6 +85,8 @@ Na nowych nazwach Atlas i Cedar oraz po 2 lub 4 odczytach na wątek Qwen3.5 mia�
 
 ## Zakres wniosków
 
+**Najważniejsza interakcja dotyczy głębokości i znaczenia kotwicy.** Spośród 16 sukcesów Qwena z nazwanymi odwołaniami w S38 aż 15 przypadło na 16 epizodów z pojedynczym odczytem na wątek. Wtedy początkowe ID jest zarazem poprawnym końcowym ID. Przy trzech odczytach na wątek wynik spadł do 1/16. W S39 były to 2/16 przy dwóch odczytach i 1/16 przy czterech. Na czterech osobnych ziarnach S38 nazwane odwołania dawały więcej trafień od pełnej odpowiedzi, ale tej zależności po głębokości nie ujawniał żaden pojedynczy wynik zbiorczy. Pierwsze badanie nowej kotwicy powinno od razu obejmować przypadek, w którym jej początek i koniec się różnią.
+
 Zanim zmienimy składnię następny raz, można policzyć granicę tego, co sam zapis odpowiedzi może naprawić przy wykonanych już odczytach.
 
 | S39, nazwane odwołania | Dotarł do obu właściwych końców | Wykonał dokładnie właściwe odczyty | Podał dokładny wynik |
@@ -99,6 +101,13 @@ W dwóch brakujących przypadkach Qwen3.5 przeszedł dokładnie właściwą ści
 W S40 na świeżych światach wydłużyliśmy nazwy pól do `A_terminal_id` i `B_terminal_id` oraz niezależnie dodaliśmy dosłowne objaśnienie końcowego rekordu. Każda z czterech kombinacji dała po **0/16 na obu większych profilach**. U Qwena samo dodatkowe zdanie zmniejszyło liczbę odpowiedzi wskazujących oba początki z 10 do 5, ale inne błędy nadal uniemożliwiały poprawny wynik. [Próby Qwen3.5](s40-qwen35.jsonl) · [Próby Gemmy 4](s40-gemma4.jsonl)
 
 **Następna generacja powinna osobno zmieniać nawigację i zapis dowodu w chwili odczytu.** Jedna oś porówna jawne podanie następnego ID z akcją wskazującą źródło konkretnej krawędzi. Druga porówna odtwarzanie końcowych ID z pamięci z zapisaniem wybranego dowodu do wątku A lub B od razu przy obserwacji. Wszystkie źródła dostaną równoprawne odwołania, a decyzje o źródle i wątku podejmie model. Trzeba policzyć dodatkowe akcje hosta i sprawdzić, czy zmienił się pierwszy błędny odczyt. Na podzbiorze z prawidłową ścieżką można oddzielnie ocenić koszt samego wiązania.
+
+| Proponowana macierz następnej generacji | Końcowe ID podawane przy zakończeniu | Dowód zapisywany w chwili odczytu |
+|---|---|---|
+| Aktor podaje następne ID | Kontrola S39 z nazwanymi polami | Sam efekt wcześniejszego zapisania kotwicy |
+| Aktor wskazuje źródło krawędzi | Sam efekt przejścia po wskazanym źródle | Wspólny efekt obu zmian i ich interakcja |
+
+Przykładowe zdarzenie dla wyżej wymienionego świata to `{"save":{"thread":"A","record":"F7","source":"Cedar"}}`. Host może zapisać tylko widoczny, już odczytany fakt. Inne źródło na tym samym rekordzie również da się wskazać i ocenić jako błąd. W tej propozycji akcja zapisu zużywa turę. Dla dwóch czteroodczytowych wątków budżet musi pomieścić osiem odczytów, dwa zapisy i zakończenie, czyli co najmniej 11 tur. Każda komórka powinna dostać ten sam budżet i własną nową kontrolę. Tych czterech warunków nie uruchamialiśmy w tej godzinie.
 
 ### Liczebność i transport
 
