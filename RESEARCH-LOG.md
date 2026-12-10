@@ -16,6 +16,8 @@ In S19, conventional English, stepped English and notation were sent the same tw
 
 When the reader also had to choose an optimal subset under a budget, notation passed 10/10 per profile. Standard English passed 8/10 and 9/10. Each portfolio prompt in notation cost 40 more application tokens than its English counterpart. [Matched-case scoring, usage and cost per correct answer](results/s20-portfolio.json)
 
+The S21 follow-up added one sentence to the ordinary last-offer prompt after reviewing the S19 errors. On new-to-query cases with both English responses present, scores improved from 3/7 to 7/7 on GPT-6 and 2/3 to 3/3 on GPT-5.6. Six client failures and seven unsent cases limit the comparison. [S21 figure, matched denominators and transport details](results/complexity-series.pl.md#doprecyzowanie-zwykłego-promptu-po-obejrzeniu-błędów)
+
 ## Last recorded and last confirmed
 
 On the same ordered payload, retrieving the last entry and retrieving the last confirmation can require different rows. S8–S13 test typed status columns, free-text commitments, stable host filtering and two equally short instruction designs. An indexed predicate passed each profile's 16 historical and eight new cases. [Results with three figures](results/dual-read-series.pl.md) · [Exact prompts](candidates/dual-read/README.pl.md)

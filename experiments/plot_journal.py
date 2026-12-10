@@ -4,6 +4,7 @@ import matplotlib.pyplot as plt
 import tiktoken
 
 import dual_followup_report
+import complexity_report
 import dual_packet_frontier
 import dual_report
 import handoff
@@ -109,3 +110,6 @@ if __name__ == "__main__":
     dual_packet_frontier.plot(retention, FIGURES / "dual-read-retention.png")
     witness = json.loads((handoff.ROOT / "results/dual-read-witness.json").read_bytes())
     dual_followup_report.plot_clause_and_packet_trials(followup, witness, FIGURES / "dual-read-transfer.png")
+    for _, _, stem in complexity_report.SERIES.values():
+        comparison = json.loads((handoff.ROOT / "results" / (stem + ".json")).read_bytes())
+        complexity_report.plot(comparison, FIGURES / (stem + ".png"))

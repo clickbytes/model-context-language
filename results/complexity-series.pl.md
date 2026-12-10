@@ -74,3 +74,33 @@ Return only the JSON array [list of chosen quote IDs in offer order,total quanti
 ```json
 [["R"],10]
 ```
+
+## Doprecyzowanie zwykłego promptu po obejrzeniu błędów
+
+W S21 dodaliśmy do angielskiego pytania o ostatnią ofertę jedno zdanie: `Later releases and withdrawals do not change which offer was entered last.` Koszt L0 wzrósł ze 112 do 125 tokenów. Ponownie wysłaliśmy również oba oryginalne porównania. Pierwsza grupa zawierała cztery historie celowo wybrane z powodu błędu standardowego promptu w S19. Druga obejmowała wszystkie dziesięć historii S20, na których wcześniej nie zadawaliśmy tego pytania.
+
+| Zadanie i profil | Zwykły akapit | Akapit z dodatkowym zdaniem | Składnia |
+|---|---:|---:|---:|
+| 4 trudne powtórki, GPT-6 | 1/4 | 4/4 | 4/4 |
+| 4 trudne powtórki, GPT-5.6 | 0/4 | 3/4 | 4/4 |
+| 10 historii nowych dla pytania, GPT-6 | 3/10 | 9/10 | 9/10 |
+| 10 historii nowych dla pytania, GPT-5.6 | 4/10 | 4/10 | 9/10 |
+
+Mianowniki obejmują cały plan. W S21 uruchomiono 77 z 84 prób. Sześć zakończyło się awarią klienta, a siedem pozostało niewysłanych po zadziałaniu wcześniej przyjętej reguły zatrzymania. Jeden klient zgłosił błąd po próbach ponownego połączenia, pięć przekroczyło limit czasu. Na Windowsie po upływie limitów pięć procesów potomnych nadal trzymało potoki. Zakończyliśmy wyłącznie osierocone procesy uczestników powiązane z bieżącym S21. Kolektor zapisał ich pierwotne przekroczenia czasu. Nie ponawialiśmy prób.
+
+**Porównanie tych samych historii, dla których oba angielskie warianty faktycznie odpowiedziały:** na danych nowych dla pytania GPT-6 poprawił wynik z 3/7 do 7/7, GPT-5.6 z 2/3 do 3/3. Na tym drugim profilu doprecyzowany akapit odpowiedział poprawnie we wszystkich czterech zwróconych próbach transferowych, ale miał pięć niewysłanych i jeden timeout. Brak danych ogranicza wniosek o przenoszeniu efektu. Wynik S21 dotyczy prostego pytania o ostatni wpis. [Protokół po analizie błędów](../experiments/clarification-protocol.md) · [Awaria i wynik każdej zaplanowanej próby](s21-clarification.json) · [GPT-6](s21-luna6-first-attempts.jsonl) · [GPT-5.6](s21-luna56-first-attempts.jsonl)
+
+![S21. Ścisłe wyniki względem pełnego planu oraz długość kompletnych wejść](../docs/figures/s21-clarification.png)
+
+## Co zachować jako punkt odniesienia
+
+Do kolejnych porównań zachowujemy zwykły akapit i angielski wariant z jednoznaczną regułą wyboru. Dla optymalizacji portfela warto dalej sprawdzać jawne uporządkowanie kryteriów. S20 porównuje gotowe prompty; nie izoluje wpływu samej składni od wpływu sformułowania reguł. Żadna z badanych składni z legendą nie spełniła jednocześnie wymogów jakości i mniejszej długości pełnego wejścia. S19 i S20 są kompletnymi pilotami na dwóch profilach Luna, a S21 jest częściowym badaniem wyjaśniającym.
+
+Łącznie plan objął 380 wywołań, kolektory zapisały 373 pierwsze próby i uzyskały 367 odpowiedzi bez błędu klienta. Pomiary wejścia aplikacji używają `o200k_base`; JSON przechowuje także osobne koszty wejścia w cache, poza cache i wyjścia. Koszt wejścia na trafienie dzieli tokeny wysłanych zadań przez liczbę poprawnych pierwszych wyników. Reprodukcja z katalogu repozytorium z zainicjalizowanym submodułem jest lokalna.
+
+```sh
+uv run --no-project --with tiktoken==0.12.0 --with matplotlib==3.10.8 python experiments/complexity_report.py s19
+uv run --no-project --with tiktoken==0.12.0 --with matplotlib==3.10.8 python experiments/complexity_report.py s20
+uv run --no-project --with tiktoken==0.12.0 --with matplotlib==3.10.8 python experiments/complexity_report.py s21
+python -m unittest discover -s experiments
+```

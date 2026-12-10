@@ -102,6 +102,13 @@ def report(encoder, series="s19"):
             standard = cells[level]["standard"]["by_case"]
             for cell in cells[level].values():
                 grades = cell["by_case"]
+                usable = [c for c in standard if standard[c] not in ("unsent", "transport")
+                          and grades[c] not in ("unsent", "transport")]
+                cell["matched_client_valid"] = {
+                    "pairs": len(usable),
+                    "standard_correct": sum(standard[c] == "correct" for c in usable),
+                    "this_arm_correct": sum(grades[c] == "correct" for c in usable),
+                }
                 cell["only_standard_correct"] = [
                     c
                     for c in standard

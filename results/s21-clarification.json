@@ -1,0 +1,789 @@
+{
+  "series": "s21",
+  "profiles": {
+    "luna6": {
+      "model": "gpt-6-luna",
+      "effort": "xhigh",
+      "cells": {
+        "repeat": {
+          "standard": {
+            "scheduled": 4,
+            "scores": {
+              "wrong": 3,
+              "correct": 1
+            },
+            "by_case": {
+              "boundary-in": "wrong",
+              "boundary-out": "wrong",
+              "interleaved": "correct",
+              "restore": "wrong"
+            },
+            "failures": [
+              {
+                "case": "boundary-in",
+                "expected": [
+                  "07",
+                  0
+                ],
+                "answer": "[null,null]"
+              },
+              {
+                "case": "boundary-out",
+                "expected": [
+                  "07",
+                  0
+                ],
+                "answer": "[null,null]"
+              },
+              {
+                "case": "restore",
+                "expected": [
+                  "C",
+                  15
+                ],
+                "answer": "[\"B\",4]"
+              }
+            ],
+            "application_input_per_correct": 943.0,
+            "transport": {
+              "calls": 4,
+              "missing_usage": 0,
+              "uncached": 19337,
+              "cached": 29184,
+              "output": 1411,
+              "seconds": 39.337
+            },
+            "both_twins_correct": {},
+            "matched_client_valid": {
+              "pairs": 4,
+              "standard_correct": 1,
+              "this_arm_correct": 1
+            },
+            "only_standard_correct": [],
+            "only_this_arm_correct": []
+          },
+          "explicit": {
+            "scheduled": 4,
+            "scores": {
+              "correct": 4
+            },
+            "by_case": {
+              "boundary-in": "correct",
+              "boundary-out": "correct",
+              "interleaved": "correct",
+              "restore": "correct"
+            },
+            "failures": [],
+            "application_input_per_correct": 248.75,
+            "transport": {
+              "calls": 4,
+              "missing_usage": 0,
+              "uncached": 15933,
+              "cached": 32640,
+              "output": 1144,
+              "seconds": 39.503
+            },
+            "both_twins_correct": {},
+            "matched_client_valid": {
+              "pairs": 4,
+              "standard_correct": 1,
+              "this_arm_correct": 4
+            },
+            "only_standard_correct": [],
+            "only_this_arm_correct": [
+              "boundary-in",
+              "boundary-out",
+              "restore"
+            ]
+          },
+          "notation": {
+            "scheduled": 4,
+            "scores": {
+              "correct": 4
+            },
+            "by_case": {
+              "boundary-in": "correct",
+              "boundary-out": "correct",
+              "interleaved": "correct",
+              "restore": "correct"
+            },
+            "failures": [],
+            "application_input_per_correct": 261.75,
+            "transport": {
+              "calls": 4,
+              "missing_usage": 0,
+              "uncached": 18292,
+              "cached": 28800,
+              "output": 271,
+              "seconds": 33.731
+            },
+            "both_twins_correct": {},
+            "matched_client_valid": {
+              "pairs": 4,
+              "standard_correct": 1,
+              "this_arm_correct": 4
+            },
+            "only_standard_correct": [],
+            "only_this_arm_correct": [
+              "boundary-in",
+              "boundary-out",
+              "restore"
+            ]
+          }
+        },
+        "transfer": {
+          "standard": {
+            "scheduled": 10,
+            "scores": {
+              "wrong": 4,
+              "correct": 3,
+              "transport": 3
+            },
+            "by_case": {
+              "below-budget": "wrong",
+              "cut-after": "correct",
+              "cut-before": "transport",
+              "fewer-offers": "wrong",
+              "greedy-trap": "correct",
+              "no-fit": "wrong",
+              "reinstate": "transport",
+              "source-tie": "transport",
+              "three-needed": "correct",
+              "zero-tie": "wrong"
+            },
+            "failures": [
+              {
+                "case": "below-budget",
+                "expected": [
+                  "X6",
+                  6
+                ],
+                "answer": "[\"L2\",3]"
+              },
+              {
+                "case": "cut-before",
+                "expected": [
+                  "Q",
+                  4
+                ],
+                "answer": null
+              },
+              {
+                "case": "fewer-offers",
+                "expected": [
+                  "S",
+                  4
+                ],
+                "answer": "[null,null]"
+              },
+              {
+                "case": "no-fit",
+                "expected": [
+                  "W",
+                  2
+                ],
+                "answer": "[null,null]"
+              },
+              {
+                "case": "reinstate",
+                "expected": [
+                  "E5",
+                  12
+                ],
+                "answer": null
+              },
+              {
+                "case": "source-tie",
+                "expected": [
+                  "N",
+                  4
+                ],
+                "answer": null
+              },
+              {
+                "case": "zero-tie",
+                "expected": [
+                  "01",
+                  5
+                ],
+                "answer": "[null,null]"
+              }
+            ],
+            "application_input_per_correct": 778.3333333333334,
+            "transport": {
+              "calls": 10,
+              "missing_usage": 3,
+              "uncached": 34173,
+              "cached": 50688,
+              "output": 3699,
+              "seconds": 770.333
+            },
+            "both_twins_correct": {},
+            "matched_client_valid": {
+              "pairs": 7,
+              "standard_correct": 3,
+              "this_arm_correct": 3
+            },
+            "only_standard_correct": [],
+            "only_this_arm_correct": []
+          },
+          "explicit": {
+            "scheduled": 10,
+            "scores": {
+              "correct": 9,
+              "wrong": 1
+            },
+            "by_case": {
+              "below-budget": "correct",
+              "cut-after": "correct",
+              "cut-before": "correct",
+              "fewer-offers": "correct",
+              "greedy-trap": "correct",
+              "no-fit": "correct",
+              "reinstate": "wrong",
+              "source-tie": "correct",
+              "three-needed": "correct",
+              "zero-tie": "correct"
+            },
+            "failures": [
+              {
+                "case": "reinstate",
+                "expected": [
+                  "E5",
+                  12
+                ],
+                "answer": "[\"D4\",6]"
+              }
+            ],
+            "application_input_per_correct": 273.8888888888889,
+            "transport": {
+              "calls": 10,
+              "missing_usage": 0,
+              "uncached": 44989,
+              "cached": 76416,
+              "output": 4982,
+              "seconds": 140.761
+            },
+            "both_twins_correct": {},
+            "matched_client_valid": {
+              "pairs": 7,
+              "standard_correct": 3,
+              "this_arm_correct": 7
+            },
+            "only_standard_correct": [],
+            "only_this_arm_correct": [
+              "below-budget",
+              "cut-before",
+              "fewer-offers",
+              "no-fit",
+              "source-tie",
+              "zero-tie"
+            ]
+          },
+          "notation": {
+            "scheduled": 10,
+            "scores": {
+              "correct": 9,
+              "wrong": 1
+            },
+            "by_case": {
+              "below-budget": "correct",
+              "cut-after": "correct",
+              "cut-before": "correct",
+              "fewer-offers": "correct",
+              "greedy-trap": "correct",
+              "no-fit": "correct",
+              "reinstate": "correct",
+              "source-tie": "wrong",
+              "three-needed": "correct",
+              "zero-tie": "correct"
+            },
+            "failures": [
+              {
+                "case": "source-tie",
+                "expected": [
+                  "N",
+                  4
+                ],
+                "answer": "[\"M\",4]"
+              }
+            ],
+            "application_input_per_correct": 288.3333333333333,
+            "transport": {
+              "calls": 10,
+              "missing_usage": 0,
+              "uncached": 31297,
+              "cached": 90240,
+              "output": 758,
+              "seconds": 55.66
+            },
+            "both_twins_correct": {},
+            "matched_client_valid": {
+              "pairs": 7,
+              "standard_correct": 3,
+              "this_arm_correct": 7
+            },
+            "only_standard_correct": [],
+            "only_this_arm_correct": [
+              "below-budget",
+              "cut-before",
+              "fewer-offers",
+              "no-fit",
+              "reinstate",
+              "zero-tie"
+            ]
+          }
+        }
+      },
+      "usage": {
+        "calls": 42,
+        "missing_usage": 3,
+        "uncached": 164021,
+        "cached": 307968,
+        "output": 12265,
+        "seconds": 1079.325
+      }
+    },
+    "luna56": {
+      "model": "gpt-5.6-luna",
+      "effort": "xhigh",
+      "cells": {
+        "repeat": {
+          "standard": {
+            "scheduled": 4,
+            "scores": {
+              "transport": 1,
+              "unsent": 1,
+              "wrong": 2
+            },
+            "by_case": {
+              "boundary-in": "transport",
+              "boundary-out": "unsent",
+              "interleaved": "wrong",
+              "restore": "wrong"
+            },
+            "failures": [
+              {
+                "case": "boundary-in",
+                "expected": [
+                  "07",
+                  0
+                ],
+                "answer": null
+              },
+              {
+                "case": "boundary-out",
+                "expected": [
+                  "07",
+                  0
+                ],
+                "answer": null
+              },
+              {
+                "case": "interleaved",
+                "expected": [
+                  "F",
+                  4
+                ],
+                "answer": "[\"A\",13]"
+              },
+              {
+                "case": "restore",
+                "expected": [
+                  "C",
+                  15
+                ],
+                "answer": "[\"B\",4]"
+              }
+            ],
+            "application_input_per_correct": null,
+            "transport": {
+              "calls": 3,
+              "missing_usage": 1,
+              "uncached": 5395,
+              "cached": 15488,
+              "output": 1054,
+              "seconds": 324.4
+            },
+            "both_twins_correct": {},
+            "matched_client_valid": {
+              "pairs": 2,
+              "standard_correct": 0,
+              "this_arm_correct": 0
+            },
+            "only_standard_correct": [],
+            "only_this_arm_correct": []
+          },
+          "explicit": {
+            "scheduled": 4,
+            "scores": {
+              "wrong": 1,
+              "correct": 3
+            },
+            "by_case": {
+              "boundary-in": "wrong",
+              "boundary-out": "correct",
+              "interleaved": "correct",
+              "restore": "correct"
+            },
+            "failures": [
+              {
+                "case": "boundary-in",
+                "expected": [
+                  "07",
+                  0
+                ],
+                "answer": "[null,null]"
+              }
+            ],
+            "application_input_per_correct": 331.6666666666667,
+            "transport": {
+              "calls": 4,
+              "missing_usage": 0,
+              "uncached": 18077,
+              "cached": 23552,
+              "output": 3553,
+              "seconds": 87.829
+            },
+            "both_twins_correct": {},
+            "matched_client_valid": {
+              "pairs": 2,
+              "standard_correct": 0,
+              "this_arm_correct": 2
+            },
+            "only_standard_correct": [],
+            "only_this_arm_correct": [
+              "boundary-out",
+              "interleaved",
+              "restore"
+            ]
+          },
+          "notation": {
+            "scheduled": 4,
+            "scores": {
+              "correct": 4
+            },
+            "by_case": {
+              "boundary-in": "correct",
+              "boundary-out": "correct",
+              "interleaved": "correct",
+              "restore": "correct"
+            },
+            "failures": [],
+            "application_input_per_correct": 261.75,
+            "transport": {
+              "calls": 4,
+              "missing_usage": 0,
+              "uncached": 7001,
+              "cached": 34688,
+              "output": 742,
+              "seconds": 31.289
+            },
+            "both_twins_correct": {},
+            "matched_client_valid": {
+              "pairs": 2,
+              "standard_correct": 0,
+              "this_arm_correct": 2
+            },
+            "only_standard_correct": [],
+            "only_this_arm_correct": [
+              "boundary-in",
+              "boundary-out",
+              "interleaved",
+              "restore"
+            ]
+          }
+        },
+        "transfer": {
+          "standard": {
+            "scheduled": 10,
+            "scores": {
+              "transport": 1,
+              "correct": 4,
+              "wrong": 5
+            },
+            "by_case": {
+              "below-budget": "transport",
+              "cut-after": "correct",
+              "cut-before": "wrong",
+              "fewer-offers": "correct",
+              "greedy-trap": "correct",
+              "no-fit": "wrong",
+              "reinstate": "wrong",
+              "source-tie": "wrong",
+              "three-needed": "correct",
+              "zero-tie": "wrong"
+            },
+            "failures": [
+              {
+                "case": "below-budget",
+                "expected": [
+                  "X6",
+                  6
+                ],
+                "answer": null
+              },
+              {
+                "case": "cut-before",
+                "expected": [
+                  "Q",
+                  4
+                ],
+                "answer": "[\"P\",5]"
+              },
+              {
+                "case": "no-fit",
+                "expected": [
+                  "W",
+                  2
+                ],
+                "answer": "[null,null]"
+              },
+              {
+                "case": "reinstate",
+                "expected": [
+                  "E5",
+                  12
+                ],
+                "answer": "[\"D4\",6]"
+              },
+              {
+                "case": "source-tie",
+                "expected": [
+                  "N",
+                  4
+                ],
+                "answer": "[null,null]"
+              },
+              {
+                "case": "zero-tie",
+                "expected": [
+                  "01",
+                  5
+                ],
+                "answer": "[null,null]"
+              }
+            ],
+            "application_input_per_correct": 583.75,
+            "transport": {
+              "calls": 10,
+              "missing_usage": 1,
+              "uncached": 25677,
+              "cached": 67840,
+              "output": 4326,
+              "seconds": 412.176
+            },
+            "both_twins_correct": {},
+            "matched_client_valid": {
+              "pairs": 9,
+              "standard_correct": 4,
+              "this_arm_correct": 4
+            },
+            "only_standard_correct": [],
+            "only_this_arm_correct": []
+          },
+          "explicit": {
+            "scheduled": 10,
+            "scores": {
+              "correct": 4,
+              "unsent": 5,
+              "transport": 1
+            },
+            "by_case": {
+              "below-budget": "correct",
+              "cut-after": "unsent",
+              "cut-before": "unsent",
+              "fewer-offers": "correct",
+              "greedy-trap": "unsent",
+              "no-fit": "transport",
+              "reinstate": "unsent",
+              "source-tie": "correct",
+              "three-needed": "correct",
+              "zero-tie": "unsent"
+            },
+            "failures": [
+              {
+                "case": "cut-after",
+                "expected": [
+                  "Q",
+                  4
+                ],
+                "answer": null
+              },
+              {
+                "case": "cut-before",
+                "expected": [
+                  "Q",
+                  4
+                ],
+                "answer": null
+              },
+              {
+                "case": "greedy-trap",
+                "expected": [
+                  "D",
+                  10
+                ],
+                "answer": null
+              },
+              {
+                "case": "no-fit",
+                "expected": [
+                  "W",
+                  2
+                ],
+                "answer": null
+              },
+              {
+                "case": "reinstate",
+                "expected": [
+                  "E5",
+                  12
+                ],
+                "answer": null
+              },
+              {
+                "case": "zero-tie",
+                "expected": [
+                  "01",
+                  5
+                ],
+                "answer": null
+              }
+            ],
+            "application_input_per_correct": 305.0,
+            "transport": {
+              "calls": 5,
+              "missing_usage": 1,
+              "uncached": 18079,
+              "cached": 23552,
+              "output": 1875,
+              "seconds": 341.337
+            },
+            "both_twins_correct": {},
+            "matched_client_valid": {
+              "pairs": 3,
+              "standard_correct": 2,
+              "this_arm_correct": 3
+            },
+            "only_standard_correct": [
+              "cut-after",
+              "greedy-trap"
+            ],
+            "only_this_arm_correct": [
+              "below-budget",
+              "source-tie"
+            ]
+          },
+          "notation": {
+            "scheduled": 10,
+            "scores": {
+              "correct": 9,
+              "unsent": 1
+            },
+            "by_case": {
+              "below-budget": "correct",
+              "cut-after": "unsent",
+              "cut-before": "correct",
+              "fewer-offers": "correct",
+              "greedy-trap": "correct",
+              "no-fit": "correct",
+              "reinstate": "correct",
+              "source-tie": "correct",
+              "three-needed": "correct",
+              "zero-tie": "correct"
+            },
+            "failures": [
+              {
+                "case": "cut-after",
+                "expected": [
+                  "Q",
+                  4
+                ],
+                "answer": null
+              }
+            ],
+            "application_input_per_correct": 261.0,
+            "transport": {
+              "calls": 9,
+              "missing_usage": 0,
+              "uncached": 25938,
+              "cached": 67840,
+              "output": 1247,
+              "seconds": 56.222
+            },
+            "both_twins_correct": {},
+            "matched_client_valid": {
+              "pairs": 8,
+              "standard_correct": 3,
+              "this_arm_correct": 8
+            },
+            "only_standard_correct": [
+              "cut-after"
+            ],
+            "only_this_arm_correct": [
+              "below-budget",
+              "cut-before",
+              "no-fit",
+              "reinstate",
+              "source-tie",
+              "zero-tie"
+            ]
+          }
+        }
+      },
+      "usage": {
+        "calls": 35,
+        "missing_usage": 3,
+        "uncached": 100167,
+        "cached": 232960,
+        "output": 12797,
+        "seconds": 1253.252
+      }
+    }
+  },
+  "application_tokens": {
+    "repeat": {
+      "standard": {
+        "l0": 112,
+        "mean_l0_l1": 235.75
+      },
+      "explicit": {
+        "l0": 125,
+        "mean_l0_l1": 248.75
+      },
+      "notation": {
+        "l0": 138,
+        "mean_l0_l1": 261.75
+      }
+    },
+    "transfer": {
+      "standard": {
+        "l0": 112,
+        "mean_l0_l1": 233.5
+      },
+      "explicit": {
+        "l0": 125,
+        "mean_l0_l1": 246.5
+      },
+      "notation": {
+        "l0": 138,
+        "mean_l0_l1": 259.5
+      }
+    }
+  },
+  "scheduled": 84,
+  "physical": {
+    "calls": 77,
+    "missing_usage": 6,
+    "uncached": 264188,
+    "cached": 540928,
+    "output": 25062,
+    "seconds": 2332.576
+  },
+  "notation_gate": {
+    "repeat": false,
+    "transfer": false
+  },
+  "clarification_transfer_gate": false
+}
