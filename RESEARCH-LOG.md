@@ -8,6 +8,10 @@
 
 ## Input gates, owner decisions and recursive briefs
 
+![Worked operator design comparison. S27 exact answers on six new graphs per Luna profile and mean complete input tokens per job](docs/figures/operator-design.png)
+
+The compact reader often supplied the right edits and still returned the wrong stop code. The revised design guide follows one shared graph from the L1 packet to two L0 spellings, exact answers and the next controlled change. The two new offline grids isolate the return example and the order of three line-scoped operators. Print the conclusions with `python experiments/design_findings.py`. Regenerate the figure and the README table with `uv run --no-project --with matplotlib==3.10.8 python experiments/design_findings.py --write`. [Scored components](results/input-gates.json) · [Grids and score definitions](experiments/operator-permutations.md)
+
 ![Source routing, worker handoffs and bounded repair on matched cases](docs/figures/input-gates.png)
 
 S22 resolved twelve source decisions per profile with seven model reads and five local questions. S23 followed a machine proposal into a second model and separated source selection from answer quality. S24 compared one and two repair calls with direct local binding. S25 and S27 tested whether a single metaprompt could describe visiting, repairing and stopping on a graph. S26 isolated an undisclosed owner preference. S28 tested a selective reviewer when the host only knows that a new free-form owner amendment arrived. [Session report in Polish](results/input-gates.pl.md) · [Preregistered comparisons](experiments/gate-protocol.md) · [All denominators, attempts and client usage](results/input-gates.json)

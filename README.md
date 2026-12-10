@@ -1,6 +1,38 @@
 # Model Context Language
 
-**Model Context Language (MCL) explores a buffer between the person or agent that specifies a task and the model that carries it out. Today that buffer is a metaprompt.** The author or orchestrator chooses how to express the task in text. It can be an ordinary English instruction, a directive with a few named operators, or a small program the model can read. We test which forms preserve meaning and when they save enough tokens to pay for their legend.
+**Model Context Language (MCL) explores a buffer between the person or agent specifying a task and the model carrying it out. Today that buffer is a metaprompt.** We express the same task in plain English, with prompt operators, or as a small program. We compare what the model actually delivers and count the input needed for a correct result, including the legend.
+
+![S27 design example. On the left, a shared graph requires a stop after three visits. On six new graphs full English gave 6/6 exact results on each profile at 251.5 tokens per job. Compact gate tree gave 3/6 at 175.5 tokens. The next comparison isolates the stop-code example.](docs/figures/operator-design.png)
+
+The failed traversal suggests a specific revision. On the graph above the fourth visit would exceed the allowance. Full English returned `limit` on both profiles. The compact program returned `visit limit` on GPT-6 Luna and `pass` on GPT-5.6 Luna. Both supplied the correct edit. The first answer describes the right boundary in an unexpected format. The second would let the job proceed. An exact-score total hides that distinction. [All three failures and design implications (Polish)](results/operator-design.pl.md) · [GPT-6 first answers](results/s27-luna6-first-attempts.jsonl) · [GPT-5.6 first answers](results/s27-luna56-first-attempts.jsonl)
+
+## Design a metaprompt from evidence
+
+1. **Write a checkable answer first.** For two conflicting tables, specify the authorized source, the verdict and the fact that justifies it. Switch only the source and verify that the expected verdict changes. [Worked operator example](#a-prompt-with-operators)
+2. **Choose what the reader receives.** Preserve the facts needed for that answer in L1. Write a standard English L0 and one candidate operator or program. Give both the identical packet. [Representation and retention](#what-the-buffer-needs-to-preserve) · [Complete two-query prompt](#a-small-program-in-the-metaprompt)
+3. **Run matched trials and inspect the errors.** Freeze the instructions, packet, output contract and independent key. Measure first-answer correctness, the failed component and the full L0 + L1 cost. Recheck the candidate on new tasks before adopting it. [Experiment protocol](experiments/protocol.md)
+4. **Decide which part to change.** A wrong stop code calls for a contract experiment. A missing owner preference calls for a question. A high token bill on two correct reads suggests testing a bundled prompt. [Next operator permutations](#what-to-permute-next) · [When to insert a gate](#who-writes-the-brief-and-when-should-a-gate-run)
+
+### What the comparisons support
+
+Scores below count complete jobs on matched cases. Where scores differ by profile, GPT-6 Luna comes first and GPT-5.6 Luna second. Token costs include the legend and payload. The review comparison counts logical reviewer calls for a set of ten revisions. Each row has its own tasks and denominator.
+
+<!-- measured-design-findings -->
+
+| Task and comparison | Exact jobs, reference → variant | Cost, reference → variant | Design decision |
+|---|---|---|---|
+| **Two reads of one history** · Separate → bundled `LAST` queries | 12/12 → 12/12 on both | 109.83 → 66.50 tokens/job | Carry the lower-cost variant forward for this task. [S15](results/dual-read-continuation.pl.md) |
+| **Choose a portfolio** · English → `SUBSETS / BEST` | GPT-6: 8/10 → 10/10<br>GPT-5.6: 9/10 → 10/10 | 315.50 → 355.50 tokens/job | Test the quality gain against the extra input cost. [S20](results/complexity-series.pl.md) |
+| **Traverse a graph** · English → compact `[gate tree]` | 6/6 → 3/6 on both | 251.50 → 175.50 tokens/job | Keep the reference for this task and revise the variant. [S27](results/input-gates.pl.md) |
+| **Review an owner revision** · Every revision → new owner note | 10/10 → 10/10 on both | 10 → 6 calls/set | Carry the lower-cost variant forward for this task. [S28](results/input-gates.pl.md) |
+
+On the S27 transfer graphs, compact `[gate tree]` produced the exact patch list on 6/6 (GPT-6 Luna) and 5/6 (GPT-5.6 Luna). The exact stop code scored 3/6 and 3/6, respectively.
+
+<!-- /measured-design-findings -->
+
+Run `python experiments/design_findings.py` to print these conclusions from the archived reports. [Generation and rendering commands](#reproduce-the-comparisons)
+
+## Where the operators live
 
 ```mermaid
 flowchart LR
@@ -12,6 +44,83 @@ flowchart LR
 ```
 
 The host sends L0 in the instruction channel and L1 in the user channel. The model interprets L0 directly. Operators qualify a directive in L0, and a program can combine several operations in a specified order. A quoted `[execute]` in L1 stays source text. The host controls tool permissions and supplies each child agent’s instructions explicitly. [Language and channel semantics](docs/language.md)
+
+## A prompt with operators
+
+Two tables disagree about a claim. The author wants a verdict grounded in **Table A**. Here is the full task-specific L0 from the named-operator trial, including the legend the reader received.
+
+```text
+Answer the task. [verify][evidence 2: Table A]
+
+[verify] or [?=]: give a supported, contradicted, or unresolved verdict. [evidence 2: SOURCE] or [^^(SOURCE)]: check claims against SOURCE.
+```
+
+The ASCII variant used `Answer the task. [?=][^^(Table A)]` with the same legend. The ordinary English control asked, “Assess whether the claim is supported, contradicted, or unresolved using Table A.” All received the same **L1**.
+
+```text
+Claim: all samples passed. Table A: 9 passed, 1 failed. Table B: 10 passed, 0 failed.
+```
+
+The expected verdict is **contradicted** because Table A records one failure. Changing just the reference to Table B changes the verdict to **supported**. The named variant followed that switch. The taught ASCII variant still based its verdict on Table A. Across all eight G1 tasks, English met 7/8 targets, taught names 6/8 and taught ASCII 6/8. [G1 results](https://github.com/clickbytes/prompt-syntax-operators/blob/5650eac9a91238d19a41cea1d60b94092dec51c7/research/G1-CLIENT-RESULTS.md) · [Operator families, aliases and scope](https://github.com/clickbytes/prompt-syntax-operators/blob/5650eac9a91238d19a41cea1d60b94092dec51c7/OPERATOR_TREE.md)
+
+| What the author specifies | Named operator | ASCII alias |
+|---|---|---|
+| Give a supported, contradicted or unresolved verdict | `[verify]` | `[?=]` |
+| Check the claim against Table A | `[evidence 2: Table A]` | `[^^(Table A)]` |
+| Keep the conclusion and decisive support within 12 words | `[brief 2: 12 words]` | `[..12]` |
+| Compare two distinct options | `[explore 2: 2 options]` | `[~~2]` |
+
+## What the buffer needs to preserve
+
+The instruction determines how to read a packet. The packet must still contain the facts needed for the question. Across **341 enumerated histories**, the two most recent rows made both the latest value and the latest confirmed value recoverable in **257/341** histories. Keeping the latest row and the latest confirmed row in source order made both recoverable in **341/341**, at **8.04 mean payload tokens**. This assumes the host knows the question when preparing the packet. When the reader could later ask about either of two statuses, keeping the last row of each status covered all three reads at **10.09** tokens. [R3 representation matrix](results/dual-read-retention.pl.md)
+
+In a live follow-up on eight fresh histories, both English and `LAST/WHERE` read the selected rows correctly in 8/8 cases on each profile. English used 56 mean full input tokens and notation used 64. In an agent handoff, the sender chooses what survives in L1 and the receiver gets its reading instructions in L0. [S18 live comparison](results/dual-read-continuation.pl.md) · [Objects, relations, anchors and histories](experiments/expanded-matrices.pl.md) · [Agent handoff trials](results/handoff-series.md)
+
+## A small program in the metaprompt
+
+A reader needs **the last sealed quantity** and **the ID of the last entry**. These can come from different rows. In this S15 example the host knows the column layout `[status, value, ref]`. It sends one instruction and one packet.
+
+**L0 · Complete task metaprompt**
+
+```text
+Columns are zero-based. LAST reads the selected column in the last matching row. Return one JSON array of results in query order. Use null for a query with no matching row.
+LAST 1 WHERE 0 == "SEALED"
+LAST 2
+```
+
+**L1 · User payload**
+
+```json
+[["SEALED",0,"08"],["HELD",20,"003"]]
+```
+
+**L2 · Model answer**
+
+```json
+[0,"003"]
+```
+
+The first query keeps the numeric zero from the sealed row. The second keeps the leading zeros in the final row’s ID. On **12 reserved histories**, both one bundled call and two separate calls gave both correct values in 12/12 jobs on each Luna profile. Bundling reduced mean instruction-plus-payload input from **109.83 to 66.50 tokens per job**, a **39.5% saving** including the legend. [Candidate guide in Polish](candidates/dual-read/README.pl.md) · [Paired study and first attempts](results/dual-read-continuation.pl.md)
+
+## Which variants look promising?
+
+| Task | Candidate to carry forward | Result on the tested cases |
+|---|---|---|
+| Reconcile stock and demand | Compact English with arithmetic and explicit outcomes | The complete instruction used 35 tokens. Terse English used 40 and the original used 67. All three passed 8/8 on GPT-6 Luna. [Prompt](candidates/m1s/compact.txt) · [M1s results](results/m1s.md) |
+| Read one field of the last qualifying row | `0-based. last([0]=="CONFIRMED")[1]. JSON scalar/null.` | Passed 16/16 historical and 8/8 fresh cases on each profile. Mean full input on the historical packets fell from 42.875 to 36.875 tokens. [S17 results](results/dual-read-continuation.pl.md) |
+| Find an offer still active after releases and withdrawals | A conventional English paragraph defining eligible reviewers and the order of decisions | In S19, English scored 12/12 on each profile at 267.1 mean input tokens. The pipeline scored 11/12 on each at 298.1. [Complexity comparison](results/complexity-series.pl.md) |
+| Select active offers under one budget and break ties in a specified order | A pipeline that filters offers, enumerates subsets and ranks the feasible choices | In S20, notation scored 10/10 on each profile at 355.5 mean input tokens. English scored 8/10 and 9/10 at 315.5. [Full prompts, packets and costs](results/complexity-series.pl.md) |
+
+The portfolio task shows why an author might spend those extra 40 input tokens. Two offers, P and Q, together filled a budget of 10. Offer R filled it alone. Both English-prompted models returned P and Q. Both pipeline-prompted models returned R, satisfying the second criterion of using fewer offers. This is the ranking excerpt from the tested program. Its full metaprompt also defines the schema, eligibility, legend and JSON output.
+
+```text
+| SUBSETS | WHERE sum(quantity)<=budget
+| BEST(max sum(quantity), min count, lexicographic min sorted original offer positions)
+```
+
+![S20 first-answer scores for English and the pipeline on both Luna profiles, with mean instruction-plus-payload tokens for the same ten ledgers.](docs/figures/s20-portfolio.png)
+
+The two-profile comparisons use GPT-6 Luna and GPT-5.6 Luna at xhigh. The examples come from separate studies. Their spellings can evolve independently. Transfer to another model family remains open. [Research log and figures](RESEARCH-LOG.md)
 
 ## Who writes the brief, and when should a gate run?
 
@@ -76,7 +185,7 @@ On four new packets with two possible owner preferences each, a forced guess mat
 
 **Recursion is useful when there is a specific repair to make.** The host keeps the original brief, checks whether the revision reduced the number of discrepancies, and stops on success, missing authority, no progress, a repeated state or an exhausted allowance. For a tree of sub-agents, siblings share one budget. A shared descendant that has already completed can be skipped. The candidate `[gate tree]` describes this traversal in L0; its result is a list of proposed edits and a stop reason. A host can verify both before applying a change. These gate spellings are local experimental legends. [Trial designs and complete metaprompts](experiments/gate-protocol.md) · [Results and limitations in Polish](results/input-gates.pl.md)
 
-**Carry forward the full English rule for recursive gates.** On six new graphs it produced the exact edits and stop reason in **6/6** cases on each profile. The shorter `[gate tree]` program cut mean task input from 251.5 to 175.5 tokens, but passed **3/6** on each. Repeating the original graph alone would have hidden that loss. [Complete programs](experiments/gate_transfer.py) · [Transfer figure](docs/figures/gate-transfer.png)
+All three S27 traversal variants solved the original shared-descendant example on both profiles. The six new graphs exposed failures that repeating the original graph would have missed. [Complete programs](experiments/gate_transfer.py) · [Transfer figure](docs/figures/gate-transfer.png)
 
 Preview the assisted path before and after a simulated owner decision. Both commands run locally. The first returns a question. The second prints the two messages that would go to the reader.
 
@@ -85,82 +194,14 @@ python experiments/gate_trial.py preview --author assisted --case suggestion-onl
 python experiments/gate_trial.py preview --author assisted --case suggestion-only --owner-choice Registry
 ```
 
-## A prompt with operators
+## What to permute next
 
-Two tables disagree about a claim. The author wants a verdict grounded in **Table A**. Here is the full task-specific L0 from the named-operator trial, including the legend the reader received.
+| Open question | Change | Hold fixed | Measure |
+|---|---|---|---|
+| Does explicitly listing legal stop codes recover the shorter gate's losses? | Cross full/compact traversal wording with an enumerated/free-form example of the `stop` field | The graph, owner note, allowances and expected edits | Exact stop code, exact patch list, full answer and tokens. The six previously used graphs diagnose the failure. A new set is needed for transfer. |
+| Does a model give the last operator in a cluster more weight? | Permute `[verify]`, `[evidence 2: Table A]` and `[brief 2: 12 words]` in all six orders. Repeat with their ASCII aliases and switch the bound source to Table B. | The conflicting tables in L1, the wording of the directive and one shared legend across operator arms | Verdict, named source, decisive fact and word limit separately. Compare against an English control for each source. |
 
-```text
-Answer the task. [verify][evidence 2: Table A]
-
-[verify] or [?=]: give a supported, contradicted, or unresolved verdict. [evidence 2: SOURCE] or [^^(SOURCE)]: check claims against SOURCE.
-```
-
-The ASCII variant used `Answer the task. [?=][^^(Table A)]` with the same legend. The ordinary English control asked, “Assess whether the claim is supported, contradicted, or unresolved using Table A.” All received the same **L1**.
-
-```text
-Claim: all samples passed. Table A: 9 passed, 1 failed. Table B: 10 passed, 0 failed.
-```
-
-The expected verdict is **contradicted** because Table A records one failure. Changing just the reference to Table B changes the verdict to **supported**. The named variant followed that switch. The taught ASCII variant still based its verdict on Table A. Across all eight G1 tasks, English met 7/8 targets, taught names 6/8 and taught ASCII 6/8. [G1 results](https://github.com/clickbytes/prompt-syntax-operators/blob/5650eac9a91238d19a41cea1d60b94092dec51c7/research/G1-CLIENT-RESULTS.md) · [Operator families, aliases and scope](https://github.com/clickbytes/prompt-syntax-operators/blob/5650eac9a91238d19a41cea1d60b94092dec51c7/OPERATOR_TREE.md)
-
-| What the author specifies | Named operator | ASCII alias |
-|---|---|---|
-| Give a supported, contradicted or unresolved verdict | `[verify]` | `[?=]` |
-| Check the claim against Table A | `[evidence 2: Table A]` | `[^^(Table A)]` |
-| Keep the conclusion and decisive support within 12 words | `[brief 2: 12 words]` | `[..12]` |
-| Compare two distinct options | `[explore 2: 2 options]` | `[~~2]` |
-
-## A small program in the metaprompt
-
-A reader needs **the last sealed quantity** and **the ID of the last entry**. These can come from different rows. In this S15 example the host knows the column layout `[status, value, ref]`. It sends one instruction and one packet.
-
-**L0 · Complete task metaprompt**
-
-```text
-Columns are zero-based. LAST reads the selected column in the last matching row. Return one JSON array of results in query order. Use null for a query with no matching row.
-LAST 1 WHERE 0 == "SEALED"
-LAST 2
-```
-
-**L1 · User payload**
-
-```json
-[["SEALED",0,"08"],["HELD",20,"003"]]
-```
-
-**L2 · Model answer**
-
-```json
-[0,"003"]
-```
-
-The first query keeps the numeric zero from the sealed row. The second keeps the leading zeros in the final row’s ID. On **12 reserved histories**, both one bundled call and two separate calls gave both correct values in 12/12 jobs on each Luna profile. Bundling reduced mean instruction-plus-payload input from **109.83 to 66.50 tokens per job**, a **39.5% saving** including the legend. [Candidate guide in Polish](candidates/dual-read/README.pl.md) · [Paired study and first attempts](results/dual-read-continuation.pl.md)
-
-## Which variants look promising?
-
-| Task | Candidate to carry forward | Result on the tested cases |
-|---|---|---|
-| Reconcile stock and demand | Compact English with arithmetic and explicit outcomes | The complete instruction used 35 tokens. Terse English used 40 and the original used 67. All three passed 8/8 on GPT-6 Luna. [Prompt](candidates/m1s/compact.txt) · [M1s results](results/m1s.md) |
-| Read one field of the last qualifying row | `0-based. last([0]=="CONFIRMED")[1]. JSON scalar/null.` | Passed 16/16 historical and 8/8 fresh cases on each profile. Mean full input on the historical packets fell from 42.875 to 36.875 tokens. [S17 results](results/dual-read-continuation.pl.md) |
-| Find an offer still active after releases and withdrawals | A conventional English paragraph defining eligible reviewers and the order of decisions | In S19, English scored 12/12 on each profile at 267.1 mean input tokens. The pipeline scored 11/12 on each at 298.1. [Complexity comparison](results/complexity-series.pl.md) |
-| Select active offers under one budget and break ties in a specified order | A pipeline that filters offers, enumerates subsets and ranks the feasible choices | In S20, notation scored 10/10 on each profile at 355.5 mean input tokens. English scored 8/10 and 9/10 at 315.5. [Full prompts, packets and costs](results/complexity-series.pl.md) |
-
-The portfolio task shows why an author might spend those extra 40 input tokens. Two offers, P and Q, together filled a budget of 10. Offer R filled it alone. Both English-prompted models returned P and Q. Both pipeline-prompted models returned R, satisfying the second criterion of using fewer offers. This is the ranking excerpt from the tested program. Its full metaprompt also defines the schema, eligibility, legend and JSON output.
-
-```text
-| SUBSETS | WHERE sum(quantity)<=budget
-| BEST(max sum(quantity), min count, lexicographic min sorted original offer positions)
-```
-
-![S20 first-answer scores for English and the pipeline on both Luna profiles, with mean instruction-plus-payload tokens for the same ten ledgers.](docs/figures/s20-portfolio.png)
-
-The two-profile comparisons use GPT-6 Luna and GPT-5.6 Luna at xhigh. The examples come from separate studies. Their spellings can evolve independently. Transfer to another model family remains open. [Research log and figures](RESEARCH-LOG.md)
-
-## What the buffer needs to preserve
-
-The instruction determines how to read a packet. The packet must still contain the facts needed for the question. Across **341 enumerated histories**, the two most recent rows made both the latest value and the latest confirmed value recoverable in **257/341** histories. Keeping the latest row and the latest confirmed row in source order made both recoverable in **341/341**, at **8.04 mean payload tokens**. This assumes the host knows the question when preparing the packet. When the reader could later ask about either of two statuses, keeping the last row of each status covered all three reads at **10.09** tokens. [R3 representation matrix](results/dual-read-retention.pl.md)
-
-In a live follow-up on eight fresh histories, both English and `LAST/WHERE` read the selected rows correctly in 8/8 cases on each profile. English used 56 mean full input tokens and notation used 64. In an agent handoff, the sender chooses what survives in L1 and the receiver gets its reading instructions in L0. [S18 live comparison](results/dual-read-continuation.pl.md) · [Objects, relations, anchors and histories](experiments/expanded-matrices.pl.md) · [Agent handoff trials](results/handoff-series.md)
+The offline generator prepares **24 stop-code assignments** and **26 cluster assignments** per profile. Listing the stop codes adds exactly **8 tokens** to either traversal wording on these packets. All 24 operator clusters have the intended parser meaning for their source. With the full L0 and L1, the cluster inputs use 118 tokens for names and 110–111 for ASCII. The English controls use 58. The two crossed stop-code variants and the cluster trial await model responses. [Grids, scoring and interpretation](experiments/operator-permutations.md)
 
 ## How candidates evolve
 
@@ -182,6 +223,8 @@ Each generation freezes the wording, legend, payloads and answer keys before run
 git clone --recurse-submodules https://github.com/clickbytes/model-context-language.git
 cd model-context-language
 python -m unittest discover -s experiments
+python experiments/design_findings.py
+uv run --no-project --with matplotlib==3.10.8 python experiments/design_findings.py --write
 uv run --no-project --with tiktoken==0.12.0 --with matplotlib==3.10.8 python experiments/complexity_report.py s20
 ```
 

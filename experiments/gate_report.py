@@ -524,3 +524,16 @@ if __name__ == "__main__":
     plot(result, handoff.ROOT / "docs/figures/input-gates.png")
     plot_transfer(result, handoff.ROOT / "docs/figures/gate-transfer.png", encoder)
     print(result["physical"])
+    from design_findings import findings, gate_comparisons, transfer_components
+
+    try:
+        summary = (
+            findings(gate_comparisons(result)) + "\n\n" + transfer_components(result)
+        )
+    except ValueError as exc:
+        print(f"Design comparison deferred. {exc}")
+    else:
+        import sys
+
+        sys.stdout.flush()
+        sys.stdout.buffer.write((summary + "\n").encode("utf-8"))
