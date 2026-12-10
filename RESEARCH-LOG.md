@@ -6,6 +6,10 @@
 |---|---|
 | [December 2026](journal/2026-12.md) | Initial metaprompts, H1–H10 handoffs, R1–R3 representations, syntax studies, S22–S28 input gates and the joint matrix for search, syntax and task complexity |
 
+## One instruction across N dependent actions
+
+The proposed S29 trial turns the inspection into a sequence of evidence requests. The actor starts with one record ID and learns each next ID from signed source rows. A local director can rehearse four depths in two counterfactual pairs. The 64-episode pilot crosses two depths with four L0 renderings and direct or plan-first action. The case ending and the projected number of calls can be checked locally. A model comparison still needs an audited continuation transport. [Scenario, metrics and branches](experiments/inspection-episode.pl.md) · [Local rehearsal](experiments/inspection_episode.py) · [Session journal](journal/2026-12.md)
+
 ## From a changed instruction to a measured result
 
 The [README](README.md) opens with the G1 instruction to use Table A, then changes the source to Table B while holding both tables fixed. Named operators followed the switch. The taught ASCII prompt still based its answer on A. The gate traversal figure now accompanies the S27 visit limit and expected edit. [G1 evidence](docs/evidence.md) · [S27 case and recorded errors](results/operator-design.pl.md)

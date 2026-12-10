@@ -134,6 +134,8 @@ Across four histories and two source choices this gives **180 conditions and 1,4
 
 Each generation freezes a baseline, a candidate, the payloads and the scoring rules. We record the first answer on each matched case, inspect what failed, then change one part of the design. To carry a candidate forward, we compare accuracy on new histories and the total input per correct answer, counting failed attempts as well. Client records track cached input, uncached input and output separately. A future intermediary could assemble the same messages for different model servers. These experiments establish what a metaprompt alone can do. [Experiment protocol](experiments/protocol.md) · [Longer-term designs](docs/language.md#longer-term-uses)
 
+The next experiment asks how long one initial instruction guides a reader when the next document ID is revealed only by reading the current one. The same inspection can take one, two, four or eight dependent reads. Four instruction spellings and two ways of working, acting directly or planning first, share the same records and budgets. The local rehearsal prepares 64 pilot episodes. Comparing real agents also requires verifying that their client sends the task metaprompt only at session opening. [S29 scenario and experiment matrix in Polish](experiments/inspection-episode.pl.md)
+
 | To follow a design question | Experiments and evidence |
 |---|---|
 | What survives when we replace a history with objects, relations, anchors or a thread? | [16 packet representations and 8 instruction formats](experiments/expanded-matrices.pl.md) · [Which rows must a reader retain?](results/dual-read-retention.pl.md) |
