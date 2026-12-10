@@ -12,5 +12,5 @@ results/s20-*.jsonl text eol=lf
 results/s20-portfolio.json text eol=lf
 results/s21-*.jsonl text eol=lf
 results/s21-clarification.json text eol=lf
-results/s2[2-5]-*.jsonl text eol=lf
+results/s2[2-6]-*.jsonl text eol=lf
 results/input-gates.json text eol=lf
