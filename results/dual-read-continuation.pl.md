@@ -75,6 +75,8 @@ Ograniczenie L1 dało ten sam zysk 14,625 tokena w obu stylach. Oba spełniły k
 
 ## Zakres i odtworzenie
 
+Sprawdziliśmy pokrywanie się danych po treści faktycznie wysyłanej do modeli. Między S14 i S15 jedynym wspólnym L1 był pusty pakiet. Jedna z 36 wiadomości z całym L0 i L1 w S15 powtarzała się w S14 — było to samodzielne pytanie o ostatni wpis. Wszystkie 12 wspólnych zapytań walidacyjnych miało nową parę wiadomości. W ośmiu nowych przypadkach S17 względem S16 i w S18 względem S14/S15 również wspólny był tylko pusty L1, a żadna pełna para wiadomości się nie powtórzyła. Szesnaście historycznych przypadków S17 celowo zachowuje L1 z wcześniejszego benchmarku.
+
 W tej sesji zebraliśmy 1192 nowe wywołania S10–S18 oraz wykorzystaliśmy 552 wcześniejsze wywołania S8–S9. Każde z 1744 ma własny identyfikator i własny wątek klienta. Nowe próby zużyły 64 406 tokenów treści aplikacji. Klient zaraportował 5 841 682 tokeny wejścia poza cache, 7 346 816 w cache i 115 488 wyjścia. Różnica zakresów obejmuje stałą otoczkę klienta. Oba modele to profile Luna z ustawieniem xhigh. Transfer do innej rodziny modeli, długich otwartych dokumentów oraz danych o nieznanym schemacie pozostaje otwarty. [Audyt wszystkich wywołań według badania i okresu](dual-read-session.json) · [Dziennik](../journal/2026-12.md)
 
 Z katalogu repozytorium z zainicjalizowanym submodułem poniższe polecenia odtwarzają pomiary lokalnie z pierwszych odpowiedzi.
