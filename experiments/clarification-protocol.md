@@ -1,0 +1,7 @@
+# S21. Does one clarification improve the ordinary comparator?
+
+Post hoc extension from `5a3db31`. S19's ordinary offer question used the term “latest offer”. It missed four distinct cases across the two profiles, while notation passed all twelve on each. The complex active-offer English paragraph passed 12/12 per profile. Before any S21 calls, freeze one English edit: “Later releases and withdrawals do not change which offer was entered last.”
+
+Send the original paragraph, original notation, and clarified paragraph in new independent sessions. Within each case only L0 varies. First repeat the four cases on which either profile's original English failed. This deliberately selected group cannot estimate general performance. Then apply the three prompts to all ten S20 ledgers. These were authored before looking at S19 accuracy and previously used for different questions. They are new to this query. The two cutoff variants constitute one source family. Score the two panels separately. Repeating the unchanged comparator distinguishes a possible wording effect from ordinary run variation.
+
+Schedule 84 new calls (4 × 3 × 2 and 10 × 3 × 2) after S20 finishes. Report paired exact accuracy, costs and prompts. Treat a wording benefit as transfer evidence only if clarified English improves on original English on the ten-case panel on both profiles; otherwise describe the actual wins, ties and losses. No further edits or retries.
