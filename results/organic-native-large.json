@@ -1,0 +1,44 @@
+[
+  {
+    "profile": "qwen35",
+    "episodes": 768,
+    "input_turns": 4389,
+    "input_tokens": 404220,
+    "template_opening_and_delta_match": true,
+    "neutral_reset_probes": 3,
+    "repeated_probe_same": true,
+    "intervening_probe_different": true,
+    "repeated_input_max_logit_delta": 0.0,
+    "different_input_max_logit_delta": 13.885871887207031,
+    "archive_sha256": {
+      "s34-qwen35.jsonl": "054d629990713228c4f6038f4c7798ed2e0907c88c7117eceec86a3801f0e49b",
+      "s35-qwen35.jsonl": "b84f3878870057af62d29adcac27bc5ca5587ab65117f424cfb8d8de309496d2",
+      "s36-qwen35.jsonl": "db644bf61b2857683dcbf202bc55efaff8e0d4a8cbfa4ab559972742e3873a5a",
+      "s37-qwen35.jsonl": "e430e407606b2ac4a0b608dbdccbe62ed74466f00f2731d3f775c875bac8959c",
+      "s38-qwen35.jsonl": "689e2fd8951b7ae54204d257da6876441df191098a616e56fbc876f189676066",
+      "s39-qwen35.jsonl": "43e1a7efdaf24e5cf0253913258ce9886ee4408082746c0df1f524b79bcc98a4",
+      "s40-qwen35.jsonl": "e6df198af9646ec86d3947b0dea3c1a7ae33da071c1a82136dc12b84f3f31f43"
+    }
+  },
+  {
+    "profile": "gemma4",
+    "episodes": 768,
+    "input_turns": 3013,
+    "input_tokens": 265559,
+    "template_opening_and_delta_match": true,
+    "neutral_reset_probes": 3,
+    "repeated_probe_same": true,
+    "intervening_probe_different": false,
+    "repeated_input_max_logit_delta": 0.0,
+    "different_input_max_logit_delta": 17.03872299194336,
+    "archive_sha256": {
+      "s34-gemma4.jsonl": "685f675ba146ea8787a11bd39d8cd947354203c990d6bd089b2475c8e8da99ab",
+      "s35-gemma4.jsonl": "9a51b963d48f326b578611973ba7aa962cb5c84adf90536a97ad7ac05bc96e34",
+      "s36-gemma4.jsonl": "1463f065bb57a3c559142241598f00de05fc3c7f4b69dfe88a7276511d1dbdf9",
+      "s37-gemma4.jsonl": "a5571cfb9fbc3ae3b4ed050ada236d697dc1cf031bf112b993d931c6b3728848",
+      "s38-gemma4.jsonl": "2cc869f0ca4ae5c64687439e55392132535c947d15f0e9c39386526206b119ee",
+      "s39-gemma4.jsonl": "56218bc593caf3cbc52a375d8a4130c15aa83cf67f926426fdda9a46906f7851",
+      "s40-gemma4.jsonl": "d1841149eafde3d939d08bed99a09a45af57f3e8bf5d083307af8c881f56a6f9"
+    }
+  }
+]

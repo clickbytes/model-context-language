@@ -1,0 +1,26 @@
+{
+  "treatments": [
+    [
+      "rows",
+      "literal"
+    ],
+    [
+      "rows",
+      "object"
+    ]
+  ],
+  "leaders": {
+    "qwen35": [
+      "rows",
+      "object"
+    ],
+    "gemma4": [
+      "rows",
+      "literal"
+    ]
+  },
+  "source_sha256": {
+    "s38-qwen35.jsonl": "689e2fd8951b7ae54204d257da6876441df191098a616e56fbc876f189676066",
+    "s38-gemma4.jsonl": "2cc869f0ca4ae5c64687439e55392132535c947d15f0e9c39386526206b119ee"
+  }
+}

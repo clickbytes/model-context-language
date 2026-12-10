@@ -1,0 +1,48 @@
+[
+  {
+    "profile": "qwen",
+    "episodes": 920,
+    "input_turns": 2469,
+    "input_tokens": 228028,
+    "template_opening_and_delta_match": true,
+    "neutral_reset_probes": 3,
+    "repeated_probe_same": true,
+    "intervening_probe_different": true,
+    "repeated_input_max_logit_delta": 0.0,
+    "different_input_max_logit_delta": 12.561153411865234,
+    "archive_sha256": {
+      "s30-g1-qwen.jsonl": "d59cae8ecd3aaea700e875fd244479b9ad15e417447ea7e8efbbccc09e6f3495",
+      "s30-g2-qwen.jsonl": "6d3fd33da24c571e8762fd85266890b7c462bac4e245216eb5a47a128d9422b7",
+      "s30-search-qwen.jsonl": "b9e8fbc64a720d87787ecc4551d9172ea0bef82e4f69ab9fdeca60061a464d50",
+      "s30-transfer-qwen.jsonl": "87c19d40c063d6176d7e78950ff487304cc0b4b1fd16b795bf0f013e44a05698",
+      "s31-qwen.jsonl": "01fc1790b19191b3e0fa2c5c4c8e3f1feea66e77c7896847b7847c48b5dc8dc6",
+      "s32-qwen.jsonl": "f034b7330a060feb8b2420c131b263ac6d0b0dfd8a833e870ab5a201a1c4b1ff",
+      "s33-qwen.jsonl": "45b97ca88d7a732ea678810621706a5fe3fdfabadaeb97bc29ede4b4b7874b3b",
+      "s35-qwen.jsonl": "3c4315bc0df232e89e58e2ccfa5f672ccc61c9f6ecfd0da0e17ca807bca3e756",
+      "s39-qwen.jsonl": "c246a9b395bc0f5d05e96861de5ae6efcc6e46ae26c89ef07fede123286e3e0b"
+    }
+  },
+  {
+    "profile": "gemma",
+    "episodes": 920,
+    "input_turns": 1961,
+    "input_tokens": 199593,
+    "template_opening_and_delta_match": true,
+    "neutral_reset_probes": 3,
+    "repeated_probe_same": true,
+    "intervening_probe_different": true,
+    "repeated_input_max_logit_delta": 0.0,
+    "different_input_max_logit_delta": 22.169591903686523,
+    "archive_sha256": {
+      "s30-g1-gemma.jsonl": "3046708d2d3137868960592c39da5c827c5304482a8e7896c67e67aed7a1205c",
+      "s30-g2-gemma.jsonl": "180efe6589e023028f91df372b4e77688d215ffcd7aea4cee534b3d85a3ac77f",
+      "s30-search-gemma.jsonl": "79bc9a19b7756b0ffe237d2505c13ce058dc502eca1b1dc1a07cad6afa8b1b96",
+      "s30-transfer-gemma.jsonl": "84eed86f8dc7cd3f40a77da4faf65100f9509126b5228670004ca437f4cfa24a",
+      "s31-gemma.jsonl": "21844845063a1016d00eb6eea7d8de8762dd6c7f68a83916c7eaa1847e5a3c2b",
+      "s32-gemma.jsonl": "8347f93ff9fcca844400b9d4ba750bc98078fc49dc3ea9558ca18767fddf4ea1",
+      "s33-gemma.jsonl": "0eebcfa97ff70370cd6b9fb5a210653f2fe84dbd09a279dd7f6ac84a291f73e0",
+      "s35-gemma.jsonl": "b4650255205fd02cec3437db51c987334bf4756f74065b60787698f7919be59a",
+      "s39-gemma.jsonl": "4678723f16ade9dd77f2016ebad9256ddcf1e9a64b18d13d2a085b52e46a3f3f"
+    }
+  }
+]

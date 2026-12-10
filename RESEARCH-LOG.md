@@ -8,6 +8,12 @@
 
 ## Learning which configuration to try next
 
+The hour-long S30–S40 series collected 3,376 first attempts across four local checkpoints. It moved from 15 starting forms per small profile through six live generations to two-source switches, joins between evidence threads and host-resolved citations. Each actor received its metaprompt once. The capture includes malformed actions, unfinished paths and failed transfers. [Results and measured decisions in Polish](results/organic-series.pl.md) · [Session chronology](journal/2026-12.md) · [Archive replay and native verification](experiments/organic-reproduction.md)
+
+![Exact jobs out of 32 for full answers, named evidence pointers and positional pointers across development and fresh transfer.](docs/figures/organic-pointers.png)
+
+Each cell uses the same 32 paired jobs within its panel and counts an episode only when the full trajectory and joined answer match. The development panel uses one or three reads per thread, the transfer panel two or four with new source names. The figure uses the archived S38/S39 first attempts. Regenerate it with `uv run --no-project --with matplotlib==3.10.8 python experiments/plot_organic.py`. [Figure source](experiments/plot_organic.py) · [Full matrix](results/organic-series.json)
+
 The [iteration graph](results/iteration-graph.pl.md) connects a first observable failure to a change in evidence, wording, output contract or execution cost. A retrospective selector reads S27 outcomes in five blocks per profile. It keeps both visit allowances of the same graph together and reveals the English control plus one candidate on each block. With seed 29 the last block updates the clarified candidate to Beta(4,2) on GPT-6 Luna and Beta(5,1) on GPT-5.6 Luna. The replay uses the original observations and starts no model sessions. [Replay command and code](experiments/iteration_replay.py) · [S27 source data](results/input-gates.json)
 
 ## One instruction across N dependent actions

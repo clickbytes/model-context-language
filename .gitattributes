@@ -17,3 +17,10 @@ results/input-gates.json text eol=lf
 results/master-matrix.json text eol=lf
 results/first-search-matrix.json text eol=lf
 results/operator-savings.json text eol=lf
+
+# These first attempts and manifests are fingerprinted by the adaptive replay.
+results/s3[0-9]-*.jsonl text eol=lf
+results/s40-*.jsonl text eol=lf
+results/s3[0-9]-finalists.json text eol=lf
+results/s30-*.events text eol=lf
+results/organic-*.json text eol=lf
