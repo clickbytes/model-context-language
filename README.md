@@ -1,73 +1,115 @@
 # Model Context Language
 
-**Can one compact metaprompt tell different language models how to perform a task while preserving accuracy and saving context tokens?** MCL is a research project on that question. A candidate is a complete instruction program plus everything the model needs to read it. Its spelling can evolve across generations.
+**Model Context Language (MCL) explores a buffer between the person or agent that specifies a task and the model that carries it out. Today that buffer is a metaprompt.** The author or orchestrator chooses how to express the task in text. It can be an ordinary English instruction, a directive with a few named operators, or a small program the model can read. We test which forms preserve meaning and when they save enough tokens to pay for their legend.
 
-The first offline measurement of a complete metaprompt gives concise English **67 tokens**, English with evidence operators **97**, and MCL with its legend **98** under the same reference encoding. The M0 instruction candidate loses this size comparison. [Measurement and reproduction command](results/m0.md)
-
-The follow-up inventory study produced a **35-token complete instruction**. Original English (67 tokens), terse English (40) and the compact candidate (35) each passed **8/8** first attempts on Luna xhigh. [Candidate and behavioral results](results/m1s.md)
-
-The **R1 representation study** asks what a metaprompt should tell an agent to retain. Across 28 calls on one pair of short histories, full history, relation triples and anchors with source access each supported two fully correct reads. Full history cost the fewest end-to-end input tokens here. The next generation can choose a representation and an eligible sender/reader pair for a given task. [Complete coordinator prompt in Polish](candidates/r1/metaprompt.pl.md) · [Pilot results and costs](results/r1.md) · [Matrix in JSON](results/r1-matrix.json)
-
-The **S3–S7 permutation studies** test equivalent spellings, changing source order, every ordered subset of four fields, all six layouts of a three-field handoff, and direct indexed reads. On the tested time and provenance queries, sending two selected fields with a complete English instruction cut mean application input from 194.25 to 93.875 tokens and passed all 16 cases on each of two Luna profiles. [Evidence, decisions and exact candidate prompts](results/permutation-series.pl.md)
-
-Two readings of the same history can have different answers. S8–S13 test the last recorded value and the last qualified value, including ordinary prose confirmations. The indexed status predicate used 42.875 mean application input tokens on 16 historical packets and passed all 16 plus eight new cases on both tested profiles. R3 measures how much history a host can discard while preserving both reads. [Model results](results/dual-read-series.pl.md) · [Eleven intermediate packet representations](results/dual-read-retention.pl.md)
-
-The next generation combines both queries in one metaprompt. It used 39.5% fewer application input tokens than two separate calls and returned both typed answers correctly on all 12 reserved jobs per profile. A shorter single-query instruction subsequently passed 16/16 historical and 8/8 fresh cases on each profile at 36.875 mean input tokens on the historical packets. [S14–S18 results, exact syntax and cross-matrix test](results/dual-read-continuation.pl.md)
-
-**208 real participant calls** explored a separate use: handing a compact state to another agent. A model-designed record with readable labels tied a simple English record on six fresh receiver contexts and saved 28 tokens against JSON across those reads. When a packet omitted a proposed time, only access to evidence retaining that fact could recover it. The experiments include actual corrections, two-reader workflows, conditional source lookup and transfer to theater and print on one model family. [Results, cost figure and offline replay](results/handoff-series.md)
-
-![L0 program and legend and L1 user payload enter a participant model through separate channels. A scorer checks its L2 output.](docs/figures/context.svg)
-
-## A program the model can read
-
-The complexity series compares ordinary English, stepped English and notation on matched histories. Standard English passed every active-offer read in S19 on both profiles. Notation passed every budget-constrained portfolio in S20 at an additional 40 input tokens per job. [Tables, tested prompts and reproducible first attempts](results/complexity-series.pl.md)
-
-The first candidate tells the model how to reconcile inventory for a requested lot. Harbor reports stock, Quay reports demand. Revisions must agree before the quantities can be subtracted. These lines are sent in the instruction channel with their decoding legend:
-
-```text
-a,b=harbor[lot],quay[lot]
-?a.revision!=b.revision:(AUDIT,null)
-d=a.units-b.units
-?d<0:(SHORT,d)
-(READY,d)
+```mermaid
+flowchart LR
+    author["Author or orchestrator"] --> brief["L0 · Metaprompt buffer<br/>Instructions, local legend, output format"]
+    source["User or source documents"] --> packet["L1 · Payload<br/>Task data and evidence"]
+    brief --> model["Language model"]
+    packet --> model
+    model --> answer["L2 · Answer or handoff"]
 ```
 
-With 14 units in stock and demand for 9, matching revisions yield `{"decision":"READY","delta":5}`. Changing only the demand revision yields `{"decision":"AUDIT","delta":null}`. That single-field change exposes a compressed instruction that accidentally drops a decision rule. The input reports stay in a separate user message. [Full candidate including its legend](candidates/m0/mcl.txt) · [Language and channel semantics](docs/language.md)
+The host sends L0 in the instruction channel and L1 in the user channel. The model interprets L0 directly. Operators qualify a directive in L0, and a program can combine several operations in a specified order. A quoted `[execute]` in L1 stays source text. The host controls tool permissions and supplies each child agent’s instructions explicitly. [Language and channel semantics](docs/language.md)
 
-## How generations work
+## A prompt with operators
 
-The [nine worked research examples](docs/worked-examples.md) explore repeated rules, pending evidence, ranking, corrections, multi-agent handoffs, literal payloads, artifact references, shared dictionaries and cross-family transfer. Each supplies a changed input and an expected outcome. An additional offline measurement compares five spellings of a repeated stock-check task, including English that uses regular field names.
+Two tables disagree about a claim. The author wants a verdict grounded in **Table A**. Here is the full task-specific L0 from the named-operator trial, including the legend the reader received.
 
-![M0 measures the full instruction, M1 tests behavior, M2 selects or revises a candidate, and M3 tests transfer to a second family and new tasks.](docs/figures/generations.svg)
+```text
+Answer the task. [verify][evidence 2: Table A]
 
-An author proposes a spelling. A runner sends the frozen text and identical payloads to each arm. A scorer measures first-attempt usability and a reviewer checks failures against the original data. The next generation can change the language on development tasks. A transfer test uses the frozen program and legend on an unseen model family. The team can split these jobs among up to six agents. [Experiment protocol, roles and advancement rules](experiments/protocol.md)
+[verify] or [?=]: give a supported, contradicted, or unresolved verdict. [evidence 2: SOURCE] or [^^(SOURCE)]: check claims against SOURCE.
+```
 
-We track two outcomes separately. **Context footprint** measures how many tokens the receiver must accommodate, including the legend. **Cost per usable result** includes all attempts, paid cache operations, generation and any repairs. A shorter instruction can still be expensive to produce or difficult to follow. Later experiments can compare machine-to-machine handoffs, host expansion and an intermediary between the user and model. [Longer-term research branches](docs/language.md#longer-term-uses)
+The ASCII variant used `Answer the task. [?=][^^(Table A)]` with the same legend. The ordinary English control asked, “Assess whether the claim is supported, contradicted, or unresolved using Table A.” All received the same **L1**.
 
-## Run the development pilot locally
+```text
+Claim: all samples passed. Table A: 9 passed, 1 failed. Table B: 10 passed, 0 failed.
+```
+
+The expected verdict is **contradicted** because Table A records one failure. Changing just the reference to Table B changes the verdict to **supported**. The named variant followed that switch. The taught ASCII variant still based its verdict on Table A. Across all eight G1 tasks, English met 7/8 targets, taught names 6/8 and taught ASCII 6/8. [G1 results](https://github.com/clickbytes/prompt-syntax-operators/blob/5650eac9a91238d19a41cea1d60b94092dec51c7/research/G1-CLIENT-RESULTS.md) · [Operator families, aliases and scope](https://github.com/clickbytes/prompt-syntax-operators/blob/5650eac9a91238d19a41cea1d60b94092dec51c7/OPERATOR_TREE.md)
+
+| What the author specifies | Named operator | ASCII alias |
+|---|---|---|
+| Give a supported, contradicted or unresolved verdict | `[verify]` | `[?=]` |
+| Check the claim against Table A | `[evidence 2: Table A]` | `[^^(Table A)]` |
+| Keep the conclusion and decisive support within 12 words | `[brief 2: 12 words]` | `[..12]` |
+| Compare two distinct options | `[explore 2: 2 options]` | `[~~2]` |
+
+## A small program in the metaprompt
+
+A reader needs **the last sealed quantity** and **the ID of the last entry**. These can come from different rows. In this S15 example the host knows the column layout `[status, value, ref]`. It sends one instruction and one packet.
+
+**L0 · Complete task metaprompt**
+
+```text
+Columns are zero-based. LAST reads the selected column in the last matching row. Return one JSON array of results in query order. Use null for a query with no matching row.
+LAST 1 WHERE 0 == "SEALED"
+LAST 2
+```
+
+**L1 · User payload**
+
+```json
+[["SEALED",0,"08"],["HELD",20,"003"]]
+```
+
+**L2 · Model answer**
+
+```json
+[0,"003"]
+```
+
+The first query keeps the numeric zero from the sealed row. The second keeps the leading zeros in the final row’s ID. On **12 reserved histories**, both one bundled call and two separate calls gave both correct values in 12/12 jobs on each Luna profile. Bundling reduced mean instruction-plus-payload input from **109.83 to 66.50 tokens per job**, a **39.5% saving** including the legend. [Candidate guide in Polish](candidates/dual-read/README.pl.md) · [Paired study and first attempts](results/dual-read-continuation.pl.md)
+
+## Which variants look promising?
+
+| Task | Candidate to carry forward | Result on the tested cases |
+|---|---|---|
+| Reconcile stock and demand | Compact English with arithmetic and explicit outcomes | The complete instruction used 35 tokens. Terse English used 40 and the original used 67. All three passed 8/8 on GPT-6 Luna. [Prompt](candidates/m1s/compact.txt) · [M1s results](results/m1s.md) |
+| Read one field of the last qualifying row | `0-based. last([0]=="CONFIRMED")[1]. JSON scalar/null.` | Passed 16/16 historical and 8/8 fresh cases on each profile. Mean full input on the historical packets fell from 42.875 to 36.875 tokens. [S17 results](results/dual-read-continuation.pl.md) |
+| Find an offer still active after releases and withdrawals | A conventional English paragraph defining eligible reviewers and the order of decisions | In S19, English scored 12/12 on each profile at 267.1 mean input tokens. The pipeline scored 11/12 on each at 298.1. [Complexity comparison](results/complexity-series.pl.md) |
+| Select active offers under one budget and break ties in a specified order | A pipeline that filters offers, enumerates subsets and ranks the feasible choices | In S20, notation scored 10/10 on each profile at 355.5 mean input tokens. English scored 8/10 and 9/10 at 315.5. [Full prompts, packets and costs](results/complexity-series.pl.md) |
+
+The portfolio task shows why an author might spend those extra 40 input tokens. Two offers, P and Q, together filled a budget of 10. Offer R filled it alone. Both English-prompted models returned P and Q. Both pipeline-prompted models returned R, satisfying the second criterion of using fewer offers. This is the ranking excerpt from the tested program. Its full metaprompt also defines the schema, eligibility, legend and JSON output.
+
+```text
+| SUBSETS | WHERE sum(quantity)<=budget
+| BEST(max sum(quantity), min count, lexicographic min sorted original offer positions)
+```
+
+![S20 first-answer scores for English and the pipeline on both Luna profiles, with mean instruction-plus-payload tokens for the same ten ledgers.](docs/figures/s20-portfolio.png)
+
+The two-profile comparisons use GPT-6 Luna and GPT-5.6 Luna at xhigh. The examples come from separate studies. Their spellings can evolve independently. Transfer to another model family remains open. [Research log and figures](RESEARCH-LOG.md)
+
+## What the buffer needs to preserve
+
+The instruction determines how to read a packet. The packet must still contain the facts needed for the question. Across **341 enumerated histories**, the two most recent rows made both the latest value and the latest confirmed value recoverable in **257/341** histories. Keeping the latest row and the latest confirmed row in source order made both recoverable in **341/341**, at **8.04 mean payload tokens**. This assumes the host knows the question when preparing the packet. When the reader could later ask about either of two statuses, keeping the last row of each status covered all three reads at **10.09** tokens. [R3 representation matrix](results/dual-read-retention.pl.md)
+
+In a live follow-up on eight fresh histories, both English and `LAST/WHERE` read the selected rows correctly in 8/8 cases on each profile. English used 56 mean full input tokens and notation used 64. In an agent handoff, the sender chooses what survives in L1 and the receiver gets its reading instructions in L0. [S18 live comparison](results/dual-read-continuation.pl.md) · [Objects, relations, anchors and histories](experiments/expanded-matrices.pl.md) · [Agent handoff trials](results/handoff-series.md)
+
+## How candidates evolve
+
+The longer-term proposal is a shared language for people, orchestrators and model readers. A future intermediary between a client and an LLM server could assemble the brief, select a versioned legend and pass the source packet alongside it. Today an author or runner supplies those messages. The metaprompt trials give us a baseline for testing the cost of a separate service, transfer to another model family, and eventually a model trained to read the language directly. [Research branches](docs/language.md#longer-term-uses)
+
+Each generation freezes the wording, legend, payloads and answer keys before running fresh model sessions. We compare first answers on matched inputs, count the full instruction and payload, and calculate input per correct result. Client usage records cached input, uncached input and output separately. Changed facts, held-back tasks and repeat trials test whether an apparent gain survives. S21 retested the simple English offer prompt with one clarifying sentence. Client failures limited that transfer comparison. [Experiment protocol](experiments/protocol.md) · [S19–S21 tables and limitations](results/complexity-series.pl.md)
+
+| Research trail | Where to start |
+|---|---|
+| From bracket operators to complete task programs | [Pinned operator research](docs/evidence.md) · [First inventory comparison and legend costs](results/m0.md) |
+| Choosing what to retain and how to spell a query | [Coordinator metaprompt](candidates/r1/metaprompt.pl.md) · [Field and source-order permutations](results/permutation-series.pl.md) · [Confirmation in rows and prose](results/dual-read-series.pl.md) |
+| When a model needs another source or another agent | [Handoff experiments](results/handoff-series.md) · [Exact-ID projection](results/h9.md) · [Second-family transport trial](results/h10.md) |
+| Designs for later generations | [Nine worked examples](docs/worked-examples.md) · [Shared conventions and a possible intermediary](docs/language.md#longer-term-uses) · [Chronological journal](RESEARCH-LOG.md) |
+
+## Reproduce the comparisons
 
 ```sh
 git clone --recurse-submodules https://github.com/clickbytes/model-context-language.git
 cd model-context-language
-python -m unittest discover -s experiments -v
-python experiments/m0.py prepare
+python -m unittest discover -s experiments
+uv run --no-project --with tiktoken==0.12.0 --with matplotlib==3.10.8 python experiments/complexity_report.py s20
 ```
 
-The last command prints 12 paired assignments across three instruction arms and four packets. It makes no model calls. Each assignment carries a recorder ID plus two API-style messages. Send only the messages to a participant. The [protocol](experiments/protocol.md) explains how to tokenize the instructions, preserve first attempts and score observations offline.
-
-## Where the evidence lives
-
-The [research log and figures](RESEARCH-LOG.md) link the monthly chronology to measured results, source data and the command for reproducing the plots.
-
-| Path | Contents |
-|---|---|
-| [Candidate texts](candidates/m0/) | Exact instructions sent for English, operators and MCL |
-| [Pilot runner](experiments/m0.py) | Request preparation, token measurement and semantic scoring |
-| [M0 results](results/m0.md) | Measured footprint, scope and generation decision |
-| [Handoff studies](results/handoff-series.md) | First-attempt records, model-authored dialects, source lookup, costs and domain transfer |
-| [Exact-ID projection](results/h9.md) | Select one structured record before sending a packet, or return the lookup directly |
-| [Second-family transport](results/h10.md) | Frozen comparison and first-attempt quota failure; behavioral transfer remains open |
-| [Prior evidence](docs/evidence.md) | Findings and limitations from the G1–G15 operator studies |
-| [Operator submodule](vendor/prompt-syntax-operators) | Upstream experiments pinned to commit `5650eac` |
-
-For an existing checkout, use `git submodule update --init --recursive` to obtain the pinned evidence and packets.
+The last command rebuilds the portfolio comparison and figure locally from archived first attempts. To inspect what a participant would receive in the inventory pilot, run `python experiments/m0.py prepare`. For an existing checkout, `git submodule update --init --recursive` retrieves the pinned operator studies. [Pilot runner](experiments/m0.py) · [Research log](RESEARCH-LOG.md)
