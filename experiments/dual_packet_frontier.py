@@ -25,7 +25,9 @@ def packets(rows):
         "suffix_3": rows[-3:],
         "full": rows,
         "qualified_only": [rows[i] for i in eligible],
-        "last_qualified_row": rows[confirmed : confirmed + 1] if confirmed is not None else [],
+        "last_qualified_row": rows[confirmed : confirmed + 1]
+        if confirmed is not None
+        else [],
         "witness_positions_only": positions,
         "witness_values_only": [rows[i][1] for i in positions],
         "witness_rows": [rows[i] for i in positions],
@@ -42,9 +44,13 @@ def report(encoder):
     for length in range(5):
         for rows in product(EVENTS, repeat=length):
             last = rows[-1][1] if rows else None
-            qualified = next((v for status, v in reversed(rows) if status == "OK"), None)
+            qualified = next(
+                (v for status, v in reversed(rows) if status == "OK"), None
+            )
             for name, packet in packets(rows).items():
-                groups[name][encode(packet)].append((rows, (last, qualified, (last, qualified))))
+                groups[name][encode(packet)].append(
+                    (rows, (last, qualified, (last, qualified)))
+                )
 
     matrix = {}
     for name, classes in groups.items():
@@ -56,7 +62,14 @@ def report(encoder):
             tokens += len(members) * len(encoder.encode(wire))
             for j, read in enumerate(READS):
                 first_rows, first_keys = members[0]
-                mismatch = next(((rows, keys[j]) for rows, keys in members if keys[j] != first_keys[j]), None)
+                mismatch = next(
+                    (
+                        (rows, keys[j])
+                        for rows, keys in members
+                        if keys[j] != first_keys[j]
+                    ),
+                    None,
+                )
                 if mismatch is None:
                     counts[read] += len(members)
                 elif read not in examples:
@@ -93,19 +106,39 @@ def plot(data, dest):
     }
     cells = [data["matrix"][name] for name in labels]
     fig, (left, right) = plt.subplots(
-        1, 2, figsize=(9.5, 5.2), layout="constrained", gridspec_kw={"width_ratios": [1.4, 1]}
+        1,
+        2,
+        figsize=(9.5, 5.2),
+        layout="constrained",
+        gridspec_kw={"width_ratios": [1.4, 1]},
     )
     fractions = [[c["unambiguous"][q] / c["worlds"] for q in READS] for c in cells]
     left.imshow(fractions, vmin=0, vmax=1, cmap="Blues", aspect="auto")
     for y, row in enumerate(cells):
         for x, q in enumerate(READS):
-            left.text(x, y, str(row["unambiguous"][q]), va="center", ha="center",
-                      color="white" if fractions[y][x] > 0.6 else "black")
+            left.text(
+                x,
+                y,
+                str(row["unambiguous"][q]),
+                va="center",
+                ha="center",
+                color="white" if fractions[y][x] > 0.6 else "black",
+            )
     left.set_xticks(range(3), ["Last", "Qualified", "Both"])
     left.set_yticks(range(len(labels)), labels.values())
     left.set_title("Unambiguous histories out of 341")
-    right.barh(range(len(cells)), [r["mean_payload_tokens"] for r in cells], height=0.55, color="#286c73")
-    right.set(ylim=(len(cells) - 0.5, -0.5), yticks=[], xlim=(0, 23), xlabel="Mean L1 tokens (o200k_base)")
+    right.barh(
+        range(len(cells)),
+        [r["mean_payload_tokens"] for r in cells],
+        height=0.55,
+        color="#286c73",
+    )
+    right.set(
+        ylim=(len(cells) - 0.5, -0.5),
+        yticks=[],
+        xlim=(0, 23),
+        xlabel="Mean L1 tokens (o200k_base)",
+    )
     for i, row in enumerate(cells):
         val = row["mean_payload_tokens"]
         right.text(val + 0.25, i, f"{val:.1f}", va="center")
@@ -121,12 +154,18 @@ if __name__ == "__main__":
     import tiktoken
 
     cli = argparse.ArgumentParser(description=__doc__)
-    cli.add_argument("--output", type=Path, default=ROOT / "results/dual-read-retention.json")
+    cli.add_argument(
+        "--output", type=Path, default=ROOT / "results/dual-read-retention.json"
+    )
     cli.add_argument("--figure", type=Path)
     args = cli.parse_args()
     data = report(tiktoken.get_encoding("o200k_base"))
-    args.output.write_text(json.dumps(data, indent=2) + "\n", encoding="utf-8", newline="\n")
+    args.output.write_text(
+        json.dumps(data, indent=2) + "\n", encoding="utf-8", newline="\n"
+    )
     if args.figure:
         plot(data, args.figure)
     for name, cell in data["matrix"].items():
-        print(name, *cell["unambiguous"].values(), round(cell["mean_payload_tokens"], 3))
+        print(
+            name, *cell["unambiguous"].values(), round(cell["mean_payload_tokens"], 3)
+        )
