@@ -1,0 +1,514 @@
+{
+  "qwen35": {
+    "source_sha256": "97abf4b9d2a1b85336bd682b55662e02707132d346663973a5e8668ba986c342",
+    "retokenized": 48,
+    "diagnostics": [
+      {
+        "case": "ogrod",
+        "version": 1,
+        "arm": "call",
+        "identical": true,
+        "wrapper": "other",
+        "valid_after_unwrap": false,
+        "exact_after_unwrap": false,
+        "answer_after_unwrap": null
+      },
+      {
+        "case": "rower",
+        "version": 0,
+        "arm": "english",
+        "identical": true,
+        "wrapper": "other",
+        "valid_after_unwrap": false,
+        "exact_after_unwrap": false,
+        "answer_after_unwrap": null
+      },
+      {
+        "case": "ogrod",
+        "version": 0,
+        "arm": "english",
+        "identical": true,
+        "wrapper": "other",
+        "valid_after_unwrap": false,
+        "exact_after_unwrap": false,
+        "answer_after_unwrap": null
+      },
+      {
+        "case": "pracownia",
+        "version": 1,
+        "arm": "english",
+        "identical": true,
+        "wrapper": "other",
+        "valid_after_unwrap": false,
+        "exact_after_unwrap": false,
+        "answer_after_unwrap": null
+      },
+      {
+        "case": "rower",
+        "version": 1,
+        "arm": "english",
+        "identical": true,
+        "wrapper": "other",
+        "valid_after_unwrap": false,
+        "exact_after_unwrap": false,
+        "answer_after_unwrap": null
+      }
+    ]
+  },
+  "gemma4": {
+    "source_sha256": "fac7fbc0d90852dfd9ba46d93ba9275c24af3638f81d216ce229c2a4b9d11940",
+    "retokenized": 48,
+    "diagnostics": [
+      {
+        "case": "pracownia",
+        "version": 0,
+        "arm": "call",
+        "identical": true,
+        "wrapper": "fence",
+        "valid_after_unwrap": true,
+        "exact_after_unwrap": true,
+        "answer_after_unwrap": [
+          {
+            "topic": "Rezerwacja zajęć z ceramiki",
+            "events": [
+              "E69",
+              "E17",
+              "E30"
+            ]
+          },
+          {
+            "topic": "Odbiór wypalonej miski",
+            "events": [
+              "E27",
+              "E68"
+            ]
+          }
+        ]
+      },
+      {
+        "case": "paczka",
+        "version": 0,
+        "arm": "call",
+        "identical": true,
+        "wrapper": "fence",
+        "valid_after_unwrap": true,
+        "exact_after_unwrap": true,
+        "answer_after_unwrap": [
+          {
+            "topic": "Status przesyłki",
+            "events": [
+              "E98",
+              "E27"
+            ]
+          },
+          {
+            "topic": "Zmiana miejsca doręczenia/adresu",
+            "events": [
+              "E57",
+              "E77",
+              "E24"
+            ]
+          }
+        ]
+      },
+      {
+        "case": "hotel",
+        "version": 1,
+        "arm": "call",
+        "identical": true,
+        "wrapper": "fence",
+        "valid_after_unwrap": true,
+        "exact_after_unwrap": true,
+        "answer_after_unwrap": [
+          {
+            "topic": "Zmiana dat rezerwacji",
+            "events": [
+              "E28",
+              "E75",
+              "E87"
+            ]
+          },
+          {
+            "topic": "Faktury i rachunki",
+            "events": [
+              "E88",
+              "E42"
+            ]
+          }
+        ]
+      },
+      {
+        "case": "archiwum",
+        "version": 0,
+        "arm": "call",
+        "identical": true,
+        "wrapper": "fence",
+        "valid_after_unwrap": true,
+        "exact_after_unwrap": true,
+        "answer_after_unwrap": [
+          {
+            "topic": "Rezerwacja/Zapisy",
+            "events": [
+              "E45",
+              "E21"
+            ]
+          },
+          {
+            "topic": "Prośby o skanowanie/kopie",
+            "events": [
+              "E67",
+              "E55",
+              "E71"
+            ]
+          }
+        ]
+      },
+      {
+        "case": "hotel",
+        "version": 0,
+        "arm": "call",
+        "identical": true,
+        "wrapper": "fence",
+        "valid_after_unwrap": true,
+        "exact_after_unwrap": false,
+        "answer_after_unwrap": [
+          {
+            "topic": "Zmiana dat rezerwacji",
+            "events": [
+              "E28"
+            ]
+          },
+          {
+            "topic": "Żądanie faktur/rachunków",
+            "events": [
+              "E88",
+              "E42",
+              "E87"
+            ]
+          },
+          {
+            "topic": "Zmiana terminu pobytu",
+            "events": [
+              "E75"
+            ]
+          }
+        ]
+      },
+      {
+        "case": "paczka",
+        "version": 1,
+        "arm": "call",
+        "identical": true,
+        "wrapper": "fence",
+        "valid_after_unwrap": true,
+        "exact_after_unwrap": false,
+        "answer_after_unwrap": [
+          {
+            "topic": "Status przesyłki",
+            "events": [
+              "E98",
+              "E57",
+              "E27"
+            ]
+          },
+          {
+            "topic": "Zmiana adresu dostawy",
+            "events": [
+              "E77"
+            ]
+          },
+          {
+            "topic": "Przekierowanie przesyłki",
+            "events": [
+              "E24"
+            ]
+          }
+        ]
+      },
+      {
+        "case": "ogrod",
+        "version": 1,
+        "arm": "call",
+        "identical": true,
+        "wrapper": "fence",
+        "valid_after_unwrap": true,
+        "exact_after_unwrap": true,
+        "answer_after_unwrap": [
+          {
+            "topic": "Zgłoszenie przecieku/naprawa wody",
+            "events": [
+              "E30",
+              "E98",
+              "E14"
+            ]
+          },
+          {
+            "topic": "Zmiany w umowach/działkach",
+            "events": [
+              "E95",
+              "E55"
+            ]
+          }
+        ]
+      },
+      {
+        "case": "pracownia",
+        "version": 1,
+        "arm": "call",
+        "identical": true,
+        "wrapper": "fence",
+        "valid_after_unwrap": true,
+        "exact_after_unwrap": false,
+        "answer_after_unwrap": [
+          {
+            "topic": "Zapisanie się na zajęcia z ceramiki",
+            "events": [
+              "E69"
+            ]
+          },
+          {
+            "topic": "Odbiór pracy/naczynia",
+            "events": [
+              "E17",
+              "E27",
+              "E68"
+            ]
+          },
+          {
+            "topic": "Dopisek do grupy warsztatowej",
+            "events": [
+              "E30"
+            ]
+          }
+        ]
+      },
+      {
+        "case": "koncert",
+        "version": 1,
+        "arm": "call",
+        "identical": true,
+        "wrapper": "fence",
+        "valid_after_unwrap": true,
+        "exact_after_unwrap": true,
+        "answer_after_unwrap": [
+          {
+            "topic": "Zmiana miejsca/fotela",
+            "events": [
+              "E80",
+              "E28",
+              "E85"
+            ]
+          },
+          {
+            "topic": "Zwrot/odzyskanie opłat",
+            "events": [
+              "E94",
+              "E75"
+            ]
+          }
+        ]
+      },
+      {
+        "case": "rower",
+        "version": 1,
+        "arm": "call",
+        "identical": true,
+        "wrapper": "fence",
+        "valid_after_unwrap": true,
+        "exact_after_unwrap": false,
+        "answer_after_unwrap": [
+          {
+            "topic": "Wynajem roweru",
+            "events": [
+              "E81",
+              "E26"
+            ]
+          },
+          {
+            "topic": "Wynajem roweru z koszem",
+            "events": [
+              "E88"
+            ]
+          },
+          {
+            "topic": "Naprawa roweru",
+            "events": [
+              "E19",
+              "E71"
+            ]
+          }
+        ]
+      },
+      {
+        "case": "ogrod",
+        "version": 0,
+        "arm": "call",
+        "identical": true,
+        "wrapper": "fence",
+        "valid_after_unwrap": true,
+        "exact_after_unwrap": false,
+        "answer_after_unwrap": [
+          {
+            "topic": "Zgłoszenie przecieku",
+            "events": [
+              "E30"
+            ]
+          },
+          {
+            "topic": "Odnowienie dzierżawy",
+            "events": [
+              "E98"
+            ]
+          },
+          {
+            "topic": "Przedłużenie dzierżawy grządki",
+            "events": [
+              "E95"
+            ]
+          },
+          {
+            "topic": "Naprawa kranu",
+            "events": [
+              "E14"
+            ]
+          },
+          {
+            "topic": "Wykup działki",
+            "events": [
+              "E55"
+            ]
+          }
+        ]
+      },
+      {
+        "case": "archiwum",
+        "version": 1,
+        "arm": "call",
+        "identical": true,
+        "wrapper": "fence",
+        "valid_after_unwrap": true,
+        "exact_after_unwrap": true,
+        "answer_after_unwrap": [
+          {
+            "topic": "Rezerwacja wizyty/miejsca",
+            "events": [
+              "E45",
+              "E71",
+              "E21"
+            ]
+          },
+          {
+            "topic": "Prośby o skanowanie/kopie dokumentów",
+            "events": [
+              "E67",
+              "E55"
+            ]
+          }
+        ]
+      },
+      {
+        "case": "rower",
+        "version": 0,
+        "arm": "call",
+        "identical": true,
+        "wrapper": "fence",
+        "valid_after_unwrap": true,
+        "exact_after_unwrap": false,
+        "answer_after_unwrap": [
+          {
+            "topic": "Wynajem roweru",
+            "events": [
+              "E81"
+            ]
+          },
+          {
+            "topic": "Naprawa roweru",
+            "events": [
+              "E19",
+              "E26",
+              "E71"
+            ]
+          },
+          {
+            "topic": "Wynajem roweru z koszem",
+            "events": [
+              "E88"
+            ]
+          }
+        ]
+      },
+      {
+        "case": "koncert",
+        "version": 0,
+        "arm": "call",
+        "identical": true,
+        "wrapper": "fence",
+        "valid_after_unwrap": false,
+        "exact_after_unwrap": false,
+        "answer_after_unwrap": null
+      },
+      {
+        "case": "biblioteka",
+        "version": 0,
+        "arm": "call",
+        "identical": true,
+        "wrapper": "fence",
+        "valid_after_unwrap": true,
+        "exact_after_unwrap": false,
+        "answer_after_unwrap": [
+          {
+            "topic": "rezerwacja książki",
+            "events": [
+              "E37",
+              "E26"
+            ]
+          },
+          {
+            "topic": "zmiana terminu zwrotu",
+            "events": [
+              "E53",
+              "E84"
+            ]
+          },
+          {
+            "topic": "przedłużenie wypożyczenia",
+            "events": [
+              "E77"
+            ]
+          }
+        ]
+      },
+      {
+        "case": "biblioteka",
+        "version": 1,
+        "arm": "call",
+        "identical": true,
+        "wrapper": "fence",
+        "valid_after_unwrap": true,
+        "exact_after_unwrap": false,
+        "answer_after_unwrap": [
+          {
+            "topic": "rezerwacja książki",
+            "events": [
+              "E37",
+              "E26",
+              "E53"
+            ]
+          },
+          {
+            "topic": "przedłużenie wypożyczenia",
+            "events": [
+              "E77"
+            ]
+          },
+          {
+            "topic": "czas na oddanie książki",
+            "events": [
+              "E84"
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

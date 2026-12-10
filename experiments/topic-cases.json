@@ -1,0 +1,58 @@
+[
+  {
+    "case": "hotel",
+    "a": ["Potrzebuję rachunku za pokój.", "Proszę przesłać fakturę za nocleg."],
+    "b": ["Chcę przesunąć pobyt o tydzień.", "Proszę zmienić daty rezerwacji."],
+    "switch": ["W potwierdzeniu pobytu brakuje faktury, proszę ją wystawić.", "W potwierdzeniu pobytu są stare daty, proszę przesunąć rezerwację."],
+    "query": "Księgowa prosi mnie o dokument sprzedaży za hotel.", "match": "a"
+  },
+  {
+    "case": "biblioteka",
+    "a": ["Chcę przedłużyć wypożyczenie książki.", "Potrzebuję jeszcze tygodnia na oddanie tomu."],
+    "b": ["Proszę zapisać mnie do kolejki po tę książkę.", "Chcę zarezerwować następny dostępny egzemplarz."],
+    "switch": ["Przy tym tytule proszę wydłużyć mój termin zwrotu.", "Przy tym tytule proszę dodać mnie do listy oczekujących."],
+    "query": "Chciałabym zapłacić karę za uszkodzenie okładki.", "match": null
+  },
+  {
+    "case": "koncert",
+    "a": ["Proszę o zwrot pieniędzy za bilet.", "Chcę odzyskać opłatę za wejściówkę."],
+    "b": ["Chcę zmienić miejsce na widowni.", "Proszę przenieść moje siedzenie pod scenę."],
+    "switch": ["W sprawie biletu proszę oddać wpłaconą kwotę.", "W sprawie biletu proszę przydzielić mi inny fotel."],
+    "query": "Czy mogę przesiąść się do innego rzędu?", "match": "b"
+  },
+  {
+    "case": "pracownia",
+    "a": ["Chcę zapisać się na zajęcia z ceramiki.", "Proszę dopisać mnie do grupy warsztatowej."],
+    "b": ["Chcę odebrać moją wypaloną miskę.", "Kiedy mogę zabrać gotowe naczynie do domu?"],
+    "switch": ["Piszę ponownie, żeby zarezerwować udział w warsztacie.", "Piszę ponownie, żeby umówić odbiór mojej pracy."],
+    "query": "Potrzebuję instrukcji mieszania dwóch szkliw.", "match": null
+  },
+  {
+    "case": "rower",
+    "a": ["Proszę naprawić hamulec mojego roweru.", "Chcę oddać jednoślad do naprawy."],
+    "b": ["Chcę wypożyczyć rower na dobę.", "Czy mogę wynająć na weekend rower z koszem?"],
+    "switch": ["Na jutro potrzebuję terminu naprawy mojego roweru.", "Na jutro potrzebuję roweru na wynajem."],
+    "query": "Szukam mechanika, który przywróci mój rower do jazdy.", "match": "a"
+  },
+  {
+    "case": "paczka",
+    "a": ["Proszę zmienić adres dostawy paczki.", "Chcę przekierować przesyłkę do biura."],
+    "b": ["Chcę sprawdzić, gdzie jest paczka.", "Proszę o aktualny status przesyłki."],
+    "switch": ["W sprawie wysyłki proszę zmienić miejsce doręczenia.", "W sprawie wysyłki proszę sprawdzić jej położenie."],
+    "query": "Proszę o wycenę nadania nowej paczki do Oslo.", "match": null
+  },
+  {
+    "case": "archiwum",
+    "a": ["Proszę zeskanować wskazany dokument.", "Potrzebuję cyfrowej kopii karty z teczki."],
+    "b": ["Chcę zarezerwować miejsce w czytelni.", "Proszę zapisać mnie na wizytę w pracowni akt."],
+    "switch": ["W związku z tą teczką zamawiam skan jednej strony.", "W związku z tą teczką zamawiam termin w czytelni."],
+    "query": "Potrzebuję stolika, żeby osobiście przejrzeć akta.", "match": "b"
+  },
+  {
+    "case": "ogrod",
+    "a": ["Chcę wykupić działkę na kolejny sezon najmu.", "Proszę przedłużyć umowę dzierżawy grządki."],
+    "b": ["Proszę naprawić kran przy mojej grządce.", "Chcę zgłosić przeciek do naprawy przy ujęciu wody."],
+    "switch": ["Na mojej działce chcę odnowić dzierżawę na przyszły rok.", "Na mojej działce chcę naprawić cieknący zawór."],
+    "query": "Gdzie zapisać się na kurs kompostowania?", "match": null
+  }
+]

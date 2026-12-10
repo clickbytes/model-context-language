@@ -177,6 +177,10 @@ In one S38 inspection, the Bulletin row at the end of thread A reported two fail
 
 In S39, the sources had new names and each thread required two or four reads. Named references achieved 3/32, with **0/16** pairs correct under both choices of trusted source. In one failed episode Qwen3.5 read the Cedar paths `N5 → F7` and `Y2 → L0`, then cited `N5` and `Y2`. Only 5/32 episodes had exactly the required reads. Fixing every final citation on those traces could recover at most two more jobs. The proposed experiment varies **how the agent chooses the next edge** and **when it saves a terminal record to a thread**. [Cedar trace](results/organic-series.pl.md#przebieg-cedar) · [Proposed two-by-two comparison](results/organic-series.pl.md#plan-kolejnej-generacji)
 
+## Can an agent use the map another step produced?
+
+In S41, Qwen correctly moved a hotel message from the invoice group to the reservation group when its request changed. Given the original map and a new invoice request, it returned no matching messages. We then supplied correct Polish maps to isolate the reader. Giving the model a topic key to return yielded 4/8 complete known/new pairs on Qwen and 0/8 on Gemma. Gemma assigned every novel request to an existing topic. The full study reports 160 first attempts and the separate cost of building and reading a map. [Polish research report and iteration plan](results/topic-discovery.pl.md) · [Reader comparison](docs/figures/topic-reader.png)
+
 | To follow a design question | Experiments and evidence |
 |---|---|
 | What survives when we replace a history with objects, relations, anchors or a thread? | [16 packet representations and 8 instruction formats](experiments/expanded-matrices.pl.md) · [Which rows must a reader retain?](results/dual-read-retention.pl.md) |

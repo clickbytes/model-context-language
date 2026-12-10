@@ -106,18 +106,20 @@ class Actor:
     def reset(self):
         self.llm.reset()
 
-    def reply(self, instruction, data):
+    def reply(self, instruction, data, max_output=80):
+        if max_output < 1:
+            raise ValueError("An answer requires a positive token allowance")
         llm = self.llm
         start = llm.n_tokens
         if (start == 0) != (instruction is not None):
             raise ValueError("An episode requires exactly one opening")
         rendered = fragment(self.profile, instruction, data)
         new = self.tokens(rendered)
-        if start + len(new) + 80 > llm.n_ctx():
+        if start + len(new) + max_output > llm.n_ctx():
             raise RuntimeError("Insufficient context for assigned turn")
         llm.eval(new)
         answer = []
-        for _ in range(80):
+        for _ in range(max_output):
             token = llm.sample(temp=0, repeat_penalty=1.0)
             llm.eval([token])
             if token in self.stops:

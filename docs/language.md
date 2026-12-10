@@ -35,6 +35,20 @@ The experimental `[gate source]` and `[gate tree]` spellings carry local legends
 
 ## Longer-term uses
 
+### Candidate: discovering topics in a thread
+
+`discover(thread_1, topics)` asks the model to produce a map from topics to supporting event IDs. Here a thread is an ordered set of user messages in L1. The local legend in L0 defines a topic as the outcome the user is trying to achieve. The model invents short topic names and returns their member IDs in L2. A later operation could use the map to open the supporting messages for a selected topic. This extends the earlier use of threads as a representation of known events. [Representation study](../experiments/expanded-matrices.pl.md)
+
+For example, “the invoice link expired” and “I need my receipt for March” can belong together under billing. “The password-reset link expired” belongs with “I cannot recover my account.” The shared word *link* makes lexical grouping plausible. Change only the receipt message to an account-recovery request and the corresponding event ID should move groups while the memberships of the other events stay stable. Score membership independently of topic names.
+
+The proposed screen uses eight synthetic histories with one intent per message, each paired with a one-message change. Compare English and the function spelling on both members of every pair using two fixed profiles. Both arms receive the same definition, return contract and complete event records. This is 64 episodes and 8 paired decisions per arm and profile. Count an exact pair when both partitions match the independent intent key, with every input ID assigned once. Charge the full legend, input and output to the token cost per exact pair. Grouping by anchors, relations or selected excerpts can be tested after this screen.
+
+One possible meaning of `machinelearn(discover(...))` is an outer experiment that learns which discovery instruction to send. Its inputs are development threads, example partitions or reviewer feedback, and a set of candidate instructions. Its output is a versioned choice of instruction for the next episode. Freeze that choice and compare it with a fixed instruction on new threads. A reusable catalogue of discovered topics could also be applied to later messages and evaluated on unseen intents.
+
+S41 measured discovery and one subsequent read. S42 isolated reading with a correct human-authored map. Qwen's hotel map correctly moved the edited event between groups but returned no IDs for a later invoice query. In S42, switching from event lists to topic keys changed correct known/new pairs from 0/8 to 4/8 on Qwen and from 3/8 to 0/8 on Gemma. Learning a selection policy remains an open experiment. [Report, costs and next generations](../results/topic-discovery.pl.md)
+
+### Other directions
+
 1. **Compact instructions.** Measure a full metaprompt first, including its local legend.
 2. **Shared conventions.** Reuse the same prefix across tasks, measure actual cache behavior and test transfer to a second family.
 3. **Compact handoffs.** Encode source identity, revision, uncertainty and unresolved work in a data packet. Keep the decoding rules in the receiver's L0. Test whether a counterfactual change reaches every consumer.

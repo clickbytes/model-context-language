@@ -8,6 +8,12 @@
 
 ## Learning which configuration to try next
 
+S41 and S42 collected 160 first attempts on discovering and reusing a topic map. A separate audit regenerated 21 initially undecodable discovery answers and re-tokenized all 96 S41 inputs. The figure counts, within eight families, a correct known query, a correct novel query and both together using a human-authored map. The two arms share each input packet. [Report, economics and proposed iterations](results/topic-discovery.pl.md) · [S41 protocol](experiments/topic-protocol.pl.md) · [S42 protocol](experiments/topic-reader-protocol.pl.md)
+
+![Known, new and paired exact outcomes per eight families for two answer formats on Qwen and Gemma.](docs/figures/topic-reader.png)
+
+Rebuild from the two S42 JSONL archives with `uv run --no-project --with matplotlib==3.10.8 python experiments/plot_topics.py`. [Figure source](experiments/plot_topics.py)
+
 The hour-long S30–S40 series collected 3,376 first attempts across four local checkpoints. It moved from 15 starting forms per small profile through six live generations to two-source switches, joins between evidence threads and host-resolved citations. Each actor received its metaprompt once. The capture includes malformed actions, unfinished paths and failed transfers. [Results and measured decisions in Polish](results/organic-series.pl.md) · [Session chronology](journal/2026-12.md) · [Archive replay and native verification](experiments/organic-reproduction.md)
 
 In the Cedar case, Qwen3.5 read both terminal records and then cited the two starting IDs. Across that transfer cell, a perfect final answer could have recovered two more jobs. The follow-up design varies the choice of evidence edge and the timing of the citation independently. [Archived Cedar example](results/organic-series.pl.md#przebieg-cedar) · [Planned comparison](results/organic-series.pl.md#plan-kolejnej-generacji)
