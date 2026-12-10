@@ -1,0 +1,2156 @@
+{
+  "selected_from_s9": {
+    "last": {
+      "arm": "named",
+      "passed_screen": false
+    },
+    "qualified": {
+      "arm": "named",
+      "passed_screen": true
+    }
+  },
+  "offline_guard": {
+    "worlds": 443,
+    "unconditional_on_raw_mismatches": 221,
+    "unconditional_after_stable_filter_mismatches": 0,
+    "counts_by_length": {
+      "0": [
+        1,
+        0,
+        0
+      ],
+      "1": [
+        2,
+        1,
+        0
+      ],
+      "2": [
+        8,
+        4,
+        0
+      ],
+      "3": [
+        48,
+        24,
+        0
+      ],
+      "4": [
+        384,
+        192,
+        0
+      ]
+    }
+  },
+  "studies": {
+    "s8": {
+      "luna6": {
+        "matrix": {
+          "plain": {
+            "scheduled": 20,
+            "scores": {
+              "correct": 19,
+              "transport": 1
+            },
+            "business_correct": 19,
+            "business_content_including_client_exclusions": 20,
+            "final_content_correct_including_client_exclusions": 20,
+            "l0": 800,
+            "application_input": 1194,
+            "transport_usage": {
+              "calls": 20,
+              "missing_usage": 0,
+              "uncached": 98394,
+              "cached": 140672,
+              "output": 873,
+              "seconds": 116.752
+            }
+          },
+          "reference": {
+            "scheduled": 20,
+            "scores": {
+              "correct": 19,
+              "transport": 1
+            },
+            "business_correct": 19,
+            "business_content_including_client_exclusions": 20,
+            "final_content_correct_including_client_exclusions": 20,
+            "l0": 1480,
+            "application_input": 1874,
+            "transport_usage": {
+              "calls": 20,
+              "missing_usage": 0,
+              "uncached": 76564,
+              "cached": 163200,
+              "output": 831,
+              "seconds": 119.928
+            }
+          },
+          "scalar": {
+            "scheduled": 20,
+            "scores": {
+              "correct": 20
+            },
+            "business_correct": 20,
+            "business_content_including_client_exclusions": 20,
+            "final_content_correct_including_client_exclusions": 20,
+            "l0": 840,
+            "application_input": 1234,
+            "transport_usage": {
+              "calls": 20,
+              "missing_usage": 0,
+              "uncached": 97792,
+              "cached": 141312,
+              "output": 840,
+              "seconds": 102.737
+            }
+          }
+        },
+        "total": {
+          "calls": 60,
+          "missing_usage": 0,
+          "uncached": 272750,
+          "cached": 445184,
+          "output": 2544,
+          "seconds": 339.418
+        },
+        "scheduled": 60,
+        "distinct_first": {
+          "plain": {
+            "scheduled": 16,
+            "scores": {
+              "correct": 16
+            },
+            "business_correct": 16,
+            "business_content_including_client_exclusions": 16,
+            "final_content_correct_including_client_exclusions": 16,
+            "l0": 640,
+            "application_input": 958,
+            "transport_usage": {
+              "calls": 16,
+              "missing_usage": 0,
+              "uncached": 83092,
+              "cached": 108160,
+              "output": 708,
+              "seconds": 86.169
+            }
+          },
+          "reference": {
+            "scheduled": 16,
+            "scores": {
+              "correct": 15,
+              "transport": 1
+            },
+            "business_correct": 15,
+            "business_content_including_client_exclusions": 16,
+            "final_content_correct_including_client_exclusions": 16,
+            "l0": 1184,
+            "application_input": 1502,
+            "transport_usage": {
+              "calls": 16,
+              "missing_usage": 0,
+              "uncached": 64708,
+              "cached": 127104,
+              "output": 665,
+              "seconds": 100.553
+            }
+          },
+          "scalar": {
+            "scheduled": 16,
+            "scores": {
+              "correct": 16
+            },
+            "business_correct": 16,
+            "business_content_including_client_exclusions": 16,
+            "final_content_correct_including_client_exclusions": 16,
+            "l0": 672,
+            "application_input": 990,
+            "transport_usage": {
+              "calls": 16,
+              "missing_usage": 0,
+              "uncached": 82488,
+              "cached": 108800,
+              "output": 689,
+              "seconds": 82.926
+            }
+          }
+        },
+        "focal_five": {
+          "plain": {
+            "scheduled": 5,
+            "scores": {
+              "correct": 4,
+              "transport": 1
+            },
+            "business_correct": 4,
+            "business_content_including_client_exclusions": 5,
+            "final_content_correct_including_client_exclusions": 5,
+            "l0": 200,
+            "application_input": 295,
+            "transport_usage": {
+              "calls": 5,
+              "missing_usage": 0,
+              "uncached": 27257,
+              "cached": 32512,
+              "output": 204,
+              "seconds": 35.6
+            }
+          },
+          "reference": {
+            "scheduled": 5,
+            "scores": {
+              "correct": 5
+            },
+            "business_correct": 5,
+            "business_content_including_client_exclusions": 5,
+            "final_content_correct_including_client_exclusions": 5,
+            "l0": 370,
+            "application_input": 465,
+            "transport_usage": {
+              "calls": 5,
+              "missing_usage": 0,
+              "uncached": 16547,
+              "cached": 43392,
+              "output": 217,
+              "seconds": 23.583
+            }
+          },
+          "scalar": {
+            "scheduled": 5,
+            "scores": {
+              "correct": 5
+            },
+            "business_correct": 5,
+            "business_content_including_client_exclusions": 5,
+            "final_content_correct_including_client_exclusions": 5,
+            "l0": 210,
+            "application_input": 305,
+            "transport_usage": {
+              "calls": 5,
+              "missing_usage": 0,
+              "uncached": 19963,
+              "cached": 39808,
+              "output": 192,
+              "seconds": 24.327
+            }
+          }
+        }
+      },
+      "luna56": {
+        "matrix": {
+          "plain": {
+            "scheduled": 20,
+            "scores": {
+              "correct": 19,
+              "transport": 1
+            },
+            "business_correct": 19,
+            "business_content_including_client_exclusions": 20,
+            "final_content_correct_including_client_exclusions": 20,
+            "l0": 800,
+            "application_input": 1194,
+            "transport_usage": {
+              "calls": 20,
+              "missing_usage": 0,
+              "uncached": 89962,
+              "cached": 114432,
+              "output": 977,
+              "seconds": 108.759
+            }
+          },
+          "reference": {
+            "scheduled": 20,
+            "scores": {
+              "correct": 20
+            },
+            "business_correct": 20,
+            "business_content_including_client_exclusions": 20,
+            "final_content_correct_including_client_exclusions": 20,
+            "l0": 1480,
+            "application_input": 1874,
+            "transport_usage": {
+              "calls": 20,
+              "missing_usage": 0,
+              "uncached": 74644,
+              "cached": 130432,
+              "output": 734,
+              "seconds": 112.275
+            }
+          },
+          "scalar": {
+            "scheduled": 20,
+            "scores": {
+              "correct": 19,
+              "transport": 1
+            },
+            "business_correct": 19,
+            "business_content_including_client_exclusions": 20,
+            "final_content_correct_including_client_exclusions": 20,
+            "l0": 840,
+            "application_input": 1234,
+            "transport_usage": {
+              "calls": 20,
+              "missing_usage": 0,
+              "uncached": 84122,
+              "cached": 120320,
+              "output": 914,
+              "seconds": 117.82
+            }
+          }
+        },
+        "total": {
+          "calls": 60,
+          "missing_usage": 0,
+          "uncached": 248728,
+          "cached": 365184,
+          "output": 2625,
+          "seconds": 338.854
+        },
+        "scheduled": 60,
+        "distinct_first": {
+          "plain": {
+            "scheduled": 16,
+            "scores": {
+              "correct": 16
+            },
+            "business_correct": 16,
+            "business_content_including_client_exclusions": 16,
+            "final_content_correct_including_client_exclusions": 16,
+            "l0": 640,
+            "application_input": 958,
+            "transport_usage": {
+              "calls": 16,
+              "missing_usage": 0,
+              "uncached": 76220,
+              "cached": 87296,
+              "output": 798,
+              "seconds": 83.794
+            }
+          },
+          "reference": {
+            "scheduled": 16,
+            "scores": {
+              "correct": 16
+            },
+            "business_correct": 16,
+            "business_content_including_client_exclusions": 16,
+            "final_content_correct_including_client_exclusions": 16,
+            "l0": 1184,
+            "application_input": 1502,
+            "transport_usage": {
+              "calls": 16,
+              "missing_usage": 0,
+              "uncached": 64604,
+              "cached": 99456,
+              "output": 566,
+              "seconds": 92.361
+            }
+          },
+          "scalar": {
+            "scheduled": 16,
+            "scores": {
+              "correct": 15,
+              "transport": 1
+            },
+            "business_correct": 15,
+            "business_content_including_client_exclusions": 16,
+            "final_content_correct_including_client_exclusions": 16,
+            "l0": 672,
+            "application_input": 990,
+            "transport_usage": {
+              "calls": 16,
+              "missing_usage": 0,
+              "uncached": 64486,
+              "cached": 99072,
+              "output": 737,
+              "seconds": 95.498
+            }
+          }
+        },
+        "focal_five": {
+          "plain": {
+            "scheduled": 5,
+            "scores": {
+              "correct": 4,
+              "transport": 1
+            },
+            "business_correct": 4,
+            "business_content_including_client_exclusions": 5,
+            "final_content_correct_including_client_exclusions": 5,
+            "l0": 200,
+            "application_input": 295,
+            "transport_usage": {
+              "calls": 5,
+              "missing_usage": 0,
+              "uncached": 18071,
+              "cached": 33024,
+              "output": 230,
+              "seconds": 31.64
+            }
+          },
+          "reference": {
+            "scheduled": 5,
+            "scores": {
+              "correct": 5
+            },
+            "business_correct": 5,
+            "business_content_including_client_exclusions": 5,
+            "final_content_correct_including_client_exclusions": 5,
+            "l0": 370,
+            "application_input": 465,
+            "transport_usage": {
+              "calls": 5,
+              "missing_usage": 0,
+              "uncached": 10693,
+              "cached": 40576,
+              "output": 205,
+              "seconds": 26.283
+            }
+          },
+          "scalar": {
+            "scheduled": 5,
+            "scores": {
+              "correct": 5
+            },
+            "business_correct": 5,
+            "business_content_including_client_exclusions": 5,
+            "final_content_correct_including_client_exclusions": 5,
+            "l0": 210,
+            "application_input": 305,
+            "transport_usage": {
+              "calls": 5,
+              "missing_usage": 0,
+              "uncached": 20387,
+              "cached": 30720,
+              "output": 230,
+              "seconds": 26.822
+            }
+          }
+        }
+      }
+    },
+    "s9": {
+      "luna6": {
+        "matrix": {
+          "last/indexed": {
+            "scheduled": 36,
+            "scores": {
+              "correct": 36
+            },
+            "business_correct": 36,
+            "business_content_including_client_exclusions": 36,
+            "final_content_correct_including_client_exclusions": 36,
+            "l0": 612,
+            "application_input": 1944,
+            "transport_usage": {
+              "calls": 36,
+              "missing_usage": 0,
+              "uncached": 143296,
+              "cached": 284672,
+              "output": 2115,
+              "seconds": 198.175
+            }
+          },
+          "last/named": {
+            "scheduled": 36,
+            "scores": {
+              "correct": 33,
+              "transport": 2,
+              "wrong": 1
+            },
+            "business_correct": 33,
+            "business_content_including_client_exclusions": 35,
+            "final_content_correct_including_client_exclusions": 35,
+            "l0": 924,
+            "application_input": 2256,
+            "transport_usage": {
+              "calls": 36,
+              "missing_usage": 0,
+              "uncached": 152298,
+              "cached": 275968,
+              "output": 2084,
+              "seconds": 242.203
+            }
+          },
+          "last/ordinal": {
+            "scheduled": 36,
+            "scores": {
+              "correct": 36
+            },
+            "business_correct": 36,
+            "business_content_including_client_exclusions": 36,
+            "final_content_correct_including_client_exclusions": 36,
+            "l0": 576,
+            "application_input": 1908,
+            "transport_usage": {
+              "calls": 36,
+              "missing_usage": 0,
+              "uncached": 169340,
+              "cached": 260736,
+              "output": 1899,
+              "seconds": 207.13
+            }
+          },
+          "qualified/indexed": {
+            "scheduled": 36,
+            "scores": {
+              "correct": 36
+            },
+            "business_correct": 36,
+            "business_content_including_client_exclusions": 36,
+            "final_content_correct_including_client_exclusions": 36,
+            "l0": 1188,
+            "application_input": 2520,
+            "transport_usage": {
+              "calls": 36,
+              "missing_usage": 0,
+              "uncached": 173272,
+              "cached": 257408,
+              "output": 2170,
+              "seconds": 224.413
+            }
+          },
+          "qualified/named": {
+            "scheduled": 36,
+            "scores": {
+              "correct": 36
+            },
+            "business_correct": 36,
+            "business_content_including_client_exclusions": 36,
+            "final_content_correct_including_client_exclusions": 36,
+            "l0": 1212,
+            "application_input": 2544,
+            "transport_usage": {
+              "calls": 36,
+              "missing_usage": 0,
+              "uncached": 168698,
+              "cached": 262016,
+              "output": 1551,
+              "seconds": 197.349
+            }
+          },
+          "qualified/ordinal": {
+            "scheduled": 36,
+            "scores": {
+              "correct": 35,
+              "transport": 1
+            },
+            "business_correct": 35,
+            "business_content_including_client_exclusions": 36,
+            "final_content_correct_including_client_exclusions": 36,
+            "l0": 972,
+            "application_input": 2304,
+            "transport_usage": {
+              "calls": 36,
+              "missing_usage": 0,
+              "uncached": 168446,
+              "cached": 262016,
+              "output": 2073,
+              "seconds": 224.438
+            }
+          }
+        },
+        "total": {
+          "calls": 216,
+          "missing_usage": 0,
+          "uncached": 975350,
+          "cached": 1602816,
+          "output": 11892,
+          "seconds": 1293.707
+        },
+        "scheduled": 216,
+        "pairs": {
+          "indexed": {
+            "same_pairs": 24,
+            "same_both_correct": 24,
+            "different_pairs": 12,
+            "different_both_correct": 12
+          },
+          "named": {
+            "different_pairs": 12,
+            "different_both_correct": 10,
+            "same_pairs": 24,
+            "same_both_correct": 23
+          },
+          "ordinal": {
+            "same_pairs": 24,
+            "same_both_correct": 23,
+            "different_pairs": 12,
+            "different_both_correct": 12
+          }
+        }
+      },
+      "luna56": {
+        "matrix": {
+          "last/indexed": {
+            "scheduled": 36,
+            "scores": {
+              "correct": 34,
+              "transport": 1,
+              "wrong": 1
+            },
+            "business_correct": 34,
+            "business_content_including_client_exclusions": 35,
+            "final_content_correct_including_client_exclusions": 35,
+            "l0": 612,
+            "application_input": 1944,
+            "transport_usage": {
+              "calls": 36,
+              "missing_usage": 0,
+              "uncached": 153162,
+              "cached": 214528,
+              "output": 1942,
+              "seconds": 209.018
+            }
+          },
+          "last/named": {
+            "scheduled": 36,
+            "scores": {
+              "correct": 36
+            },
+            "business_correct": 36,
+            "business_content_including_client_exclusions": 36,
+            "final_content_correct_including_client_exclusions": 36,
+            "l0": 924,
+            "application_input": 2256,
+            "transport_usage": {
+              "calls": 36,
+              "missing_usage": 0,
+              "uncached": 171347,
+              "cached": 195584,
+              "output": 969,
+              "seconds": 204.155
+            }
+          },
+          "last/ordinal": {
+            "scheduled": 36,
+            "scores": {
+              "correct": 34,
+              "wrong": 1,
+              "transport": 1
+            },
+            "business_correct": 34,
+            "business_content_including_client_exclusions": 35,
+            "final_content_correct_including_client_exclusions": 35,
+            "l0": 576,
+            "application_input": 1908,
+            "transport_usage": {
+              "calls": 36,
+              "missing_usage": 0,
+              "uncached": 159018,
+              "cached": 208640,
+              "output": 1336,
+              "seconds": 193.069
+            }
+          },
+          "qualified/indexed": {
+            "scheduled": 36,
+            "scores": {
+              "correct": 34,
+              "transport": 2
+            },
+            "business_correct": 34,
+            "business_content_including_client_exclusions": 36,
+            "final_content_correct_including_client_exclusions": 36,
+            "l0": 1188,
+            "application_input": 2520,
+            "transport_usage": {
+              "calls": 36,
+              "missing_usage": 0,
+              "uncached": 166798,
+              "cached": 201472,
+              "output": 2350,
+              "seconds": 246.905
+            }
+          },
+          "qualified/named": {
+            "scheduled": 36,
+            "scores": {
+              "correct": 36
+            },
+            "business_correct": 36,
+            "business_content_including_client_exclusions": 36,
+            "final_content_correct_including_client_exclusions": 36,
+            "l0": 1212,
+            "application_input": 2544,
+            "transport_usage": {
+              "calls": 36,
+              "missing_usage": 0,
+              "uncached": 175004,
+              "cached": 193280,
+              "output": 1195,
+              "seconds": 184.884
+            }
+          },
+          "qualified/ordinal": {
+            "scheduled": 36,
+            "scores": {
+              "correct": 36
+            },
+            "business_correct": 36,
+            "business_content_including_client_exclusions": 36,
+            "final_content_correct_including_client_exclusions": 36,
+            "l0": 972,
+            "application_input": 2304,
+            "transport_usage": {
+              "calls": 36,
+              "missing_usage": 0,
+              "uncached": 152420,
+              "cached": 213248,
+              "output": 1765,
+              "seconds": 198.467
+            }
+          }
+        },
+        "total": {
+          "calls": 216,
+          "missing_usage": 0,
+          "uncached": 977749,
+          "cached": 1226752,
+          "output": 9557,
+          "seconds": 1236.498
+        },
+        "scheduled": 216,
+        "pairs": {
+          "indexed": {
+            "different_pairs": 12,
+            "different_both_correct": 10,
+            "same_pairs": 24,
+            "same_both_correct": 22
+          },
+          "named": {
+            "same_pairs": 24,
+            "same_both_correct": 24,
+            "different_pairs": 12,
+            "different_both_correct": 12
+          },
+          "ordinal": {
+            "different_pairs": 12,
+            "different_both_correct": 12,
+            "same_pairs": 24,
+            "same_both_correct": 22
+          }
+        }
+      }
+    },
+    "s10": {
+      "luna6": {
+        "matrix": {
+          "last/named": {
+            "scheduled": 12,
+            "scores": {
+              "correct": 11,
+              "wrong": 1
+            },
+            "business_correct": 11,
+            "business_content_including_client_exclusions": 11,
+            "final_content_correct_including_client_exclusions": 11,
+            "l0": 308,
+            "application_input": 527,
+            "transport_usage": {
+              "calls": 12,
+              "missing_usage": 0,
+              "uncached": 128659,
+              "cached": 14592,
+              "output": 787,
+              "seconds": 74.509
+            }
+          },
+          "qualified/named": {
+            "scheduled": 12,
+            "scores": {
+              "correct": 12
+            },
+            "business_correct": 12,
+            "business_content_including_client_exclusions": 12,
+            "final_content_correct_including_client_exclusions": 12,
+            "l0": 390,
+            "application_input": 609,
+            "transport_usage": {
+              "calls": 12,
+              "missing_usage": 0,
+              "uncached": 113068,
+              "cached": 29184,
+              "output": 548,
+              "seconds": 68.169
+            }
+          }
+        },
+        "total": {
+          "calls": 24,
+          "missing_usage": 0,
+          "uncached": 241727,
+          "cached": 43776,
+          "output": 1335,
+          "seconds": 142.677
+        },
+        "scheduled": 24,
+        "pairs": {
+          "named": {
+            "same_pairs": 3,
+            "same_both_correct": 2,
+            "different_pairs": 9,
+            "different_both_correct": 9
+          }
+        },
+        "selected_policy": {
+          "last": {
+            "scheduled": 12,
+            "scores": {
+              "correct": 11,
+              "wrong": 1
+            },
+            "business_correct": 11,
+            "business_content_including_client_exclusions": 11,
+            "final_content_correct_including_client_exclusions": 11,
+            "l0": 308,
+            "application_input": 527,
+            "transport_usage": {
+              "calls": 12,
+              "missing_usage": 0,
+              "uncached": 128659,
+              "cached": 14592,
+              "output": 787,
+              "seconds": 74.509
+            }
+          },
+          "qualified": {
+            "scheduled": 12,
+            "scores": {
+              "correct": 12
+            },
+            "business_correct": 12,
+            "business_content_including_client_exclusions": 12,
+            "final_content_correct_including_client_exclusions": 12,
+            "l0": 390,
+            "application_input": 609,
+            "transport_usage": {
+              "calls": 12,
+              "missing_usage": 0,
+              "uncached": 113068,
+              "cached": 29184,
+              "output": 548,
+              "seconds": 68.169
+            }
+          }
+        }
+      },
+      "luna56": {
+        "matrix": {
+          "last/named": {
+            "scheduled": 12,
+            "scores": {
+              "correct": 12
+            },
+            "business_correct": 12,
+            "business_content_including_client_exclusions": 12,
+            "final_content_correct_including_client_exclusions": 12,
+            "l0": 308,
+            "application_input": 527,
+            "transport_usage": {
+              "calls": 12,
+              "missing_usage": 0,
+              "uncached": 68175,
+              "cached": 54272,
+              "output": 387,
+              "seconds": 70.689
+            }
+          },
+          "qualified/named": {
+            "scheduled": 12,
+            "scores": {
+              "correct": 12
+            },
+            "business_correct": 12,
+            "business_content_including_client_exclusions": 12,
+            "final_content_correct_including_client_exclusions": 12,
+            "l0": 390,
+            "application_input": 609,
+            "transport_usage": {
+              "calls": 12,
+              "missing_usage": 0,
+              "uncached": 75409,
+              "cached": 47104,
+              "output": 363,
+              "seconds": 63.718
+            }
+          }
+        },
+        "total": {
+          "calls": 24,
+          "missing_usage": 0,
+          "uncached": 143584,
+          "cached": 101376,
+          "output": 750,
+          "seconds": 134.407
+        },
+        "scheduled": 24,
+        "pairs": {
+          "named": {
+            "different_pairs": 9,
+            "different_both_correct": 9,
+            "same_pairs": 3,
+            "same_both_correct": 3
+          }
+        },
+        "selected_policy": {
+          "last": {
+            "scheduled": 12,
+            "scores": {
+              "correct": 12
+            },
+            "business_correct": 12,
+            "business_content_including_client_exclusions": 12,
+            "final_content_correct_including_client_exclusions": 12,
+            "l0": 308,
+            "application_input": 527,
+            "transport_usage": {
+              "calls": 12,
+              "missing_usage": 0,
+              "uncached": 68175,
+              "cached": 54272,
+              "output": 387,
+              "seconds": 70.689
+            }
+          },
+          "qualified": {
+            "scheduled": 12,
+            "scores": {
+              "correct": 12
+            },
+            "business_correct": 12,
+            "business_content_including_client_exclusions": 12,
+            "final_content_correct_including_client_exclusions": 12,
+            "l0": 390,
+            "application_input": 609,
+            "transport_usage": {
+              "calls": 12,
+              "missing_usage": 0,
+              "uncached": 75409,
+              "cached": 47104,
+              "output": 363,
+              "seconds": 63.718
+            }
+          }
+        }
+      }
+    },
+    "s11": {
+      "luna6": {
+        "matrix": {
+          "defined": {
+            "scheduled": 18,
+            "scores": {
+              "correct": 18
+            },
+            "business_correct": 18,
+            "business_content_including_client_exclusions": 18,
+            "final_content_correct_including_client_exclusions": 18,
+            "l0": 978,
+            "application_input": 2000,
+            "transport_usage": {
+              "calls": 18,
+              "missing_usage": 0,
+              "uncached": 92426,
+              "cached": 123648,
+              "output": 1932,
+              "seconds": 126.689
+            }
+          },
+          "last": {
+            "scheduled": 18,
+            "scores": {
+              "correct": 18
+            },
+            "business_correct": 6,
+            "business_content_including_client_exclusions": 6,
+            "final_content_correct_including_client_exclusions": 18,
+            "l0": 288,
+            "application_input": 1310,
+            "transport_usage": {
+              "calls": 18,
+              "missing_usage": 0,
+              "uncached": 116137,
+              "cached": 98176,
+              "output": 839,
+              "seconds": 106.471
+            }
+          },
+          "literal": {
+            "scheduled": 18,
+            "scores": {
+              "correct": 18
+            },
+            "business_correct": 2,
+            "business_content_including_client_exclusions": 2,
+            "final_content_correct_including_client_exclusions": 18,
+            "l0": 654,
+            "application_input": 1676,
+            "transport_usage": {
+              "calls": 18,
+              "missing_usage": 0,
+              "uncached": 128220,
+              "cached": 87552,
+              "output": 1524,
+              "seconds": 113.393
+            }
+          },
+          "short": {
+            "scheduled": 18,
+            "scores": {
+              "correct": 18
+            },
+            "business_correct": 18,
+            "business_content_including_client_exclusions": 18,
+            "final_content_correct_including_client_exclusions": 18,
+            "l0": 456,
+            "application_input": 1478,
+            "transport_usage": {
+              "calls": 18,
+              "missing_usage": 0,
+              "uncached": 106122,
+              "cached": 109440,
+              "output": 2121,
+              "seconds": 137.077
+            }
+          }
+        },
+        "total": {
+          "calls": 72,
+          "missing_usage": 0,
+          "uncached": 442905,
+          "cached": 418816,
+          "output": 6416,
+          "seconds": 483.631
+        },
+        "scheduled": 72,
+        "families": {
+          "booking/defined": {
+            "scheduled": 6,
+            "scores": {
+              "correct": 6
+            },
+            "business_correct": 6,
+            "business_content_including_client_exclusions": 6,
+            "final_content_correct_including_client_exclusions": 6,
+            "l0": 326,
+            "application_input": 644,
+            "transport_usage": {
+              "calls": 6,
+              "missing_usage": 0,
+              "uncached": 35514,
+              "cached": 36480,
+              "output": 811,
+              "seconds": 41.224
+            }
+          },
+          "booking/last": {
+            "scheduled": 6,
+            "scores": {
+              "correct": 6
+            },
+            "business_correct": 4,
+            "business_content_including_client_exclusions": 4,
+            "final_content_correct_including_client_exclusions": 6,
+            "l0": 96,
+            "application_input": 414,
+            "transport_usage": {
+              "calls": 6,
+              "missing_usage": 0,
+              "uncached": 48809,
+              "cached": 21888,
+              "output": 293,
+              "seconds": 30.992
+            }
+          },
+          "booking/literal": {
+            "scheduled": 6,
+            "scores": {
+              "correct": 6
+            },
+            "business_correct": 2,
+            "business_content_including_client_exclusions": 2,
+            "final_content_correct_including_client_exclusions": 6,
+            "l0": 218,
+            "application_input": 536,
+            "transport_usage": {
+              "calls": 6,
+              "missing_usage": 0,
+              "uncached": 28128,
+              "cached": 43776,
+              "output": 408,
+              "seconds": 37.06
+            }
+          },
+          "booking/short": {
+            "scheduled": 6,
+            "scores": {
+              "correct": 6
+            },
+            "business_correct": 6,
+            "business_content_including_client_exclusions": 6,
+            "final_content_correct_including_client_exclusions": 6,
+            "l0": 152,
+            "application_input": 470,
+            "transport_usage": {
+              "calls": 6,
+              "missing_usage": 0,
+              "uncached": 42644,
+              "cached": 29184,
+              "output": 835,
+              "seconds": 43.548
+            }
+          },
+          "none/defined": {
+            "scheduled": 6,
+            "scores": {
+              "correct": 6
+            },
+            "business_correct": 6,
+            "business_content_including_client_exclusions": 6,
+            "final_content_correct_including_client_exclusions": 6,
+            "l0": 326,
+            "application_input": 692,
+            "transport_usage": {
+              "calls": 6,
+              "missing_usage": 0,
+              "uncached": 24818,
+              "cached": 47232,
+              "output": 529,
+              "seconds": 41.884
+            }
+          },
+          "none/last": {
+            "scheduled": 6,
+            "scores": {
+              "correct": 6
+            },
+            "business_correct": 0,
+            "business_content_including_client_exclusions": 0,
+            "final_content_correct_including_client_exclusions": 6,
+            "l0": 96,
+            "application_input": 462,
+            "transport_usage": {
+              "calls": 6,
+              "missing_usage": 0,
+              "uncached": 28044,
+              "cached": 43776,
+              "output": 282,
+              "seconds": 37.207
+            }
+          },
+          "none/literal": {
+            "scheduled": 6,
+            "scores": {
+              "correct": 6
+            },
+            "business_correct": 0,
+            "business_content_including_client_exclusions": 0,
+            "final_content_correct_including_client_exclusions": 6,
+            "l0": 218,
+            "application_input": 584,
+            "transport_usage": {
+              "calls": 6,
+              "missing_usage": 0,
+              "uncached": 42768,
+              "cached": 29184,
+              "output": 564,
+              "seconds": 40.555
+            }
+          },
+          "none/short": {
+            "scheduled": 6,
+            "scores": {
+              "correct": 6
+            },
+            "business_correct": 6,
+            "business_content_including_client_exclusions": 6,
+            "final_content_correct_including_client_exclusions": 6,
+            "l0": 152,
+            "application_input": 518,
+            "transport_usage": {
+              "calls": 6,
+              "missing_usage": 0,
+              "uncached": 35404,
+              "cached": 36480,
+              "output": 643,
+              "seconds": 48.738
+            }
+          },
+          "release/defined": {
+            "scheduled": 6,
+            "scores": {
+              "correct": 6
+            },
+            "business_correct": 6,
+            "business_content_including_client_exclusions": 6,
+            "final_content_correct_including_client_exclusions": 6,
+            "l0": 326,
+            "application_input": 664,
+            "transport_usage": {
+              "calls": 6,
+              "missing_usage": 0,
+              "uncached": 32094,
+              "cached": 39936,
+              "output": 592,
+              "seconds": 43.581
+            }
+          },
+          "release/last": {
+            "scheduled": 6,
+            "scores": {
+              "correct": 6
+            },
+            "business_correct": 2,
+            "business_content_including_client_exclusions": 2,
+            "final_content_correct_including_client_exclusions": 6,
+            "l0": 96,
+            "application_input": 434,
+            "transport_usage": {
+              "calls": 6,
+              "missing_usage": 0,
+              "uncached": 39284,
+              "cached": 32512,
+              "output": 264,
+              "seconds": 38.273
+            }
+          },
+          "release/literal": {
+            "scheduled": 6,
+            "scores": {
+              "correct": 6
+            },
+            "business_correct": 0,
+            "business_content_including_client_exclusions": 0,
+            "final_content_correct_including_client_exclusions": 6,
+            "l0": 218,
+            "application_input": 556,
+            "transport_usage": {
+              "calls": 6,
+              "missing_usage": 0,
+              "uncached": 57324,
+              "cached": 14592,
+              "output": 552,
+              "seconds": 35.778
+            }
+          },
+          "release/short": {
+            "scheduled": 6,
+            "scores": {
+              "correct": 6
+            },
+            "business_correct": 6,
+            "business_content_including_client_exclusions": 6,
+            "final_content_correct_including_client_exclusions": 6,
+            "l0": 152,
+            "application_input": 490,
+            "transport_usage": {
+              "calls": 6,
+              "missing_usage": 0,
+              "uncached": 28074,
+              "cached": 43776,
+              "output": 643,
+              "seconds": 44.791
+            }
+          }
+        }
+      },
+      "luna56": {
+        "matrix": {
+          "defined": {
+            "scheduled": 18,
+            "scores": {
+              "correct": 18
+            },
+            "business_correct": 18,
+            "business_content_including_client_exclusions": 18,
+            "final_content_correct_including_client_exclusions": 18,
+            "l0": 978,
+            "application_input": 2000,
+            "transport_usage": {
+              "calls": 18,
+              "missing_usage": 0,
+              "uncached": 81064,
+              "cached": 103808,
+              "output": 2007,
+              "seconds": 119.362
+            }
+          },
+          "last": {
+            "scheduled": 18,
+            "scores": {
+              "correct": 18
+            },
+            "business_correct": 6,
+            "business_content_including_client_exclusions": 6,
+            "final_content_correct_including_client_exclusions": 18,
+            "l0": 288,
+            "application_input": 1310,
+            "transport_usage": {
+              "calls": 18,
+              "missing_usage": 0,
+              "uncached": 83827,
+              "cached": 99072,
+              "output": 711,
+              "seconds": 102.337
+            }
+          },
+          "literal": {
+            "scheduled": 18,
+            "scores": {
+              "correct": 18
+            },
+            "business_correct": 2,
+            "business_content_including_client_exclusions": 2,
+            "final_content_correct_including_client_exclusions": 18,
+            "l0": 654,
+            "application_input": 1676,
+            "transport_usage": {
+              "calls": 18,
+              "missing_usage": 0,
+              "uncached": 74972,
+              "cached": 109568,
+              "output": 1295,
+              "seconds": 108.306
+            }
+          },
+          "short": {
+            "scheduled": 18,
+            "scores": {
+              "correct": 16,
+              "wrong": 2
+            },
+            "business_correct": 16,
+            "business_content_including_client_exclusions": 16,
+            "final_content_correct_including_client_exclusions": 16,
+            "l0": 456,
+            "application_input": 1478,
+            "transport_usage": {
+              "calls": 18,
+              "missing_usage": 0,
+              "uncached": 80654,
+              "cached": 103680,
+              "output": 1909,
+              "seconds": 119.28
+            }
+          }
+        },
+        "total": {
+          "calls": 72,
+          "missing_usage": 0,
+          "uncached": 320517,
+          "cached": 416128,
+          "output": 5922,
+          "seconds": 449.286
+        },
+        "scheduled": 72,
+        "families": {
+          "booking/defined": {
+            "scheduled": 6,
+            "scores": {
+              "correct": 6
+            },
+            "business_correct": 6,
+            "business_content_including_client_exclusions": 6,
+            "final_content_correct_including_client_exclusions": 6,
+            "l0": 326,
+            "application_input": 644,
+            "transport_usage": {
+              "calls": 6,
+              "missing_usage": 0,
+              "uncached": 22560,
+              "cached": 39040,
+              "output": 787,
+              "seconds": 42.645
+            }
+          },
+          "booking/last": {
+            "scheduled": 6,
+            "scores": {
+              "correct": 6
+            },
+            "business_correct": 4,
+            "business_content_including_client_exclusions": 4,
+            "final_content_correct_including_client_exclusions": 6,
+            "l0": 96,
+            "application_input": 414,
+            "transport_usage": {
+              "calls": 6,
+              "missing_usage": 0,
+              "uncached": 17591,
+              "cached": 42496,
+              "output": 201,
+              "seconds": 34.85
+            }
+          },
+          "booking/literal": {
+            "scheduled": 6,
+            "scores": {
+              "correct": 6
+            },
+            "business_correct": 2,
+            "business_content_including_client_exclusions": 2,
+            "final_content_correct_including_client_exclusions": 6,
+            "l0": 218,
+            "application_input": 536,
+            "transport_usage": {
+              "calls": 6,
+              "missing_usage": 0,
+              "uncached": 26164,
+              "cached": 35328,
+              "output": 330,
+              "seconds": 36.247
+            }
+          },
+          "booking/short": {
+            "scheduled": 6,
+            "scores": {
+              "correct": 5,
+              "wrong": 1
+            },
+            "business_correct": 5,
+            "business_content_including_client_exclusions": 5,
+            "final_content_correct_including_client_exclusions": 5,
+            "l0": 152,
+            "application_input": 470,
+            "transport_usage": {
+              "calls": 6,
+              "missing_usage": 0,
+              "uncached": 26092,
+              "cached": 35328,
+              "output": 484,
+              "seconds": 30.993
+            }
+          },
+          "none/defined": {
+            "scheduled": 6,
+            "scores": {
+              "correct": 6
+            },
+            "business_correct": 6,
+            "business_content_including_client_exclusions": 6,
+            "final_content_correct_including_client_exclusions": 6,
+            "l0": 326,
+            "application_input": 692,
+            "transport_usage": {
+              "calls": 6,
+              "missing_usage": 0,
+              "uncached": 32210,
+              "cached": 29440,
+              "output": 577,
+              "seconds": 36.208
+            }
+          },
+          "none/last": {
+            "scheduled": 6,
+            "scores": {
+              "correct": 6
+            },
+            "business_correct": 0,
+            "business_content_including_client_exclusions": 0,
+            "final_content_correct_including_client_exclusions": 6,
+            "l0": 96,
+            "application_input": 462,
+            "transport_usage": {
+              "calls": 6,
+              "missing_usage": 0,
+              "uncached": 22510,
+              "cached": 38912,
+              "output": 282,
+              "seconds": 32.44
+            }
+          },
+          "none/literal": {
+            "scheduled": 6,
+            "scores": {
+              "correct": 6
+            },
+            "business_correct": 0,
+            "business_content_including_client_exclusions": 0,
+            "final_content_correct_including_client_exclusions": 6,
+            "l0": 218,
+            "application_input": 584,
+            "transport_usage": {
+              "calls": 6,
+              "missing_usage": 0,
+              "uncached": 26214,
+              "cached": 35328,
+              "output": 514,
+              "seconds": 39.123
+            }
+          },
+          "none/short": {
+            "scheduled": 6,
+            "scores": {
+              "wrong": 1,
+              "correct": 5
+            },
+            "business_correct": 5,
+            "business_content_including_client_exclusions": 5,
+            "final_content_correct_including_client_exclusions": 5,
+            "l0": 152,
+            "application_input": 518,
+            "transport_usage": {
+              "calls": 6,
+              "missing_usage": 0,
+              "uncached": 28440,
+              "cached": 33024,
+              "output": 602,
+              "seconds": 46.022
+            }
+          },
+          "release/defined": {
+            "scheduled": 6,
+            "scores": {
+              "correct": 6
+            },
+            "business_correct": 6,
+            "business_content_including_client_exclusions": 6,
+            "final_content_correct_including_client_exclusions": 6,
+            "l0": 326,
+            "application_input": 664,
+            "transport_usage": {
+              "calls": 6,
+              "missing_usage": 0,
+              "uncached": 26294,
+              "cached": 35328,
+              "output": 643,
+              "seconds": 40.51
+            }
+          },
+          "release/last": {
+            "scheduled": 6,
+            "scores": {
+              "correct": 6
+            },
+            "business_correct": 2,
+            "business_content_including_client_exclusions": 2,
+            "final_content_correct_including_client_exclusions": 6,
+            "l0": 96,
+            "application_input": 434,
+            "transport_usage": {
+              "calls": 6,
+              "missing_usage": 0,
+              "uncached": 43726,
+              "cached": 17664,
+              "output": 228,
+              "seconds": 35.048
+            }
+          },
+          "release/literal": {
+            "scheduled": 6,
+            "scores": {
+              "correct": 6
+            },
+            "business_correct": 0,
+            "business_content_including_client_exclusions": 0,
+            "final_content_correct_including_client_exclusions": 6,
+            "l0": 218,
+            "application_input": 556,
+            "transport_usage": {
+              "calls": 6,
+              "missing_usage": 0,
+              "uncached": 22594,
+              "cached": 38912,
+              "output": 451,
+              "seconds": 32.935
+            }
+          },
+          "release/short": {
+            "scheduled": 6,
+            "scores": {
+              "correct": 6
+            },
+            "business_correct": 6,
+            "business_content_including_client_exclusions": 6,
+            "final_content_correct_including_client_exclusions": 6,
+            "l0": 152,
+            "application_input": 490,
+            "transport_usage": {
+              "calls": 6,
+              "missing_usage": 0,
+              "uncached": 26122,
+              "cached": 35328,
+              "output": 823,
+              "seconds": 42.265
+            }
+          }
+        }
+      }
+    },
+    "s12": {
+      "luna6": {
+        "matrix": {
+          "prefiltered/last/dsl": {
+            "scheduled": 6,
+            "scores": {
+              "correct": 6
+            },
+            "business_correct": 6,
+            "business_content_including_client_exclusions": 6,
+            "final_content_correct_including_client_exclusions": 6,
+            "l0": 168,
+            "application_input": 216,
+            "transport_usage": {
+              "calls": 6,
+              "missing_usage": 0,
+              "uncached": 27802,
+              "cached": 43776,
+              "output": 432,
+              "seconds": 38.459
+            }
+          },
+          "prefiltered/last/english": {
+            "scheduled": 6,
+            "scores": {
+              "correct": 6
+            },
+            "business_correct": 6,
+            "business_content_including_client_exclusions": 6,
+            "final_content_correct_including_client_exclusions": 6,
+            "l0": 96,
+            "application_input": 144,
+            "transport_usage": {
+              "calls": 6,
+              "missing_usage": 0,
+              "uncached": 24392,
+              "cached": 47104,
+              "output": 291,
+              "seconds": 39.337
+            }
+          },
+          "prefiltered/qualified/dsl": {
+            "scheduled": 6,
+            "scores": {
+              "correct": 6
+            },
+            "business_correct": 6,
+            "business_content_including_client_exclusions": 6,
+            "final_content_correct_including_client_exclusions": 6,
+            "l0": 210,
+            "application_input": 258,
+            "transport_usage": {
+              "calls": 6,
+              "missing_usage": 0,
+              "uncached": 35142,
+              "cached": 36480,
+              "output": 470,
+              "seconds": 40.485
+            }
+          },
+          "prefiltered/qualified/english": {
+            "scheduled": 6,
+            "scores": {
+              "correct": 6
+            },
+            "business_correct": 6,
+            "business_content_including_client_exclusions": 6,
+            "final_content_correct_including_client_exclusions": 6,
+            "l0": 150,
+            "application_input": 198,
+            "transport_usage": {
+              "calls": 6,
+              "missing_usage": 0,
+              "uncached": 35076,
+              "cached": 36480,
+              "output": 363,
+              "seconds": 42.149
+            }
+          },
+          "raw/last/dsl": {
+            "scheduled": 6,
+            "scores": {
+              "correct": 6
+            },
+            "business_correct": 2,
+            "business_content_including_client_exclusions": 2,
+            "final_content_correct_including_client_exclusions": 6,
+            "l0": 168,
+            "application_input": 266,
+            "transport_usage": {
+              "calls": 6,
+              "missing_usage": 0,
+              "uncached": 23451,
+              "cached": 47104,
+              "output": 427,
+              "seconds": 42.086
+            }
+          },
+          "raw/last/english": {
+            "scheduled": 6,
+            "scores": {
+              "correct": 6
+            },
+            "business_correct": 2,
+            "business_content_including_client_exclusions": 2,
+            "final_content_correct_including_client_exclusions": 6,
+            "l0": 96,
+            "application_input": 194,
+            "transport_usage": {
+              "calls": 6,
+              "missing_usage": 0,
+              "uncached": 27786,
+              "cached": 43776,
+              "output": 283,
+              "seconds": 42.279
+            }
+          },
+          "raw/qualified/dsl": {
+            "scheduled": 6,
+            "scores": {
+              "correct": 6
+            },
+            "business_correct": 6,
+            "business_content_including_client_exclusions": 6,
+            "final_content_correct_including_client_exclusions": 6,
+            "l0": 210,
+            "application_input": 308,
+            "transport_usage": {
+              "calls": 6,
+              "missing_usage": 0,
+              "uncached": 27890,
+              "cached": 43776,
+              "output": 405,
+              "seconds": 38.756
+            }
+          },
+          "raw/qualified/english": {
+            "scheduled": 6,
+            "scores": {
+              "correct": 6
+            },
+            "business_correct": 6,
+            "business_content_including_client_exclusions": 6,
+            "final_content_correct_including_client_exclusions": 6,
+            "l0": 150,
+            "application_input": 248,
+            "transport_usage": {
+              "calls": 6,
+              "missing_usage": 0,
+              "uncached": 49726,
+              "cached": 21888,
+              "output": 354,
+              "seconds": 39.616
+            }
+          }
+        },
+        "total": {
+          "calls": 48,
+          "missing_usage": 0,
+          "uncached": 251265,
+          "cached": 320384,
+          "output": 3025,
+          "seconds": 323.167
+        },
+        "scheduled": 48
+      },
+      "luna56": {
+        "matrix": {
+          "prefiltered/last/dsl": {
+            "scheduled": 6,
+            "scores": {
+              "correct": 6
+            },
+            "business_correct": 6,
+            "business_content_including_client_exclusions": 6,
+            "final_content_correct_including_client_exclusions": 6,
+            "l0": 168,
+            "application_input": 216,
+            "transport_usage": {
+              "calls": 6,
+              "missing_usage": 0,
+              "uncached": 25840,
+              "cached": 35328,
+              "output": 437,
+              "seconds": 39.325
+            }
+          },
+          "prefiltered/last/english": {
+            "scheduled": 6,
+            "scores": {
+              "correct": 6
+            },
+            "business_correct": 6,
+            "business_content_including_client_exclusions": 6,
+            "final_content_correct_including_client_exclusions": 6,
+            "l0": 96,
+            "application_input": 144,
+            "transport_usage": {
+              "calls": 6,
+              "missing_usage": 0,
+              "uncached": 18612,
+              "cached": 42496,
+              "output": 212,
+              "seconds": 37.798
+            }
+          },
+          "prefiltered/qualified/dsl": {
+            "scheduled": 6,
+            "scores": {
+              "correct": 6
+            },
+            "business_correct": 6,
+            "business_content_including_client_exclusions": 6,
+            "final_content_correct_including_client_exclusions": 6,
+            "l0": 210,
+            "application_input": 258,
+            "transport_usage": {
+              "calls": 6,
+              "missing_usage": 0,
+              "uncached": 31780,
+              "cached": 29440,
+              "output": 463,
+              "seconds": 34.784
+            }
+          },
+          "prefiltered/qualified/english": {
+            "scheduled": 6,
+            "scores": {
+              "correct": 6
+            },
+            "business_correct": 6,
+            "business_content_including_client_exclusions": 6,
+            "final_content_correct_including_client_exclusions": 6,
+            "l0": 150,
+            "application_input": 198,
+            "transport_usage": {
+              "calls": 6,
+              "missing_usage": 0,
+              "uncached": 25826,
+              "cached": 35328,
+              "output": 249,
+              "seconds": 36.222
+            }
+          },
+          "raw/last/dsl": {
+            "scheduled": 6,
+            "scores": {
+              "correct": 6
+            },
+            "business_correct": 2,
+            "business_content_including_client_exclusions": 2,
+            "final_content_correct_including_client_exclusions": 6,
+            "l0": 168,
+            "application_input": 266,
+            "transport_usage": {
+              "calls": 6,
+              "missing_usage": 0,
+              "uncached": 18730,
+              "cached": 42496,
+              "output": 423,
+              "seconds": 35.615
+            }
+          },
+          "raw/last/english": {
+            "scheduled": 6,
+            "scores": {
+              "correct": 6
+            },
+            "business_correct": 2,
+            "business_content_including_client_exclusions": 2,
+            "final_content_correct_including_client_exclusions": 6,
+            "l0": 96,
+            "application_input": 194,
+            "transport_usage": {
+              "calls": 6,
+              "missing_usage": 0,
+              "uncached": 18644,
+              "cached": 42496,
+              "output": 224,
+              "seconds": 37.969
+            }
+          },
+          "raw/qualified/dsl": {
+            "scheduled": 6,
+            "scores": {
+              "correct": 6
+            },
+            "business_correct": 6,
+            "business_content_including_client_exclusions": 6,
+            "final_content_correct_including_client_exclusions": 6,
+            "l0": 210,
+            "application_input": 308,
+            "transport_usage": {
+              "calls": 6,
+              "missing_usage": 0,
+              "uncached": 25930,
+              "cached": 35328,
+              "output": 477,
+              "seconds": 39.526
+            }
+          },
+          "raw/qualified/english": {
+            "scheduled": 6,
+            "scores": {
+              "correct": 6
+            },
+            "business_correct": 6,
+            "business_content_including_client_exclusions": 6,
+            "final_content_correct_including_client_exclusions": 6,
+            "l0": 150,
+            "application_input": 248,
+            "transport_usage": {
+              "calls": 6,
+              "missing_usage": 0,
+              "uncached": 28188,
+              "cached": 33024,
+              "output": 332,
+              "seconds": 39.554
+            }
+          }
+        },
+        "total": {
+          "calls": 48,
+          "missing_usage": 0,
+          "uncached": 193550,
+          "cached": 295936,
+          "output": 2817,
+          "seconds": 300.791
+        },
+        "scheduled": 48
+      }
+    },
+    "s13": {
+      "luna6": {
+        "matrix": {
+          "fresh/named": {
+            "scheduled": 8,
+            "scores": {
+              "correct": 8
+            },
+            "business_correct": 8,
+            "business_content_including_client_exclusions": 8,
+            "final_content_correct_including_client_exclusions": 8,
+            "l0": 241,
+            "application_input": 331,
+            "transport_usage": {
+              "calls": 8,
+              "missing_usage": 0,
+              "uncached": 66301,
+              "cached": 29184,
+              "output": 441,
+              "seconds": 44.907
+            }
+          },
+          "fresh/notation": {
+            "scheduled": 8,
+            "scores": {
+              "correct": 8
+            },
+            "business_correct": 8,
+            "business_content_including_client_exclusions": 8,
+            "final_content_correct_including_client_exclusions": 8,
+            "l0": 169,
+            "application_input": 259,
+            "transport_usage": {
+              "calls": 8,
+              "missing_usage": 0,
+              "uncached": 72442,
+              "cached": 21888,
+              "output": 547,
+              "seconds": 48.172
+            }
+          },
+          "fresh/words": {
+            "scheduled": 8,
+            "scores": {
+              "correct": 8
+            },
+            "business_correct": 8,
+            "business_content_including_client_exclusions": 8,
+            "final_content_correct_including_client_exclusions": 8,
+            "l0": 169,
+            "application_input": 259,
+            "transport_usage": {
+              "calls": 8,
+              "missing_usage": 0,
+              "uncached": 58935,
+              "cached": 36480,
+              "output": 687,
+              "seconds": 56.176
+            }
+          },
+          "historical/notation": {
+            "scheduled": 16,
+            "scores": {
+              "correct": 16
+            },
+            "business_correct": 16,
+            "business_content_including_client_exclusions": 16,
+            "final_content_correct_including_client_exclusions": 16,
+            "l0": 368,
+            "application_input": 686,
+            "transport_usage": {
+              "calls": 16,
+              "missing_usage": 0,
+              "uncached": 75530,
+              "cached": 115456,
+              "output": 835,
+              "seconds": 94.919
+            }
+          },
+          "historical/words": {
+            "scheduled": 16,
+            "scores": {
+              "correct": 15,
+              "wrong": 1
+            },
+            "business_correct": 15,
+            "business_content_including_client_exclusions": 15,
+            "final_content_correct_including_client_exclusions": 15,
+            "l0": 368,
+            "application_input": 686,
+            "transport_usage": {
+              "calls": 16,
+              "missing_usage": 0,
+              "uncached": 104062,
+              "cached": 86912,
+              "output": 1160,
+              "seconds": 103.496
+            }
+          }
+        },
+        "total": {
+          "calls": 56,
+          "missing_usage": 0,
+          "uncached": 377270,
+          "cached": 289920,
+          "output": 3670,
+          "seconds": 347.669
+        },
+        "scheduled": 56
+      },
+      "luna56": {
+        "matrix": {
+          "fresh/named": {
+            "scheduled": 8,
+            "scores": {
+              "correct": 8
+            },
+            "business_correct": 8,
+            "business_content_including_client_exclusions": 8,
+            "final_content_correct_including_client_exclusions": 8,
+            "l0": 241,
+            "application_input": 331,
+            "transport_usage": {
+              "calls": 8,
+              "missing_usage": 0,
+              "uncached": 34505,
+              "cached": 47104,
+              "output": 259,
+              "seconds": 52.755
+            }
+          },
+          "fresh/notation": {
+            "scheduled": 8,
+            "scores": {
+              "correct": 8
+            },
+            "business_correct": 8,
+            "business_content_including_client_exclusions": 8,
+            "final_content_correct_including_client_exclusions": 8,
+            "l0": 169,
+            "application_input": 259,
+            "transport_usage": {
+              "calls": 8,
+              "missing_usage": 0,
+              "uncached": 34429,
+              "cached": 47104,
+              "output": 520,
+              "seconds": 48.597
+            }
+          },
+          "fresh/words": {
+            "scheduled": 8,
+            "scores": {
+              "correct": 7,
+              "wrong": 1
+            },
+            "business_correct": 7,
+            "business_content_including_client_exclusions": 7,
+            "final_content_correct_including_client_exclusions": 7,
+            "l0": 169,
+            "application_input": 259,
+            "transport_usage": {
+              "calls": 8,
+              "missing_usage": 0,
+              "uncached": 36735,
+              "cached": 44800,
+              "output": 590,
+              "seconds": 46.86
+            }
+          },
+          "historical/notation": {
+            "scheduled": 16,
+            "scores": {
+              "correct": 16
+            },
+            "business_correct": 16,
+            "business_content_including_client_exclusions": 16,
+            "final_content_correct_including_client_exclusions": 16,
+            "l0": 368,
+            "application_input": 686,
+            "transport_usage": {
+              "calls": 16,
+              "missing_usage": 0,
+              "uncached": 67762,
+              "cached": 95488,
+              "output": 723,
+              "seconds": 102.858
+            }
+          },
+          "historical/words": {
+            "scheduled": 16,
+            "scores": {
+              "correct": 16
+            },
+            "business_correct": 16,
+            "business_content_including_client_exclusions": 16,
+            "final_content_correct_including_client_exclusions": 16,
+            "l0": 368,
+            "application_input": 686,
+            "transport_usage": {
+              "calls": 16,
+              "missing_usage": 0,
+              "uncached": 61856,
+              "cached": 101376,
+              "output": 754,
+              "seconds": 89.962
+            }
+          }
+        },
+        "total": {
+          "calls": 56,
+          "missing_usage": 0,
+          "uncached": 235287,
+          "cached": 335872,
+          "output": 2846,
+          "seconds": 341.033
+        },
+        "scheduled": 56
+      }
+    }
+  },
+  "total": {
+    "calls": 952,
+    "missing_usage": 0,
+    "uncached": 4680682,
+    "cached": 5862144,
+    "output": 53399,
+    "seconds": 5731.139
+  },
+  "scheduled": 952,
+  "decisions": {
+    "s10_validated": {
+      "last": false,
+      "qualified": true
+    },
+    "s11_shortest_eligible": "defined",
+    "s12_prefiltered_last_eligible": {
+      "english": true,
+      "dsl": true
+    },
+    "s13_shortest_eligible": [
+      "notation"
+    ]
+  }
+}
