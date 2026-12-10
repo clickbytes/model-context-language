@@ -16,6 +16,8 @@ Każda rodzina zaczęła od 15 form. W każdym z sześciu następnych pokoleń s
 
 ## Co przeszło na nowe światy
 
+Po złożeniu tekstu i kodeków wszystkie 33 formy na każdym profilu były rzeczywiście różne. W sześciu przejściach selektora Qwena udało się utworzyć sześć nowych krzyżówek. U Gemmy każda próba takiego połączenia odtwarzała znaną formę lub dawała niezgodną konfigurację, więc selektor przechodził do mutacji. Wobec swojego rodzica potomkowie Qwena uzyskali 3 wygrane, 5 remisów i 10 przegranych, a potomkowie Gemmy 2 wygrane, 2 remisy i 14 przegranych. Sam fakt utworzenia kolejnego pokolenia nie podnosił wyniku.
+
 ```mermaid
 flowchart TD
     A["15 form początkowych na każdy mały profil"] --> Q["Qwen2.5 · płaski JSON · 1/8"]
