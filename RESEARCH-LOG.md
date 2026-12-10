@@ -4,7 +4,15 @@
 
 | Month | Work recorded |
 |---|---|
-| [December 2026](journal/2026-12.md) | Initial metaprompts, H1–H10 handoffs, R1–R3 representations, syntax studies and S22–S28 input gates across two Luna profiles |
+| [December 2026](journal/2026-12.md) | Initial metaprompts, H1–H10 handoffs, R1–R3 representations, syntax studies, S22–S28 input gates and the joint matrix for search, syntax and task complexity |
+
+## Which variables belong in the same comparison?
+
+![Evidence available in eight source-specific tasks per cell. Dots mark the screening design. The lower plot shows additional application input tokens over the cheaper English layout for batches of one to sixteen cases.](docs/figures/master-matrix.png)
+
+The catalog connects 38 design entries with the experiments that use them. One complete comparison crosses the four L0 renderings of the original three families with five acquisition routes, three packet views and three tasks. All 1,440 message sets have a full-corpus key and a visible-packet key. A local search supplied the relevant signed record in 4/8 cases with a generic query, 6/8 with a source name, and 8/8 with the source alias from a catalog. Getting one signed record resolved 0/8 questions requiring both signed and draft data. A separate 768-input batch study found that ASCII first saved tokens over the cheaper tested English layout at five cases with individual word limits. Shared rules at 16 cases were cheapest in grouped English. These are offline measurements on specified fixtures. There were zero model calls. [Full design in Polish](experiments/master-matrix.pl.md) · [Results and worked example](results/master-matrix.pl.md)
+
+Regenerate the underlying values with `uv run --no-project --with tiktoken==0.12.0 python experiments/master_matrix.py summary --write` and `uv run --no-project --with tiktoken==0.12.0 python experiments/operator_savings.py --write`. Regenerate the figure with `uv run --no-project --with matplotlib==3.10.8 python experiments/plot_master_matrix.py`. [Full search observations](results/first-search-matrix.json) · [Evidence by condition](results/master-matrix.json) · [Operator cost curves](results/operator-savings.json)
 
 ## Input gates, owner decisions and recursive briefs
 

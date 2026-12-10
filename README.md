@@ -32,6 +32,23 @@ On the S27 transfer graphs, compact `[gate tree]` produced the exact patch list 
 
 Run `python experiments/design_findings.py` to print these conclusions from the archived reports. [Generation and rendering commands](#reproduce-the-comparisons)
 
+## How the full matrix fits together
+
+Start with one question and an answer key. In the example below, the question can ask for a signed failure count, a verdict about that count, or the difference between signed and draft counts. Switching the authorized source gives a second case for the same history.
+
+| What changes | Available choices | What stays paired |
+|---|---|---|
+| How to instruct the reader (L0) | Plain English, English with operators, or an MCL program. The operator arm has named and ASCII spellings, giving four concrete prompts. | All four receive the same evidence, question and scoring key. |
+| How to get evidence | Supply all documents, search directly, or consult a catalog before searching. Search can use a generic or source-specific query. | The history, searchable documents and authorized source stay fixed. |
+| What survives in the packet (L1) | Full records, IDs with factual fields, or IDs alone | Score which answers the delivered fields support. |
+| What the reader must do | Read one field, verify a claim, or reconcile two records | Each task has a key for the complete history and a key for the evidence received. |
+
+Across four histories and two source choices this gives **180 conditions and 1,440 message sets**. A nested pilot uses **20 conditions and 80 message sets**. The next stage uses 68 conditions and covers all 39 pairs of acquisition, packet and task levels, keeping the four prompts together each time. The wider catalog also maps the 16 R2 data representations, eight S2 instruction formats, three compressed H1 handoffs, G1 teaching conditions, authorship, gates and model profiles to the studies that can compare them. [Complete guide and schedule in Polish](experiments/master-matrix.pl.md) · [Machine-readable catalog](experiments/matrix-catalog.json)
+
+![Evidence available for three tasks under five retrieval routes, with screening cells marked. Below, extra input tokens for named and ASCII operators as the batch grows from one to sixteen cases.](docs/figures/master-matrix.png)
+
+Two design choices changed the offline results. A catalog followed by a query using the active source alias supplied evidence for **8/8 verdicts** and **0/8 reconciliations**. Reconciliation required a second document. In a separate batch with a different word limit for each case, ASCII used fewer complete input tokens than the cheaper English layout from **5 cases**, and named operators from **12**. When all 16 cases shared the same rules, grouping those rules once in English was cheapest. Model accuracy for these new prompts is open. [Measurements, controls and limits](results/master-matrix.pl.md) · [Research journal](journal/2026-12.md)
+
 ## Where the operators live
 
 ```mermaid

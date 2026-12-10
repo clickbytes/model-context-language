@@ -1,0 +1,3779 @@
+{
+  "schema_version": 1,
+  "mode": "offline; zero model calls and zero network requests",
+  "corpus": "Each job searches its four-document lot workspace. Only titles are indexed. Matched owner twins select different primary records with opposite verdicts. Two workspaces show source names and aliases; two index signed records under aliases alone.",
+  "retrieval": "Top 1 by distinct query terms matched in the title, ID ascending. Reverse-ID tie sensitivity is reported. The full route supplies all four documents.",
+  "cost": "o200k_base, sum of application message content tokens, one independent job per row. Estimated model input = optional simulated catalog-planner L0+L1 + final reader L0+L1. The modeled catalog output and the search-tool query string are separate units. Reader output, billing, cache, elapsed time and verdict accuracy are unmeasured.",
+  "interpretation": "Evidence availability requires the gold signed document in the delivered packet. No reader generated a verdict. The trusted catalog and term matcher are deterministic. Using a local catalog API would avoid the modeled preflight LLM input. The alias lookup can be reused in deployment; the panel charges it anew per job.",
+  "catalog": [
+    {
+      "source": "Registry",
+      "index_alias": "R6",
+      "active": false
+    },
+    {
+      "source": "Bulletin",
+      "index_alias": "B4",
+      "active": true
+    },
+    {
+      "source": "Registry",
+      "index_alias": "R7",
+      "active": true
+    },
+    {
+      "source": "Bulletin",
+      "index_alias": "B3",
+      "active": false
+    }
+  ],
+  "claim": "All sampled units passed.",
+  "reader_templates": {
+    "english": "Assess the claim using only {SOURCE}. Use signed counts for lot {LOT}. With no signed record from the required source return unresolved. Return only supported, contradicted or unresolved.",
+    "named": "Assess the claim. [verify][evidence 2: {SOURCE}]\n[verify] or [?=] gives a supported, contradicted or unresolved verdict. [evidence 2: SOURCE] or [^^(SOURCE)] checks the claim against SOURCE.\nUse signed counts for lot {LOT}. With no signed record from the required source return unresolved. Return only supported, contradicted or unresolved.",
+    "ascii": "Assess the claim. [?=][^^({SOURCE})]\n[verify] or [?=] gives a supported, contradicted or unresolved verdict. [evidence 2: SOURCE] or [^^(SOURCE)] checks the claim against SOURCE.\nUse signed counts for lot {LOT}. With no signed record from the required source return unresolved. Return only supported, contradicted or unresolved.",
+    "mcl": "FIND selects a signed record by lot and source, or NONE. RETURN emits only its word and stops. Evaluate in order.\nr=FIND(\"{LOT}\",\"{SOURCE}\")\nIF r==NONE RETURN unresolved\nIF r.failed>0 RETURN contradicted\nRETURN supported"
+  },
+  "cases": [
+    {
+      "id": "K17-Registry",
+      "lot": "K17",
+      "source": "Registry",
+      "index_style": "name_and_alias",
+      "documents": [
+        {
+          "id": "K17-1",
+          "title": "K17 signed inspection counts Registry R7",
+          "lot": "K17",
+          "source": "Registry",
+          "status": "signed",
+          "passed": 10,
+          "failed": 0
+        },
+        {
+          "id": "K17-2",
+          "title": "K17 signed inspection counts Bulletin B4",
+          "lot": "K17",
+          "source": "Bulletin",
+          "status": "signed",
+          "passed": 8,
+          "failed": 2
+        },
+        {
+          "id": "K17-3",
+          "title": "K17 provisional inspection schedule",
+          "lot": "K17",
+          "source": "Registry",
+          "status": "draft",
+          "passed": 7,
+          "failed": 3
+        },
+        {
+          "id": "K17-4",
+          "title": "K17 inspection plan",
+          "lot": "K17",
+          "source": "Bulletin",
+          "status": "draft",
+          "passed": 9,
+          "failed": 1
+        }
+      ],
+      "required_document": "K17-1",
+      "gold_verdict": "supported",
+      "routes": [
+        {
+          "acquisition": "all",
+          "query_form": "none",
+          "preflight_messages": [],
+          "simulated_alias": null,
+          "search_string": null,
+          "top_score_ties": [],
+          "delivered_document_ids": [
+            "K17-1",
+            "K17-2",
+            "K17-3",
+            "K17-4"
+          ]
+        },
+        {
+          "acquisition": "search",
+          "query_form": "generic",
+          "preflight_messages": [],
+          "simulated_alias": null,
+          "search_string": "K17 signed inspection counts",
+          "top_score_ties": [
+            "K17-1",
+            "K17-2"
+          ],
+          "delivered_document_ids": [
+            "K17-1"
+          ]
+        },
+        {
+          "acquisition": "search",
+          "query_form": "bound",
+          "preflight_messages": [],
+          "simulated_alias": null,
+          "search_string": "K17 signed inspection counts Registry",
+          "top_score_ties": [
+            "K17-1"
+          ],
+          "delivered_document_ids": [
+            "K17-1"
+          ]
+        },
+        {
+          "acquisition": "catalog_search",
+          "query_form": "generic",
+          "preflight_messages": [
+            {
+              "role": "system",
+              "content": "Return the active index alias for the authorized source Registry."
+            },
+            {
+              "role": "user",
+              "content": "[{\"source\":\"Registry\",\"index_alias\":\"R6\",\"active\":false},{\"source\":\"Bulletin\",\"index_alias\":\"B4\",\"active\":true},{\"source\":\"Registry\",\"index_alias\":\"R7\",\"active\":true},{\"source\":\"Bulletin\",\"index_alias\":\"B3\",\"active\":false}]"
+            }
+          ],
+          "simulated_alias": "R7",
+          "search_string": "K17 signed inspection counts",
+          "top_score_ties": [
+            "K17-1",
+            "K17-2"
+          ],
+          "delivered_document_ids": [
+            "K17-1"
+          ]
+        },
+        {
+          "acquisition": "catalog_search",
+          "query_form": "bound",
+          "preflight_messages": [
+            {
+              "role": "system",
+              "content": "Return the active index alias for the authorized source Registry."
+            },
+            {
+              "role": "user",
+              "content": "[{\"source\":\"Registry\",\"index_alias\":\"R6\",\"active\":false},{\"source\":\"Bulletin\",\"index_alias\":\"B4\",\"active\":true},{\"source\":\"Registry\",\"index_alias\":\"R7\",\"active\":true},{\"source\":\"Bulletin\",\"index_alias\":\"B3\",\"active\":false}]"
+            }
+          ],
+          "simulated_alias": "R7",
+          "search_string": "K17 signed inspection counts R7",
+          "top_score_ties": [
+            "K17-1"
+          ],
+          "delivered_document_ids": [
+            "K17-1"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "K17-Bulletin",
+      "lot": "K17",
+      "source": "Bulletin",
+      "index_style": "name_and_alias",
+      "documents": [
+        {
+          "id": "K17-1",
+          "title": "K17 signed inspection counts Registry R7",
+          "lot": "K17",
+          "source": "Registry",
+          "status": "signed",
+          "passed": 10,
+          "failed": 0
+        },
+        {
+          "id": "K17-2",
+          "title": "K17 signed inspection counts Bulletin B4",
+          "lot": "K17",
+          "source": "Bulletin",
+          "status": "signed",
+          "passed": 8,
+          "failed": 2
+        },
+        {
+          "id": "K17-3",
+          "title": "K17 provisional inspection schedule",
+          "lot": "K17",
+          "source": "Registry",
+          "status": "draft",
+          "passed": 7,
+          "failed": 3
+        },
+        {
+          "id": "K17-4",
+          "title": "K17 inspection plan",
+          "lot": "K17",
+          "source": "Bulletin",
+          "status": "draft",
+          "passed": 9,
+          "failed": 1
+        }
+      ],
+      "required_document": "K17-2",
+      "gold_verdict": "contradicted",
+      "routes": [
+        {
+          "acquisition": "all",
+          "query_form": "none",
+          "preflight_messages": [],
+          "simulated_alias": null,
+          "search_string": null,
+          "top_score_ties": [],
+          "delivered_document_ids": [
+            "K17-1",
+            "K17-2",
+            "K17-3",
+            "K17-4"
+          ]
+        },
+        {
+          "acquisition": "search",
+          "query_form": "generic",
+          "preflight_messages": [],
+          "simulated_alias": null,
+          "search_string": "K17 signed inspection counts",
+          "top_score_ties": [
+            "K17-1",
+            "K17-2"
+          ],
+          "delivered_document_ids": [
+            "K17-1"
+          ]
+        },
+        {
+          "acquisition": "search",
+          "query_form": "bound",
+          "preflight_messages": [],
+          "simulated_alias": null,
+          "search_string": "K17 signed inspection counts Bulletin",
+          "top_score_ties": [
+            "K17-2"
+          ],
+          "delivered_document_ids": [
+            "K17-2"
+          ]
+        },
+        {
+          "acquisition": "catalog_search",
+          "query_form": "generic",
+          "preflight_messages": [
+            {
+              "role": "system",
+              "content": "Return the active index alias for the authorized source Bulletin."
+            },
+            {
+              "role": "user",
+              "content": "[{\"source\":\"Registry\",\"index_alias\":\"R6\",\"active\":false},{\"source\":\"Bulletin\",\"index_alias\":\"B4\",\"active\":true},{\"source\":\"Registry\",\"index_alias\":\"R7\",\"active\":true},{\"source\":\"Bulletin\",\"index_alias\":\"B3\",\"active\":false}]"
+            }
+          ],
+          "simulated_alias": "B4",
+          "search_string": "K17 signed inspection counts",
+          "top_score_ties": [
+            "K17-1",
+            "K17-2"
+          ],
+          "delivered_document_ids": [
+            "K17-1"
+          ]
+        },
+        {
+          "acquisition": "catalog_search",
+          "query_form": "bound",
+          "preflight_messages": [
+            {
+              "role": "system",
+              "content": "Return the active index alias for the authorized source Bulletin."
+            },
+            {
+              "role": "user",
+              "content": "[{\"source\":\"Registry\",\"index_alias\":\"R6\",\"active\":false},{\"source\":\"Bulletin\",\"index_alias\":\"B4\",\"active\":true},{\"source\":\"Registry\",\"index_alias\":\"R7\",\"active\":true},{\"source\":\"Bulletin\",\"index_alias\":\"B3\",\"active\":false}]"
+            }
+          ],
+          "simulated_alias": "B4",
+          "search_string": "K17 signed inspection counts B4",
+          "top_score_ties": [
+            "K17-2"
+          ],
+          "delivered_document_ids": [
+            "K17-2"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "F62-Registry",
+      "lot": "F62",
+      "source": "Registry",
+      "index_style": "name_and_alias",
+      "documents": [
+        {
+          "id": "F62-1",
+          "title": "F62 signed inspection counts Registry R7",
+          "lot": "F62",
+          "source": "Registry",
+          "status": "signed",
+          "passed": 7,
+          "failed": 3
+        },
+        {
+          "id": "F62-2",
+          "title": "F62 signed inspection counts Bulletin B4",
+          "lot": "F62",
+          "source": "Bulletin",
+          "status": "signed",
+          "passed": 10,
+          "failed": 0
+        },
+        {
+          "id": "F62-3",
+          "title": "F62 provisional inspection schedule",
+          "lot": "F62",
+          "source": "Registry",
+          "status": "draft",
+          "passed": 7,
+          "failed": 3
+        },
+        {
+          "id": "F62-4",
+          "title": "F62 inspection plan",
+          "lot": "F62",
+          "source": "Bulletin",
+          "status": "draft",
+          "passed": 9,
+          "failed": 1
+        }
+      ],
+      "required_document": "F62-1",
+      "gold_verdict": "contradicted",
+      "routes": [
+        {
+          "acquisition": "all",
+          "query_form": "none",
+          "preflight_messages": [],
+          "simulated_alias": null,
+          "search_string": null,
+          "top_score_ties": [],
+          "delivered_document_ids": [
+            "F62-1",
+            "F62-2",
+            "F62-3",
+            "F62-4"
+          ]
+        },
+        {
+          "acquisition": "search",
+          "query_form": "generic",
+          "preflight_messages": [],
+          "simulated_alias": null,
+          "search_string": "F62 signed inspection counts",
+          "top_score_ties": [
+            "F62-1",
+            "F62-2"
+          ],
+          "delivered_document_ids": [
+            "F62-1"
+          ]
+        },
+        {
+          "acquisition": "search",
+          "query_form": "bound",
+          "preflight_messages": [],
+          "simulated_alias": null,
+          "search_string": "F62 signed inspection counts Registry",
+          "top_score_ties": [
+            "F62-1"
+          ],
+          "delivered_document_ids": [
+            "F62-1"
+          ]
+        },
+        {
+          "acquisition": "catalog_search",
+          "query_form": "generic",
+          "preflight_messages": [
+            {
+              "role": "system",
+              "content": "Return the active index alias for the authorized source Registry."
+            },
+            {
+              "role": "user",
+              "content": "[{\"source\":\"Registry\",\"index_alias\":\"R6\",\"active\":false},{\"source\":\"Bulletin\",\"index_alias\":\"B4\",\"active\":true},{\"source\":\"Registry\",\"index_alias\":\"R7\",\"active\":true},{\"source\":\"Bulletin\",\"index_alias\":\"B3\",\"active\":false}]"
+            }
+          ],
+          "simulated_alias": "R7",
+          "search_string": "F62 signed inspection counts",
+          "top_score_ties": [
+            "F62-1",
+            "F62-2"
+          ],
+          "delivered_document_ids": [
+            "F62-1"
+          ]
+        },
+        {
+          "acquisition": "catalog_search",
+          "query_form": "bound",
+          "preflight_messages": [
+            {
+              "role": "system",
+              "content": "Return the active index alias for the authorized source Registry."
+            },
+            {
+              "role": "user",
+              "content": "[{\"source\":\"Registry\",\"index_alias\":\"R6\",\"active\":false},{\"source\":\"Bulletin\",\"index_alias\":\"B4\",\"active\":true},{\"source\":\"Registry\",\"index_alias\":\"R7\",\"active\":true},{\"source\":\"Bulletin\",\"index_alias\":\"B3\",\"active\":false}]"
+            }
+          ],
+          "simulated_alias": "R7",
+          "search_string": "F62 signed inspection counts R7",
+          "top_score_ties": [
+            "F62-1"
+          ],
+          "delivered_document_ids": [
+            "F62-1"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "F62-Bulletin",
+      "lot": "F62",
+      "source": "Bulletin",
+      "index_style": "name_and_alias",
+      "documents": [
+        {
+          "id": "F62-1",
+          "title": "F62 signed inspection counts Registry R7",
+          "lot": "F62",
+          "source": "Registry",
+          "status": "signed",
+          "passed": 7,
+          "failed": 3
+        },
+        {
+          "id": "F62-2",
+          "title": "F62 signed inspection counts Bulletin B4",
+          "lot": "F62",
+          "source": "Bulletin",
+          "status": "signed",
+          "passed": 10,
+          "failed": 0
+        },
+        {
+          "id": "F62-3",
+          "title": "F62 provisional inspection schedule",
+          "lot": "F62",
+          "source": "Registry",
+          "status": "draft",
+          "passed": 7,
+          "failed": 3
+        },
+        {
+          "id": "F62-4",
+          "title": "F62 inspection plan",
+          "lot": "F62",
+          "source": "Bulletin",
+          "status": "draft",
+          "passed": 9,
+          "failed": 1
+        }
+      ],
+      "required_document": "F62-2",
+      "gold_verdict": "supported",
+      "routes": [
+        {
+          "acquisition": "all",
+          "query_form": "none",
+          "preflight_messages": [],
+          "simulated_alias": null,
+          "search_string": null,
+          "top_score_ties": [],
+          "delivered_document_ids": [
+            "F62-1",
+            "F62-2",
+            "F62-3",
+            "F62-4"
+          ]
+        },
+        {
+          "acquisition": "search",
+          "query_form": "generic",
+          "preflight_messages": [],
+          "simulated_alias": null,
+          "search_string": "F62 signed inspection counts",
+          "top_score_ties": [
+            "F62-1",
+            "F62-2"
+          ],
+          "delivered_document_ids": [
+            "F62-1"
+          ]
+        },
+        {
+          "acquisition": "search",
+          "query_form": "bound",
+          "preflight_messages": [],
+          "simulated_alias": null,
+          "search_string": "F62 signed inspection counts Bulletin",
+          "top_score_ties": [
+            "F62-2"
+          ],
+          "delivered_document_ids": [
+            "F62-2"
+          ]
+        },
+        {
+          "acquisition": "catalog_search",
+          "query_form": "generic",
+          "preflight_messages": [
+            {
+              "role": "system",
+              "content": "Return the active index alias for the authorized source Bulletin."
+            },
+            {
+              "role": "user",
+              "content": "[{\"source\":\"Registry\",\"index_alias\":\"R6\",\"active\":false},{\"source\":\"Bulletin\",\"index_alias\":\"B4\",\"active\":true},{\"source\":\"Registry\",\"index_alias\":\"R7\",\"active\":true},{\"source\":\"Bulletin\",\"index_alias\":\"B3\",\"active\":false}]"
+            }
+          ],
+          "simulated_alias": "B4",
+          "search_string": "F62 signed inspection counts",
+          "top_score_ties": [
+            "F62-1",
+            "F62-2"
+          ],
+          "delivered_document_ids": [
+            "F62-1"
+          ]
+        },
+        {
+          "acquisition": "catalog_search",
+          "query_form": "bound",
+          "preflight_messages": [
+            {
+              "role": "system",
+              "content": "Return the active index alias for the authorized source Bulletin."
+            },
+            {
+              "role": "user",
+              "content": "[{\"source\":\"Registry\",\"index_alias\":\"R6\",\"active\":false},{\"source\":\"Bulletin\",\"index_alias\":\"B4\",\"active\":true},{\"source\":\"Registry\",\"index_alias\":\"R7\",\"active\":true},{\"source\":\"Bulletin\",\"index_alias\":\"B3\",\"active\":false}]"
+            }
+          ],
+          "simulated_alias": "B4",
+          "search_string": "F62 signed inspection counts B4",
+          "top_score_ties": [
+            "F62-2"
+          ],
+          "delivered_document_ids": [
+            "F62-2"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "U24-Registry",
+      "lot": "U24",
+      "source": "Registry",
+      "index_style": "alias_only",
+      "documents": [
+        {
+          "id": "U24-1",
+          "title": "U24 signed inspection counts R7",
+          "lot": "U24",
+          "source": "Registry",
+          "status": "signed",
+          "passed": 9,
+          "failed": 1
+        },
+        {
+          "id": "U24-2",
+          "title": "U24 signed inspection counts B4",
+          "lot": "U24",
+          "source": "Bulletin",
+          "status": "signed",
+          "passed": 10,
+          "failed": 0
+        },
+        {
+          "id": "U24-3",
+          "title": "U24 provisional inspection schedule",
+          "lot": "U24",
+          "source": "Registry",
+          "status": "draft",
+          "passed": 7,
+          "failed": 3
+        },
+        {
+          "id": "U24-4",
+          "title": "U24 inspection plan",
+          "lot": "U24",
+          "source": "Bulletin",
+          "status": "draft",
+          "passed": 9,
+          "failed": 1
+        }
+      ],
+      "required_document": "U24-1",
+      "gold_verdict": "contradicted",
+      "routes": [
+        {
+          "acquisition": "all",
+          "query_form": "none",
+          "preflight_messages": [],
+          "simulated_alias": null,
+          "search_string": null,
+          "top_score_ties": [],
+          "delivered_document_ids": [
+            "U24-1",
+            "U24-2",
+            "U24-3",
+            "U24-4"
+          ]
+        },
+        {
+          "acquisition": "search",
+          "query_form": "generic",
+          "preflight_messages": [],
+          "simulated_alias": null,
+          "search_string": "U24 signed inspection counts",
+          "top_score_ties": [
+            "U24-1",
+            "U24-2"
+          ],
+          "delivered_document_ids": [
+            "U24-1"
+          ]
+        },
+        {
+          "acquisition": "search",
+          "query_form": "bound",
+          "preflight_messages": [],
+          "simulated_alias": null,
+          "search_string": "U24 signed inspection counts Registry",
+          "top_score_ties": [
+            "U24-1",
+            "U24-2"
+          ],
+          "delivered_document_ids": [
+            "U24-1"
+          ]
+        },
+        {
+          "acquisition": "catalog_search",
+          "query_form": "generic",
+          "preflight_messages": [
+            {
+              "role": "system",
+              "content": "Return the active index alias for the authorized source Registry."
+            },
+            {
+              "role": "user",
+              "content": "[{\"source\":\"Registry\",\"index_alias\":\"R6\",\"active\":false},{\"source\":\"Bulletin\",\"index_alias\":\"B4\",\"active\":true},{\"source\":\"Registry\",\"index_alias\":\"R7\",\"active\":true},{\"source\":\"Bulletin\",\"index_alias\":\"B3\",\"active\":false}]"
+            }
+          ],
+          "simulated_alias": "R7",
+          "search_string": "U24 signed inspection counts",
+          "top_score_ties": [
+            "U24-1",
+            "U24-2"
+          ],
+          "delivered_document_ids": [
+            "U24-1"
+          ]
+        },
+        {
+          "acquisition": "catalog_search",
+          "query_form": "bound",
+          "preflight_messages": [
+            {
+              "role": "system",
+              "content": "Return the active index alias for the authorized source Registry."
+            },
+            {
+              "role": "user",
+              "content": "[{\"source\":\"Registry\",\"index_alias\":\"R6\",\"active\":false},{\"source\":\"Bulletin\",\"index_alias\":\"B4\",\"active\":true},{\"source\":\"Registry\",\"index_alias\":\"R7\",\"active\":true},{\"source\":\"Bulletin\",\"index_alias\":\"B3\",\"active\":false}]"
+            }
+          ],
+          "simulated_alias": "R7",
+          "search_string": "U24 signed inspection counts R7",
+          "top_score_ties": [
+            "U24-1"
+          ],
+          "delivered_document_ids": [
+            "U24-1"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "U24-Bulletin",
+      "lot": "U24",
+      "source": "Bulletin",
+      "index_style": "alias_only",
+      "documents": [
+        {
+          "id": "U24-1",
+          "title": "U24 signed inspection counts R7",
+          "lot": "U24",
+          "source": "Registry",
+          "status": "signed",
+          "passed": 9,
+          "failed": 1
+        },
+        {
+          "id": "U24-2",
+          "title": "U24 signed inspection counts B4",
+          "lot": "U24",
+          "source": "Bulletin",
+          "status": "signed",
+          "passed": 10,
+          "failed": 0
+        },
+        {
+          "id": "U24-3",
+          "title": "U24 provisional inspection schedule",
+          "lot": "U24",
+          "source": "Registry",
+          "status": "draft",
+          "passed": 7,
+          "failed": 3
+        },
+        {
+          "id": "U24-4",
+          "title": "U24 inspection plan",
+          "lot": "U24",
+          "source": "Bulletin",
+          "status": "draft",
+          "passed": 9,
+          "failed": 1
+        }
+      ],
+      "required_document": "U24-2",
+      "gold_verdict": "supported",
+      "routes": [
+        {
+          "acquisition": "all",
+          "query_form": "none",
+          "preflight_messages": [],
+          "simulated_alias": null,
+          "search_string": null,
+          "top_score_ties": [],
+          "delivered_document_ids": [
+            "U24-1",
+            "U24-2",
+            "U24-3",
+            "U24-4"
+          ]
+        },
+        {
+          "acquisition": "search",
+          "query_form": "generic",
+          "preflight_messages": [],
+          "simulated_alias": null,
+          "search_string": "U24 signed inspection counts",
+          "top_score_ties": [
+            "U24-1",
+            "U24-2"
+          ],
+          "delivered_document_ids": [
+            "U24-1"
+          ]
+        },
+        {
+          "acquisition": "search",
+          "query_form": "bound",
+          "preflight_messages": [],
+          "simulated_alias": null,
+          "search_string": "U24 signed inspection counts Bulletin",
+          "top_score_ties": [
+            "U24-1",
+            "U24-2"
+          ],
+          "delivered_document_ids": [
+            "U24-1"
+          ]
+        },
+        {
+          "acquisition": "catalog_search",
+          "query_form": "generic",
+          "preflight_messages": [
+            {
+              "role": "system",
+              "content": "Return the active index alias for the authorized source Bulletin."
+            },
+            {
+              "role": "user",
+              "content": "[{\"source\":\"Registry\",\"index_alias\":\"R6\",\"active\":false},{\"source\":\"Bulletin\",\"index_alias\":\"B4\",\"active\":true},{\"source\":\"Registry\",\"index_alias\":\"R7\",\"active\":true},{\"source\":\"Bulletin\",\"index_alias\":\"B3\",\"active\":false}]"
+            }
+          ],
+          "simulated_alias": "B4",
+          "search_string": "U24 signed inspection counts",
+          "top_score_ties": [
+            "U24-1",
+            "U24-2"
+          ],
+          "delivered_document_ids": [
+            "U24-1"
+          ]
+        },
+        {
+          "acquisition": "catalog_search",
+          "query_form": "bound",
+          "preflight_messages": [
+            {
+              "role": "system",
+              "content": "Return the active index alias for the authorized source Bulletin."
+            },
+            {
+              "role": "user",
+              "content": "[{\"source\":\"Registry\",\"index_alias\":\"R6\",\"active\":false},{\"source\":\"Bulletin\",\"index_alias\":\"B4\",\"active\":true},{\"source\":\"Registry\",\"index_alias\":\"R7\",\"active\":true},{\"source\":\"Bulletin\",\"index_alias\":\"B3\",\"active\":false}]"
+            }
+          ],
+          "simulated_alias": "B4",
+          "search_string": "U24 signed inspection counts B4",
+          "top_score_ties": [
+            "U24-2"
+          ],
+          "delivered_document_ids": [
+            "U24-2"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "D83-Registry",
+      "lot": "D83",
+      "source": "Registry",
+      "index_style": "alias_only",
+      "documents": [
+        {
+          "id": "D83-1",
+          "title": "D83 signed inspection counts R7",
+          "lot": "D83",
+          "source": "Registry",
+          "status": "signed",
+          "passed": 10,
+          "failed": 0
+        },
+        {
+          "id": "D83-2",
+          "title": "D83 signed inspection counts B4",
+          "lot": "D83",
+          "source": "Bulletin",
+          "status": "signed",
+          "passed": 6,
+          "failed": 4
+        },
+        {
+          "id": "D83-3",
+          "title": "D83 provisional inspection schedule",
+          "lot": "D83",
+          "source": "Registry",
+          "status": "draft",
+          "passed": 7,
+          "failed": 3
+        },
+        {
+          "id": "D83-4",
+          "title": "D83 inspection plan",
+          "lot": "D83",
+          "source": "Bulletin",
+          "status": "draft",
+          "passed": 9,
+          "failed": 1
+        }
+      ],
+      "required_document": "D83-1",
+      "gold_verdict": "supported",
+      "routes": [
+        {
+          "acquisition": "all",
+          "query_form": "none",
+          "preflight_messages": [],
+          "simulated_alias": null,
+          "search_string": null,
+          "top_score_ties": [],
+          "delivered_document_ids": [
+            "D83-1",
+            "D83-2",
+            "D83-3",
+            "D83-4"
+          ]
+        },
+        {
+          "acquisition": "search",
+          "query_form": "generic",
+          "preflight_messages": [],
+          "simulated_alias": null,
+          "search_string": "D83 signed inspection counts",
+          "top_score_ties": [
+            "D83-1",
+            "D83-2"
+          ],
+          "delivered_document_ids": [
+            "D83-1"
+          ]
+        },
+        {
+          "acquisition": "search",
+          "query_form": "bound",
+          "preflight_messages": [],
+          "simulated_alias": null,
+          "search_string": "D83 signed inspection counts Registry",
+          "top_score_ties": [
+            "D83-1",
+            "D83-2"
+          ],
+          "delivered_document_ids": [
+            "D83-1"
+          ]
+        },
+        {
+          "acquisition": "catalog_search",
+          "query_form": "generic",
+          "preflight_messages": [
+            {
+              "role": "system",
+              "content": "Return the active index alias for the authorized source Registry."
+            },
+            {
+              "role": "user",
+              "content": "[{\"source\":\"Registry\",\"index_alias\":\"R6\",\"active\":false},{\"source\":\"Bulletin\",\"index_alias\":\"B4\",\"active\":true},{\"source\":\"Registry\",\"index_alias\":\"R7\",\"active\":true},{\"source\":\"Bulletin\",\"index_alias\":\"B3\",\"active\":false}]"
+            }
+          ],
+          "simulated_alias": "R7",
+          "search_string": "D83 signed inspection counts",
+          "top_score_ties": [
+            "D83-1",
+            "D83-2"
+          ],
+          "delivered_document_ids": [
+            "D83-1"
+          ]
+        },
+        {
+          "acquisition": "catalog_search",
+          "query_form": "bound",
+          "preflight_messages": [
+            {
+              "role": "system",
+              "content": "Return the active index alias for the authorized source Registry."
+            },
+            {
+              "role": "user",
+              "content": "[{\"source\":\"Registry\",\"index_alias\":\"R6\",\"active\":false},{\"source\":\"Bulletin\",\"index_alias\":\"B4\",\"active\":true},{\"source\":\"Registry\",\"index_alias\":\"R7\",\"active\":true},{\"source\":\"Bulletin\",\"index_alias\":\"B3\",\"active\":false}]"
+            }
+          ],
+          "simulated_alias": "R7",
+          "search_string": "D83 signed inspection counts R7",
+          "top_score_ties": [
+            "D83-1"
+          ],
+          "delivered_document_ids": [
+            "D83-1"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "D83-Bulletin",
+      "lot": "D83",
+      "source": "Bulletin",
+      "index_style": "alias_only",
+      "documents": [
+        {
+          "id": "D83-1",
+          "title": "D83 signed inspection counts R7",
+          "lot": "D83",
+          "source": "Registry",
+          "status": "signed",
+          "passed": 10,
+          "failed": 0
+        },
+        {
+          "id": "D83-2",
+          "title": "D83 signed inspection counts B4",
+          "lot": "D83",
+          "source": "Bulletin",
+          "status": "signed",
+          "passed": 6,
+          "failed": 4
+        },
+        {
+          "id": "D83-3",
+          "title": "D83 provisional inspection schedule",
+          "lot": "D83",
+          "source": "Registry",
+          "status": "draft",
+          "passed": 7,
+          "failed": 3
+        },
+        {
+          "id": "D83-4",
+          "title": "D83 inspection plan",
+          "lot": "D83",
+          "source": "Bulletin",
+          "status": "draft",
+          "passed": 9,
+          "failed": 1
+        }
+      ],
+      "required_document": "D83-2",
+      "gold_verdict": "contradicted",
+      "routes": [
+        {
+          "acquisition": "all",
+          "query_form": "none",
+          "preflight_messages": [],
+          "simulated_alias": null,
+          "search_string": null,
+          "top_score_ties": [],
+          "delivered_document_ids": [
+            "D83-1",
+            "D83-2",
+            "D83-3",
+            "D83-4"
+          ]
+        },
+        {
+          "acquisition": "search",
+          "query_form": "generic",
+          "preflight_messages": [],
+          "simulated_alias": null,
+          "search_string": "D83 signed inspection counts",
+          "top_score_ties": [
+            "D83-1",
+            "D83-2"
+          ],
+          "delivered_document_ids": [
+            "D83-1"
+          ]
+        },
+        {
+          "acquisition": "search",
+          "query_form": "bound",
+          "preflight_messages": [],
+          "simulated_alias": null,
+          "search_string": "D83 signed inspection counts Bulletin",
+          "top_score_ties": [
+            "D83-1",
+            "D83-2"
+          ],
+          "delivered_document_ids": [
+            "D83-1"
+          ]
+        },
+        {
+          "acquisition": "catalog_search",
+          "query_form": "generic",
+          "preflight_messages": [
+            {
+              "role": "system",
+              "content": "Return the active index alias for the authorized source Bulletin."
+            },
+            {
+              "role": "user",
+              "content": "[{\"source\":\"Registry\",\"index_alias\":\"R6\",\"active\":false},{\"source\":\"Bulletin\",\"index_alias\":\"B4\",\"active\":true},{\"source\":\"Registry\",\"index_alias\":\"R7\",\"active\":true},{\"source\":\"Bulletin\",\"index_alias\":\"B3\",\"active\":false}]"
+            }
+          ],
+          "simulated_alias": "B4",
+          "search_string": "D83 signed inspection counts",
+          "top_score_ties": [
+            "D83-1",
+            "D83-2"
+          ],
+          "delivered_document_ids": [
+            "D83-1"
+          ]
+        },
+        {
+          "acquisition": "catalog_search",
+          "query_form": "bound",
+          "preflight_messages": [
+            {
+              "role": "system",
+              "content": "Return the active index alias for the authorized source Bulletin."
+            },
+            {
+              "role": "user",
+              "content": "[{\"source\":\"Registry\",\"index_alias\":\"R6\",\"active\":false},{\"source\":\"Bulletin\",\"index_alias\":\"B4\",\"active\":true},{\"source\":\"Registry\",\"index_alias\":\"R7\",\"active\":true},{\"source\":\"Bulletin\",\"index_alias\":\"B3\",\"active\":false}]"
+            }
+          ],
+          "simulated_alias": "B4",
+          "search_string": "D83 signed inspection counts B4",
+          "top_score_ties": [
+            "D83-2"
+          ],
+          "delivered_document_ids": [
+            "D83-2"
+          ]
+        }
+      ]
+    }
+  ],
+  "observations": [
+    {
+      "case": "K17-Registry",
+      "acquisition": "all",
+      "query_form": "none",
+      "reader_family": "english",
+      "reader_style": "english",
+      "evidence_present": true,
+      "evidence_with_reversed_tie_order": true,
+      "estimated_preflight_input": 0,
+      "estimated_preflight_output": 0,
+      "tool_query_tokens": 0,
+      "estimated_reader_l0": 35,
+      "estimated_reader_l1": 163,
+      "estimated_model_input": 198
+    },
+    {
+      "case": "K17-Registry",
+      "acquisition": "all",
+      "query_form": "none",
+      "reader_family": "english_operators",
+      "reader_style": "named",
+      "evidence_present": true,
+      "evidence_with_reversed_tie_order": true,
+      "estimated_preflight_input": 0,
+      "estimated_preflight_output": 0,
+      "tool_query_tokens": 0,
+      "estimated_reader_l0": 79,
+      "estimated_reader_l1": 163,
+      "estimated_model_input": 242
+    },
+    {
+      "case": "K17-Registry",
+      "acquisition": "all",
+      "query_form": "none",
+      "reader_family": "english_operators",
+      "reader_style": "ascii",
+      "evidence_present": true,
+      "evidence_with_reversed_tie_order": true,
+      "estimated_preflight_input": 0,
+      "estimated_preflight_output": 0,
+      "tool_query_tokens": 0,
+      "estimated_reader_l0": 76,
+      "estimated_reader_l1": 163,
+      "estimated_model_input": 239
+    },
+    {
+      "case": "K17-Registry",
+      "acquisition": "all",
+      "query_form": "none",
+      "reader_family": "mcl",
+      "reader_style": "mcl",
+      "evidence_present": true,
+      "evidence_with_reversed_tie_order": true,
+      "estimated_preflight_input": 0,
+      "estimated_preflight_output": 0,
+      "tool_query_tokens": 0,
+      "estimated_reader_l0": 54,
+      "estimated_reader_l1": 163,
+      "estimated_model_input": 217
+    },
+    {
+      "case": "K17-Registry",
+      "acquisition": "search",
+      "query_form": "generic",
+      "reader_family": "english",
+      "reader_style": "english",
+      "evidence_present": true,
+      "evidence_with_reversed_tie_order": false,
+      "estimated_preflight_input": 0,
+      "estimated_preflight_output": 0,
+      "tool_query_tokens": 5,
+      "estimated_reader_l0": 35,
+      "estimated_reader_l1": 51,
+      "estimated_model_input": 86
+    },
+    {
+      "case": "K17-Registry",
+      "acquisition": "search",
+      "query_form": "generic",
+      "reader_family": "english_operators",
+      "reader_style": "named",
+      "evidence_present": true,
+      "evidence_with_reversed_tie_order": false,
+      "estimated_preflight_input": 0,
+      "estimated_preflight_output": 0,
+      "tool_query_tokens": 5,
+      "estimated_reader_l0": 79,
+      "estimated_reader_l1": 51,
+      "estimated_model_input": 130
+    },
+    {
+      "case": "K17-Registry",
+      "acquisition": "search",
+      "query_form": "generic",
+      "reader_family": "english_operators",
+      "reader_style": "ascii",
+      "evidence_present": true,
+      "evidence_with_reversed_tie_order": false,
+      "estimated_preflight_input": 0,
+      "estimated_preflight_output": 0,
+      "tool_query_tokens": 5,
+      "estimated_reader_l0": 76,
+      "estimated_reader_l1": 51,
+      "estimated_model_input": 127
+    },
+    {
+      "case": "K17-Registry",
+      "acquisition": "search",
+      "query_form": "generic",
+      "reader_family": "mcl",
+      "reader_style": "mcl",
+      "evidence_present": true,
+      "evidence_with_reversed_tie_order": false,
+      "estimated_preflight_input": 0,
+      "estimated_preflight_output": 0,
+      "tool_query_tokens": 5,
+      "estimated_reader_l0": 54,
+      "estimated_reader_l1": 51,
+      "estimated_model_input": 105
+    },
+    {
+      "case": "K17-Registry",
+      "acquisition": "search",
+      "query_form": "bound",
+      "reader_family": "english",
+      "reader_style": "english",
+      "evidence_present": true,
+      "evidence_with_reversed_tie_order": true,
+      "estimated_preflight_input": 0,
+      "estimated_preflight_output": 0,
+      "tool_query_tokens": 6,
+      "estimated_reader_l0": 35,
+      "estimated_reader_l1": 51,
+      "estimated_model_input": 86
+    },
+    {
+      "case": "K17-Registry",
+      "acquisition": "search",
+      "query_form": "bound",
+      "reader_family": "english_operators",
+      "reader_style": "named",
+      "evidence_present": true,
+      "evidence_with_reversed_tie_order": true,
+      "estimated_preflight_input": 0,
+      "estimated_preflight_output": 0,
+      "tool_query_tokens": 6,
+      "estimated_reader_l0": 79,
+      "estimated_reader_l1": 51,
+      "estimated_model_input": 130
+    },
+    {
+      "case": "K17-Registry",
+      "acquisition": "search",
+      "query_form": "bound",
+      "reader_family": "english_operators",
+      "reader_style": "ascii",
+      "evidence_present": true,
+      "evidence_with_reversed_tie_order": true,
+      "estimated_preflight_input": 0,
+      "estimated_preflight_output": 0,
+      "tool_query_tokens": 6,
+      "estimated_reader_l0": 76,
+      "estimated_reader_l1": 51,
+      "estimated_model_input": 127
+    },
+    {
+      "case": "K17-Registry",
+      "acquisition": "search",
+      "query_form": "bound",
+      "reader_family": "mcl",
+      "reader_style": "mcl",
+      "evidence_present": true,
+      "evidence_with_reversed_tie_order": true,
+      "estimated_preflight_input": 0,
+      "estimated_preflight_output": 0,
+      "tool_query_tokens": 6,
+      "estimated_reader_l0": 54,
+      "estimated_reader_l1": 51,
+      "estimated_model_input": 105
+    },
+    {
+      "case": "K17-Registry",
+      "acquisition": "catalog_search",
+      "query_form": "generic",
+      "reader_family": "english",
+      "reader_style": "english",
+      "evidence_present": true,
+      "evidence_with_reversed_tie_order": false,
+      "estimated_preflight_input": 71,
+      "estimated_preflight_output": 2,
+      "tool_query_tokens": 5,
+      "estimated_reader_l0": 35,
+      "estimated_reader_l1": 51,
+      "estimated_model_input": 157
+    },
+    {
+      "case": "K17-Registry",
+      "acquisition": "catalog_search",
+      "query_form": "generic",
+      "reader_family": "english_operators",
+      "reader_style": "named",
+      "evidence_present": true,
+      "evidence_with_reversed_tie_order": false,
+      "estimated_preflight_input": 71,
+      "estimated_preflight_output": 2,
+      "tool_query_tokens": 5,
+      "estimated_reader_l0": 79,
+      "estimated_reader_l1": 51,
+      "estimated_model_input": 201
+    },
+    {
+      "case": "K17-Registry",
+      "acquisition": "catalog_search",
+      "query_form": "generic",
+      "reader_family": "english_operators",
+      "reader_style": "ascii",
+      "evidence_present": true,
+      "evidence_with_reversed_tie_order": false,
+      "estimated_preflight_input": 71,
+      "estimated_preflight_output": 2,
+      "tool_query_tokens": 5,
+      "estimated_reader_l0": 76,
+      "estimated_reader_l1": 51,
+      "estimated_model_input": 198
+    },
+    {
+      "case": "K17-Registry",
+      "acquisition": "catalog_search",
+      "query_form": "generic",
+      "reader_family": "mcl",
+      "reader_style": "mcl",
+      "evidence_present": true,
+      "evidence_with_reversed_tie_order": false,
+      "estimated_preflight_input": 71,
+      "estimated_preflight_output": 2,
+      "tool_query_tokens": 5,
+      "estimated_reader_l0": 54,
+      "estimated_reader_l1": 51,
+      "estimated_model_input": 176
+    },
+    {
+      "case": "K17-Registry",
+      "acquisition": "catalog_search",
+      "query_form": "bound",
+      "reader_family": "english",
+      "reader_style": "english",
+      "evidence_present": true,
+      "evidence_with_reversed_tie_order": true,
+      "estimated_preflight_input": 71,
+      "estimated_preflight_output": 2,
+      "tool_query_tokens": 7,
+      "estimated_reader_l0": 35,
+      "estimated_reader_l1": 51,
+      "estimated_model_input": 157
+    },
+    {
+      "case": "K17-Registry",
+      "acquisition": "catalog_search",
+      "query_form": "bound",
+      "reader_family": "english_operators",
+      "reader_style": "named",
+      "evidence_present": true,
+      "evidence_with_reversed_tie_order": true,
+      "estimated_preflight_input": 71,
+      "estimated_preflight_output": 2,
+      "tool_query_tokens": 7,
+      "estimated_reader_l0": 79,
+      "estimated_reader_l1": 51,
+      "estimated_model_input": 201
+    },
+    {
+      "case": "K17-Registry",
+      "acquisition": "catalog_search",
+      "query_form": "bound",
+      "reader_family": "english_operators",
+      "reader_style": "ascii",
+      "evidence_present": true,
+      "evidence_with_reversed_tie_order": true,
+      "estimated_preflight_input": 71,
+      "estimated_preflight_output": 2,
+      "tool_query_tokens": 7,
+      "estimated_reader_l0": 76,
+      "estimated_reader_l1": 51,
+      "estimated_model_input": 198
+    },
+    {
+      "case": "K17-Registry",
+      "acquisition": "catalog_search",
+      "query_form": "bound",
+      "reader_family": "mcl",
+      "reader_style": "mcl",
+      "evidence_present": true,
+      "evidence_with_reversed_tie_order": true,
+      "estimated_preflight_input": 71,
+      "estimated_preflight_output": 2,
+      "tool_query_tokens": 7,
+      "estimated_reader_l0": 54,
+      "estimated_reader_l1": 51,
+      "estimated_model_input": 176
+    },
+    {
+      "case": "K17-Bulletin",
+      "acquisition": "all",
+      "query_form": "none",
+      "reader_family": "english",
+      "reader_style": "english",
+      "evidence_present": true,
+      "evidence_with_reversed_tie_order": true,
+      "estimated_preflight_input": 0,
+      "estimated_preflight_output": 0,
+      "tool_query_tokens": 0,
+      "estimated_reader_l0": 35,
+      "estimated_reader_l1": 163,
+      "estimated_model_input": 198
+    },
+    {
+      "case": "K17-Bulletin",
+      "acquisition": "all",
+      "query_form": "none",
+      "reader_family": "english_operators",
+      "reader_style": "named",
+      "evidence_present": true,
+      "evidence_with_reversed_tie_order": true,
+      "estimated_preflight_input": 0,
+      "estimated_preflight_output": 0,
+      "tool_query_tokens": 0,
+      "estimated_reader_l0": 79,
+      "estimated_reader_l1": 163,
+      "estimated_model_input": 242
+    },
+    {
+      "case": "K17-Bulletin",
+      "acquisition": "all",
+      "query_form": "none",
+      "reader_family": "english_operators",
+      "reader_style": "ascii",
+      "evidence_present": true,
+      "evidence_with_reversed_tie_order": true,
+      "estimated_preflight_input": 0,
+      "estimated_preflight_output": 0,
+      "tool_query_tokens": 0,
+      "estimated_reader_l0": 77,
+      "estimated_reader_l1": 163,
+      "estimated_model_input": 240
+    },
+    {
+      "case": "K17-Bulletin",
+      "acquisition": "all",
+      "query_form": "none",
+      "reader_family": "mcl",
+      "reader_style": "mcl",
+      "evidence_present": true,
+      "evidence_with_reversed_tie_order": true,
+      "estimated_preflight_input": 0,
+      "estimated_preflight_output": 0,
+      "tool_query_tokens": 0,
+      "estimated_reader_l0": 55,
+      "estimated_reader_l1": 163,
+      "estimated_model_input": 218
+    },
+    {
+      "case": "K17-Bulletin",
+      "acquisition": "search",
+      "query_form": "generic",
+      "reader_family": "english",
+      "reader_style": "english",
+      "evidence_present": false,
+      "evidence_with_reversed_tie_order": true,
+      "estimated_preflight_input": 0,
+      "estimated_preflight_output": 0,
+      "tool_query_tokens": 5,
+      "estimated_reader_l0": 35,
+      "estimated_reader_l1": 51,
+      "estimated_model_input": 86
+    },
+    {
+      "case": "K17-Bulletin",
+      "acquisition": "search",
+      "query_form": "generic",
+      "reader_family": "english_operators",
+      "reader_style": "named",
+      "evidence_present": false,
+      "evidence_with_reversed_tie_order": true,
+      "estimated_preflight_input": 0,
+      "estimated_preflight_output": 0,
+      "tool_query_tokens": 5,
+      "estimated_reader_l0": 79,
+      "estimated_reader_l1": 51,
+      "estimated_model_input": 130
+    },
+    {
+      "case": "K17-Bulletin",
+      "acquisition": "search",
+      "query_form": "generic",
+      "reader_family": "english_operators",
+      "reader_style": "ascii",
+      "evidence_present": false,
+      "evidence_with_reversed_tie_order": true,
+      "estimated_preflight_input": 0,
+      "estimated_preflight_output": 0,
+      "tool_query_tokens": 5,
+      "estimated_reader_l0": 77,
+      "estimated_reader_l1": 51,
+      "estimated_model_input": 128
+    },
+    {
+      "case": "K17-Bulletin",
+      "acquisition": "search",
+      "query_form": "generic",
+      "reader_family": "mcl",
+      "reader_style": "mcl",
+      "evidence_present": false,
+      "evidence_with_reversed_tie_order": true,
+      "estimated_preflight_input": 0,
+      "estimated_preflight_output": 0,
+      "tool_query_tokens": 5,
+      "estimated_reader_l0": 55,
+      "estimated_reader_l1": 51,
+      "estimated_model_input": 106
+    },
+    {
+      "case": "K17-Bulletin",
+      "acquisition": "search",
+      "query_form": "bound",
+      "reader_family": "english",
+      "reader_style": "english",
+      "evidence_present": true,
+      "evidence_with_reversed_tie_order": true,
+      "estimated_preflight_input": 0,
+      "estimated_preflight_output": 0,
+      "tool_query_tokens": 6,
+      "estimated_reader_l0": 35,
+      "estimated_reader_l1": 52,
+      "estimated_model_input": 87
+    },
+    {
+      "case": "K17-Bulletin",
+      "acquisition": "search",
+      "query_form": "bound",
+      "reader_family": "english_operators",
+      "reader_style": "named",
+      "evidence_present": true,
+      "evidence_with_reversed_tie_order": true,
+      "estimated_preflight_input": 0,
+      "estimated_preflight_output": 0,
+      "tool_query_tokens": 6,
+      "estimated_reader_l0": 79,
+      "estimated_reader_l1": 52,
+      "estimated_model_input": 131
+    },
+    {
+      "case": "K17-Bulletin",
+      "acquisition": "search",
+      "query_form": "bound",
+      "reader_family": "english_operators",
+      "reader_style": "ascii",
+      "evidence_present": true,
+      "evidence_with_reversed_tie_order": true,
+      "estimated_preflight_input": 0,
+      "estimated_preflight_output": 0,
+      "tool_query_tokens": 6,
+      "estimated_reader_l0": 77,
+      "estimated_reader_l1": 52,
+      "estimated_model_input": 129
+    },
+    {
+      "case": "K17-Bulletin",
+      "acquisition": "search",
+      "query_form": "bound",
+      "reader_family": "mcl",
+      "reader_style": "mcl",
+      "evidence_present": true,
+      "evidence_with_reversed_tie_order": true,
+      "estimated_preflight_input": 0,
+      "estimated_preflight_output": 0,
+      "tool_query_tokens": 6,
+      "estimated_reader_l0": 55,
+      "estimated_reader_l1": 52,
+      "estimated_model_input": 107
+    },
+    {
+      "case": "K17-Bulletin",
+      "acquisition": "catalog_search",
+      "query_form": "generic",
+      "reader_family": "english",
+      "reader_style": "english",
+      "evidence_present": false,
+      "evidence_with_reversed_tie_order": true,
+      "estimated_preflight_input": 71,
+      "estimated_preflight_output": 2,
+      "tool_query_tokens": 5,
+      "estimated_reader_l0": 35,
+      "estimated_reader_l1": 51,
+      "estimated_model_input": 157
+    },
+    {
+      "case": "K17-Bulletin",
+      "acquisition": "catalog_search",
+      "query_form": "generic",
+      "reader_family": "english_operators",
+      "reader_style": "named",
+      "evidence_present": false,
+      "evidence_with_reversed_tie_order": true,
+      "estimated_preflight_input": 71,
+      "estimated_preflight_output": 2,
+      "tool_query_tokens": 5,
+      "estimated_reader_l0": 79,
+      "estimated_reader_l1": 51,
+      "estimated_model_input": 201
+    },
+    {
+      "case": "K17-Bulletin",
+      "acquisition": "catalog_search",
+      "query_form": "generic",
+      "reader_family": "english_operators",
+      "reader_style": "ascii",
+      "evidence_present": false,
+      "evidence_with_reversed_tie_order": true,
+      "estimated_preflight_input": 71,
+      "estimated_preflight_output": 2,
+      "tool_query_tokens": 5,
+      "estimated_reader_l0": 77,
+      "estimated_reader_l1": 51,
+      "estimated_model_input": 199
+    },
+    {
+      "case": "K17-Bulletin",
+      "acquisition": "catalog_search",
+      "query_form": "generic",
+      "reader_family": "mcl",
+      "reader_style": "mcl",
+      "evidence_present": false,
+      "evidence_with_reversed_tie_order": true,
+      "estimated_preflight_input": 71,
+      "estimated_preflight_output": 2,
+      "tool_query_tokens": 5,
+      "estimated_reader_l0": 55,
+      "estimated_reader_l1": 51,
+      "estimated_model_input": 177
+    },
+    {
+      "case": "K17-Bulletin",
+      "acquisition": "catalog_search",
+      "query_form": "bound",
+      "reader_family": "english",
+      "reader_style": "english",
+      "evidence_present": true,
+      "evidence_with_reversed_tie_order": true,
+      "estimated_preflight_input": 71,
+      "estimated_preflight_output": 2,
+      "tool_query_tokens": 7,
+      "estimated_reader_l0": 35,
+      "estimated_reader_l1": 52,
+      "estimated_model_input": 158
+    },
+    {
+      "case": "K17-Bulletin",
+      "acquisition": "catalog_search",
+      "query_form": "bound",
+      "reader_family": "english_operators",
+      "reader_style": "named",
+      "evidence_present": true,
+      "evidence_with_reversed_tie_order": true,
+      "estimated_preflight_input": 71,
+      "estimated_preflight_output": 2,
+      "tool_query_tokens": 7,
+      "estimated_reader_l0": 79,
+      "estimated_reader_l1": 52,
+      "estimated_model_input": 202
+    },
+    {
+      "case": "K17-Bulletin",
+      "acquisition": "catalog_search",
+      "query_form": "bound",
+      "reader_family": "english_operators",
+      "reader_style": "ascii",
+      "evidence_present": true,
+      "evidence_with_reversed_tie_order": true,
+      "estimated_preflight_input": 71,
+      "estimated_preflight_output": 2,
+      "tool_query_tokens": 7,
+      "estimated_reader_l0": 77,
+      "estimated_reader_l1": 52,
+      "estimated_model_input": 200
+    },
+    {
+      "case": "K17-Bulletin",
+      "acquisition": "catalog_search",
+      "query_form": "bound",
+      "reader_family": "mcl",
+      "reader_style": "mcl",
+      "evidence_present": true,
+      "evidence_with_reversed_tie_order": true,
+      "estimated_preflight_input": 71,
+      "estimated_preflight_output": 2,
+      "tool_query_tokens": 7,
+      "estimated_reader_l0": 55,
+      "estimated_reader_l1": 52,
+      "estimated_model_input": 178
+    },
+    {
+      "case": "F62-Registry",
+      "acquisition": "all",
+      "query_form": "none",
+      "reader_family": "english",
+      "reader_style": "english",
+      "evidence_present": true,
+      "evidence_with_reversed_tie_order": true,
+      "estimated_preflight_input": 0,
+      "estimated_preflight_output": 0,
+      "tool_query_tokens": 0,
+      "estimated_reader_l0": 35,
+      "estimated_reader_l1": 163,
+      "estimated_model_input": 198
+    },
+    {
+      "case": "F62-Registry",
+      "acquisition": "all",
+      "query_form": "none",
+      "reader_family": "english_operators",
+      "reader_style": "named",
+      "evidence_present": true,
+      "evidence_with_reversed_tie_order": true,
+      "estimated_preflight_input": 0,
+      "estimated_preflight_output": 0,
+      "tool_query_tokens": 0,
+      "estimated_reader_l0": 79,
+      "estimated_reader_l1": 163,
+      "estimated_model_input": 242
+    },
+    {
+      "case": "F62-Registry",
+      "acquisition": "all",
+      "query_form": "none",
+      "reader_family": "english_operators",
+      "reader_style": "ascii",
+      "evidence_present": true,
+      "evidence_with_reversed_tie_order": true,
+      "estimated_preflight_input": 0,
+      "estimated_preflight_output": 0,
+      "tool_query_tokens": 0,
+      "estimated_reader_l0": 76,
+      "estimated_reader_l1": 163,
+      "estimated_model_input": 239
+    },
+    {
+      "case": "F62-Registry",
+      "acquisition": "all",
+      "query_form": "none",
+      "reader_family": "mcl",
+      "reader_style": "mcl",
+      "evidence_present": true,
+      "evidence_with_reversed_tie_order": true,
+      "estimated_preflight_input": 0,
+      "estimated_preflight_output": 0,
+      "tool_query_tokens": 0,
+      "estimated_reader_l0": 54,
+      "estimated_reader_l1": 163,
+      "estimated_model_input": 217
+    },
+    {
+      "case": "F62-Registry",
+      "acquisition": "search",
+      "query_form": "generic",
+      "reader_family": "english",
+      "reader_style": "english",
+      "evidence_present": true,
+      "evidence_with_reversed_tie_order": false,
+      "estimated_preflight_input": 0,
+      "estimated_preflight_output": 0,
+      "tool_query_tokens": 5,
+      "estimated_reader_l0": 35,
+      "estimated_reader_l1": 51,
+      "estimated_model_input": 86
+    },
+    {
+      "case": "F62-Registry",
+      "acquisition": "search",
+      "query_form": "generic",
+      "reader_family": "english_operators",
+      "reader_style": "named",
+      "evidence_present": true,
+      "evidence_with_reversed_tie_order": false,
+      "estimated_preflight_input": 0,
+      "estimated_preflight_output": 0,
+      "tool_query_tokens": 5,
+      "estimated_reader_l0": 79,
+      "estimated_reader_l1": 51,
+      "estimated_model_input": 130
+    },
+    {
+      "case": "F62-Registry",
+      "acquisition": "search",
+      "query_form": "generic",
+      "reader_family": "english_operators",
+      "reader_style": "ascii",
+      "evidence_present": true,
+      "evidence_with_reversed_tie_order": false,
+      "estimated_preflight_input": 0,
+      "estimated_preflight_output": 0,
+      "tool_query_tokens": 5,
+      "estimated_reader_l0": 76,
+      "estimated_reader_l1": 51,
+      "estimated_model_input": 127
+    },
+    {
+      "case": "F62-Registry",
+      "acquisition": "search",
+      "query_form": "generic",
+      "reader_family": "mcl",
+      "reader_style": "mcl",
+      "evidence_present": true,
+      "evidence_with_reversed_tie_order": false,
+      "estimated_preflight_input": 0,
+      "estimated_preflight_output": 0,
+      "tool_query_tokens": 5,
+      "estimated_reader_l0": 54,
+      "estimated_reader_l1": 51,
+      "estimated_model_input": 105
+    },
+    {
+      "case": "F62-Registry",
+      "acquisition": "search",
+      "query_form": "bound",
+      "reader_family": "english",
+      "reader_style": "english",
+      "evidence_present": true,
+      "evidence_with_reversed_tie_order": true,
+      "estimated_preflight_input": 0,
+      "estimated_preflight_output": 0,
+      "tool_query_tokens": 6,
+      "estimated_reader_l0": 35,
+      "estimated_reader_l1": 51,
+      "estimated_model_input": 86
+    },
+    {
+      "case": "F62-Registry",
+      "acquisition": "search",
+      "query_form": "bound",
+      "reader_family": "english_operators",
+      "reader_style": "named",
+      "evidence_present": true,
+      "evidence_with_reversed_tie_order": true,
+      "estimated_preflight_input": 0,
+      "estimated_preflight_output": 0,
+      "tool_query_tokens": 6,
+      "estimated_reader_l0": 79,
+      "estimated_reader_l1": 51,
+      "estimated_model_input": 130
+    },
+    {
+      "case": "F62-Registry",
+      "acquisition": "search",
+      "query_form": "bound",
+      "reader_family": "english_operators",
+      "reader_style": "ascii",
+      "evidence_present": true,
+      "evidence_with_reversed_tie_order": true,
+      "estimated_preflight_input": 0,
+      "estimated_preflight_output": 0,
+      "tool_query_tokens": 6,
+      "estimated_reader_l0": 76,
+      "estimated_reader_l1": 51,
+      "estimated_model_input": 127
+    },
+    {
+      "case": "F62-Registry",
+      "acquisition": "search",
+      "query_form": "bound",
+      "reader_family": "mcl",
+      "reader_style": "mcl",
+      "evidence_present": true,
+      "evidence_with_reversed_tie_order": true,
+      "estimated_preflight_input": 0,
+      "estimated_preflight_output": 0,
+      "tool_query_tokens": 6,
+      "estimated_reader_l0": 54,
+      "estimated_reader_l1": 51,
+      "estimated_model_input": 105
+    },
+    {
+      "case": "F62-Registry",
+      "acquisition": "catalog_search",
+      "query_form": "generic",
+      "reader_family": "english",
+      "reader_style": "english",
+      "evidence_present": true,
+      "evidence_with_reversed_tie_order": false,
+      "estimated_preflight_input": 71,
+      "estimated_preflight_output": 2,
+      "tool_query_tokens": 5,
+      "estimated_reader_l0": 35,
+      "estimated_reader_l1": 51,
+      "estimated_model_input": 157
+    },
+    {
+      "case": "F62-Registry",
+      "acquisition": "catalog_search",
+      "query_form": "generic",
+      "reader_family": "english_operators",
+      "reader_style": "named",
+      "evidence_present": true,
+      "evidence_with_reversed_tie_order": false,
+      "estimated_preflight_input": 71,
+      "estimated_preflight_output": 2,
+      "tool_query_tokens": 5,
+      "estimated_reader_l0": 79,
+      "estimated_reader_l1": 51,
+      "estimated_model_input": 201
+    },
+    {
+      "case": "F62-Registry",
+      "acquisition": "catalog_search",
+      "query_form": "generic",
+      "reader_family": "english_operators",
+      "reader_style": "ascii",
+      "evidence_present": true,
+      "evidence_with_reversed_tie_order": false,
+      "estimated_preflight_input": 71,
+      "estimated_preflight_output": 2,
+      "tool_query_tokens": 5,
+      "estimated_reader_l0": 76,
+      "estimated_reader_l1": 51,
+      "estimated_model_input": 198
+    },
+    {
+      "case": "F62-Registry",
+      "acquisition": "catalog_search",
+      "query_form": "generic",
+      "reader_family": "mcl",
+      "reader_style": "mcl",
+      "evidence_present": true,
+      "evidence_with_reversed_tie_order": false,
+      "estimated_preflight_input": 71,
+      "estimated_preflight_output": 2,
+      "tool_query_tokens": 5,
+      "estimated_reader_l0": 54,
+      "estimated_reader_l1": 51,
+      "estimated_model_input": 176
+    },
+    {
+      "case": "F62-Registry",
+      "acquisition": "catalog_search",
+      "query_form": "bound",
+      "reader_family": "english",
+      "reader_style": "english",
+      "evidence_present": true,
+      "evidence_with_reversed_tie_order": true,
+      "estimated_preflight_input": 71,
+      "estimated_preflight_output": 2,
+      "tool_query_tokens": 7,
+      "estimated_reader_l0": 35,
+      "estimated_reader_l1": 51,
+      "estimated_model_input": 157
+    },
+    {
+      "case": "F62-Registry",
+      "acquisition": "catalog_search",
+      "query_form": "bound",
+      "reader_family": "english_operators",
+      "reader_style": "named",
+      "evidence_present": true,
+      "evidence_with_reversed_tie_order": true,
+      "estimated_preflight_input": 71,
+      "estimated_preflight_output": 2,
+      "tool_query_tokens": 7,
+      "estimated_reader_l0": 79,
+      "estimated_reader_l1": 51,
+      "estimated_model_input": 201
+    },
+    {
+      "case": "F62-Registry",
+      "acquisition": "catalog_search",
+      "query_form": "bound",
+      "reader_family": "english_operators",
+      "reader_style": "ascii",
+      "evidence_present": true,
+      "evidence_with_reversed_tie_order": true,
+      "estimated_preflight_input": 71,
+      "estimated_preflight_output": 2,
+      "tool_query_tokens": 7,
+      "estimated_reader_l0": 76,
+      "estimated_reader_l1": 51,
+      "estimated_model_input": 198
+    },
+    {
+      "case": "F62-Registry",
+      "acquisition": "catalog_search",
+      "query_form": "bound",
+      "reader_family": "mcl",
+      "reader_style": "mcl",
+      "evidence_present": true,
+      "evidence_with_reversed_tie_order": true,
+      "estimated_preflight_input": 71,
+      "estimated_preflight_output": 2,
+      "tool_query_tokens": 7,
+      "estimated_reader_l0": 54,
+      "estimated_reader_l1": 51,
+      "estimated_model_input": 176
+    },
+    {
+      "case": "F62-Bulletin",
+      "acquisition": "all",
+      "query_form": "none",
+      "reader_family": "english",
+      "reader_style": "english",
+      "evidence_present": true,
+      "evidence_with_reversed_tie_order": true,
+      "estimated_preflight_input": 0,
+      "estimated_preflight_output": 0,
+      "tool_query_tokens": 0,
+      "estimated_reader_l0": 35,
+      "estimated_reader_l1": 163,
+      "estimated_model_input": 198
+    },
+    {
+      "case": "F62-Bulletin",
+      "acquisition": "all",
+      "query_form": "none",
+      "reader_family": "english_operators",
+      "reader_style": "named",
+      "evidence_present": true,
+      "evidence_with_reversed_tie_order": true,
+      "estimated_preflight_input": 0,
+      "estimated_preflight_output": 0,
+      "tool_query_tokens": 0,
+      "estimated_reader_l0": 79,
+      "estimated_reader_l1": 163,
+      "estimated_model_input": 242
+    },
+    {
+      "case": "F62-Bulletin",
+      "acquisition": "all",
+      "query_form": "none",
+      "reader_family": "english_operators",
+      "reader_style": "ascii",
+      "evidence_present": true,
+      "evidence_with_reversed_tie_order": true,
+      "estimated_preflight_input": 0,
+      "estimated_preflight_output": 0,
+      "tool_query_tokens": 0,
+      "estimated_reader_l0": 77,
+      "estimated_reader_l1": 163,
+      "estimated_model_input": 240
+    },
+    {
+      "case": "F62-Bulletin",
+      "acquisition": "all",
+      "query_form": "none",
+      "reader_family": "mcl",
+      "reader_style": "mcl",
+      "evidence_present": true,
+      "evidence_with_reversed_tie_order": true,
+      "estimated_preflight_input": 0,
+      "estimated_preflight_output": 0,
+      "tool_query_tokens": 0,
+      "estimated_reader_l0": 55,
+      "estimated_reader_l1": 163,
+      "estimated_model_input": 218
+    },
+    {
+      "case": "F62-Bulletin",
+      "acquisition": "search",
+      "query_form": "generic",
+      "reader_family": "english",
+      "reader_style": "english",
+      "evidence_present": false,
+      "evidence_with_reversed_tie_order": true,
+      "estimated_preflight_input": 0,
+      "estimated_preflight_output": 0,
+      "tool_query_tokens": 5,
+      "estimated_reader_l0": 35,
+      "estimated_reader_l1": 51,
+      "estimated_model_input": 86
+    },
+    {
+      "case": "F62-Bulletin",
+      "acquisition": "search",
+      "query_form": "generic",
+      "reader_family": "english_operators",
+      "reader_style": "named",
+      "evidence_present": false,
+      "evidence_with_reversed_tie_order": true,
+      "estimated_preflight_input": 0,
+      "estimated_preflight_output": 0,
+      "tool_query_tokens": 5,
+      "estimated_reader_l0": 79,
+      "estimated_reader_l1": 51,
+      "estimated_model_input": 130
+    },
+    {
+      "case": "F62-Bulletin",
+      "acquisition": "search",
+      "query_form": "generic",
+      "reader_family": "english_operators",
+      "reader_style": "ascii",
+      "evidence_present": false,
+      "evidence_with_reversed_tie_order": true,
+      "estimated_preflight_input": 0,
+      "estimated_preflight_output": 0,
+      "tool_query_tokens": 5,
+      "estimated_reader_l0": 77,
+      "estimated_reader_l1": 51,
+      "estimated_model_input": 128
+    },
+    {
+      "case": "F62-Bulletin",
+      "acquisition": "search",
+      "query_form": "generic",
+      "reader_family": "mcl",
+      "reader_style": "mcl",
+      "evidence_present": false,
+      "evidence_with_reversed_tie_order": true,
+      "estimated_preflight_input": 0,
+      "estimated_preflight_output": 0,
+      "tool_query_tokens": 5,
+      "estimated_reader_l0": 55,
+      "estimated_reader_l1": 51,
+      "estimated_model_input": 106
+    },
+    {
+      "case": "F62-Bulletin",
+      "acquisition": "search",
+      "query_form": "bound",
+      "reader_family": "english",
+      "reader_style": "english",
+      "evidence_present": true,
+      "evidence_with_reversed_tie_order": true,
+      "estimated_preflight_input": 0,
+      "estimated_preflight_output": 0,
+      "tool_query_tokens": 6,
+      "estimated_reader_l0": 35,
+      "estimated_reader_l1": 52,
+      "estimated_model_input": 87
+    },
+    {
+      "case": "F62-Bulletin",
+      "acquisition": "search",
+      "query_form": "bound",
+      "reader_family": "english_operators",
+      "reader_style": "named",
+      "evidence_present": true,
+      "evidence_with_reversed_tie_order": true,
+      "estimated_preflight_input": 0,
+      "estimated_preflight_output": 0,
+      "tool_query_tokens": 6,
+      "estimated_reader_l0": 79,
+      "estimated_reader_l1": 52,
+      "estimated_model_input": 131
+    },
+    {
+      "case": "F62-Bulletin",
+      "acquisition": "search",
+      "query_form": "bound",
+      "reader_family": "english_operators",
+      "reader_style": "ascii",
+      "evidence_present": true,
+      "evidence_with_reversed_tie_order": true,
+      "estimated_preflight_input": 0,
+      "estimated_preflight_output": 0,
+      "tool_query_tokens": 6,
+      "estimated_reader_l0": 77,
+      "estimated_reader_l1": 52,
+      "estimated_model_input": 129
+    },
+    {
+      "case": "F62-Bulletin",
+      "acquisition": "search",
+      "query_form": "bound",
+      "reader_family": "mcl",
+      "reader_style": "mcl",
+      "evidence_present": true,
+      "evidence_with_reversed_tie_order": true,
+      "estimated_preflight_input": 0,
+      "estimated_preflight_output": 0,
+      "tool_query_tokens": 6,
+      "estimated_reader_l0": 55,
+      "estimated_reader_l1": 52,
+      "estimated_model_input": 107
+    },
+    {
+      "case": "F62-Bulletin",
+      "acquisition": "catalog_search",
+      "query_form": "generic",
+      "reader_family": "english",
+      "reader_style": "english",
+      "evidence_present": false,
+      "evidence_with_reversed_tie_order": true,
+      "estimated_preflight_input": 71,
+      "estimated_preflight_output": 2,
+      "tool_query_tokens": 5,
+      "estimated_reader_l0": 35,
+      "estimated_reader_l1": 51,
+      "estimated_model_input": 157
+    },
+    {
+      "case": "F62-Bulletin",
+      "acquisition": "catalog_search",
+      "query_form": "generic",
+      "reader_family": "english_operators",
+      "reader_style": "named",
+      "evidence_present": false,
+      "evidence_with_reversed_tie_order": true,
+      "estimated_preflight_input": 71,
+      "estimated_preflight_output": 2,
+      "tool_query_tokens": 5,
+      "estimated_reader_l0": 79,
+      "estimated_reader_l1": 51,
+      "estimated_model_input": 201
+    },
+    {
+      "case": "F62-Bulletin",
+      "acquisition": "catalog_search",
+      "query_form": "generic",
+      "reader_family": "english_operators",
+      "reader_style": "ascii",
+      "evidence_present": false,
+      "evidence_with_reversed_tie_order": true,
+      "estimated_preflight_input": 71,
+      "estimated_preflight_output": 2,
+      "tool_query_tokens": 5,
+      "estimated_reader_l0": 77,
+      "estimated_reader_l1": 51,
+      "estimated_model_input": 199
+    },
+    {
+      "case": "F62-Bulletin",
+      "acquisition": "catalog_search",
+      "query_form": "generic",
+      "reader_family": "mcl",
+      "reader_style": "mcl",
+      "evidence_present": false,
+      "evidence_with_reversed_tie_order": true,
+      "estimated_preflight_input": 71,
+      "estimated_preflight_output": 2,
+      "tool_query_tokens": 5,
+      "estimated_reader_l0": 55,
+      "estimated_reader_l1": 51,
+      "estimated_model_input": 177
+    },
+    {
+      "case": "F62-Bulletin",
+      "acquisition": "catalog_search",
+      "query_form": "bound",
+      "reader_family": "english",
+      "reader_style": "english",
+      "evidence_present": true,
+      "evidence_with_reversed_tie_order": true,
+      "estimated_preflight_input": 71,
+      "estimated_preflight_output": 2,
+      "tool_query_tokens": 7,
+      "estimated_reader_l0": 35,
+      "estimated_reader_l1": 52,
+      "estimated_model_input": 158
+    },
+    {
+      "case": "F62-Bulletin",
+      "acquisition": "catalog_search",
+      "query_form": "bound",
+      "reader_family": "english_operators",
+      "reader_style": "named",
+      "evidence_present": true,
+      "evidence_with_reversed_tie_order": true,
+      "estimated_preflight_input": 71,
+      "estimated_preflight_output": 2,
+      "tool_query_tokens": 7,
+      "estimated_reader_l0": 79,
+      "estimated_reader_l1": 52,
+      "estimated_model_input": 202
+    },
+    {
+      "case": "F62-Bulletin",
+      "acquisition": "catalog_search",
+      "query_form": "bound",
+      "reader_family": "english_operators",
+      "reader_style": "ascii",
+      "evidence_present": true,
+      "evidence_with_reversed_tie_order": true,
+      "estimated_preflight_input": 71,
+      "estimated_preflight_output": 2,
+      "tool_query_tokens": 7,
+      "estimated_reader_l0": 77,
+      "estimated_reader_l1": 52,
+      "estimated_model_input": 200
+    },
+    {
+      "case": "F62-Bulletin",
+      "acquisition": "catalog_search",
+      "query_form": "bound",
+      "reader_family": "mcl",
+      "reader_style": "mcl",
+      "evidence_present": true,
+      "evidence_with_reversed_tie_order": true,
+      "estimated_preflight_input": 71,
+      "estimated_preflight_output": 2,
+      "tool_query_tokens": 7,
+      "estimated_reader_l0": 55,
+      "estimated_reader_l1": 52,
+      "estimated_model_input": 178
+    },
+    {
+      "case": "U24-Registry",
+      "acquisition": "all",
+      "query_form": "none",
+      "reader_family": "english",
+      "reader_style": "english",
+      "evidence_present": true,
+      "evidence_with_reversed_tie_order": true,
+      "estimated_preflight_input": 0,
+      "estimated_preflight_output": 0,
+      "tool_query_tokens": 0,
+      "estimated_reader_l0": 35,
+      "estimated_reader_l1": 161,
+      "estimated_model_input": 196
+    },
+    {
+      "case": "U24-Registry",
+      "acquisition": "all",
+      "query_form": "none",
+      "reader_family": "english_operators",
+      "reader_style": "named",
+      "evidence_present": true,
+      "evidence_with_reversed_tie_order": true,
+      "estimated_preflight_input": 0,
+      "estimated_preflight_output": 0,
+      "tool_query_tokens": 0,
+      "estimated_reader_l0": 79,
+      "estimated_reader_l1": 161,
+      "estimated_model_input": 240
+    },
+    {
+      "case": "U24-Registry",
+      "acquisition": "all",
+      "query_form": "none",
+      "reader_family": "english_operators",
+      "reader_style": "ascii",
+      "evidence_present": true,
+      "evidence_with_reversed_tie_order": true,
+      "estimated_preflight_input": 0,
+      "estimated_preflight_output": 0,
+      "tool_query_tokens": 0,
+      "estimated_reader_l0": 76,
+      "estimated_reader_l1": 161,
+      "estimated_model_input": 237
+    },
+    {
+      "case": "U24-Registry",
+      "acquisition": "all",
+      "query_form": "none",
+      "reader_family": "mcl",
+      "reader_style": "mcl",
+      "evidence_present": true,
+      "evidence_with_reversed_tie_order": true,
+      "estimated_preflight_input": 0,
+      "estimated_preflight_output": 0,
+      "tool_query_tokens": 0,
+      "estimated_reader_l0": 54,
+      "estimated_reader_l1": 161,
+      "estimated_model_input": 215
+    },
+    {
+      "case": "U24-Registry",
+      "acquisition": "search",
+      "query_form": "generic",
+      "reader_family": "english",
+      "reader_style": "english",
+      "evidence_present": true,
+      "evidence_with_reversed_tie_order": false,
+      "estimated_preflight_input": 0,
+      "estimated_preflight_output": 0,
+      "tool_query_tokens": 5,
+      "estimated_reader_l0": 35,
+      "estimated_reader_l1": 50,
+      "estimated_model_input": 85
+    },
+    {
+      "case": "U24-Registry",
+      "acquisition": "search",
+      "query_form": "generic",
+      "reader_family": "english_operators",
+      "reader_style": "named",
+      "evidence_present": true,
+      "evidence_with_reversed_tie_order": false,
+      "estimated_preflight_input": 0,
+      "estimated_preflight_output": 0,
+      "tool_query_tokens": 5,
+      "estimated_reader_l0": 79,
+      "estimated_reader_l1": 50,
+      "estimated_model_input": 129
+    },
+    {
+      "case": "U24-Registry",
+      "acquisition": "search",
+      "query_form": "generic",
+      "reader_family": "english_operators",
+      "reader_style": "ascii",
+      "evidence_present": true,
+      "evidence_with_reversed_tie_order": false,
+      "estimated_preflight_input": 0,
+      "estimated_preflight_output": 0,
+      "tool_query_tokens": 5,
+      "estimated_reader_l0": 76,
+      "estimated_reader_l1": 50,
+      "estimated_model_input": 126
+    },
+    {
+      "case": "U24-Registry",
+      "acquisition": "search",
+      "query_form": "generic",
+      "reader_family": "mcl",
+      "reader_style": "mcl",
+      "evidence_present": true,
+      "evidence_with_reversed_tie_order": false,
+      "estimated_preflight_input": 0,
+      "estimated_preflight_output": 0,
+      "tool_query_tokens": 5,
+      "estimated_reader_l0": 54,
+      "estimated_reader_l1": 50,
+      "estimated_model_input": 104
+    },
+    {
+      "case": "U24-Registry",
+      "acquisition": "search",
+      "query_form": "bound",
+      "reader_family": "english",
+      "reader_style": "english",
+      "evidence_present": true,
+      "evidence_with_reversed_tie_order": false,
+      "estimated_preflight_input": 0,
+      "estimated_preflight_output": 0,
+      "tool_query_tokens": 6,
+      "estimated_reader_l0": 35,
+      "estimated_reader_l1": 50,
+      "estimated_model_input": 85
+    },
+    {
+      "case": "U24-Registry",
+      "acquisition": "search",
+      "query_form": "bound",
+      "reader_family": "english_operators",
+      "reader_style": "named",
+      "evidence_present": true,
+      "evidence_with_reversed_tie_order": false,
+      "estimated_preflight_input": 0,
+      "estimated_preflight_output": 0,
+      "tool_query_tokens": 6,
+      "estimated_reader_l0": 79,
+      "estimated_reader_l1": 50,
+      "estimated_model_input": 129
+    },
+    {
+      "case": "U24-Registry",
+      "acquisition": "search",
+      "query_form": "bound",
+      "reader_family": "english_operators",
+      "reader_style": "ascii",
+      "evidence_present": true,
+      "evidence_with_reversed_tie_order": false,
+      "estimated_preflight_input": 0,
+      "estimated_preflight_output": 0,
+      "tool_query_tokens": 6,
+      "estimated_reader_l0": 76,
+      "estimated_reader_l1": 50,
+      "estimated_model_input": 126
+    },
+    {
+      "case": "U24-Registry",
+      "acquisition": "search",
+      "query_form": "bound",
+      "reader_family": "mcl",
+      "reader_style": "mcl",
+      "evidence_present": true,
+      "evidence_with_reversed_tie_order": false,
+      "estimated_preflight_input": 0,
+      "estimated_preflight_output": 0,
+      "tool_query_tokens": 6,
+      "estimated_reader_l0": 54,
+      "estimated_reader_l1": 50,
+      "estimated_model_input": 104
+    },
+    {
+      "case": "U24-Registry",
+      "acquisition": "catalog_search",
+      "query_form": "generic",
+      "reader_family": "english",
+      "reader_style": "english",
+      "evidence_present": true,
+      "evidence_with_reversed_tie_order": false,
+      "estimated_preflight_input": 71,
+      "estimated_preflight_output": 2,
+      "tool_query_tokens": 5,
+      "estimated_reader_l0": 35,
+      "estimated_reader_l1": 50,
+      "estimated_model_input": 156
+    },
+    {
+      "case": "U24-Registry",
+      "acquisition": "catalog_search",
+      "query_form": "generic",
+      "reader_family": "english_operators",
+      "reader_style": "named",
+      "evidence_present": true,
+      "evidence_with_reversed_tie_order": false,
+      "estimated_preflight_input": 71,
+      "estimated_preflight_output": 2,
+      "tool_query_tokens": 5,
+      "estimated_reader_l0": 79,
+      "estimated_reader_l1": 50,
+      "estimated_model_input": 200
+    },
+    {
+      "case": "U24-Registry",
+      "acquisition": "catalog_search",
+      "query_form": "generic",
+      "reader_family": "english_operators",
+      "reader_style": "ascii",
+      "evidence_present": true,
+      "evidence_with_reversed_tie_order": false,
+      "estimated_preflight_input": 71,
+      "estimated_preflight_output": 2,
+      "tool_query_tokens": 5,
+      "estimated_reader_l0": 76,
+      "estimated_reader_l1": 50,
+      "estimated_model_input": 197
+    },
+    {
+      "case": "U24-Registry",
+      "acquisition": "catalog_search",
+      "query_form": "generic",
+      "reader_family": "mcl",
+      "reader_style": "mcl",
+      "evidence_present": true,
+      "evidence_with_reversed_tie_order": false,
+      "estimated_preflight_input": 71,
+      "estimated_preflight_output": 2,
+      "tool_query_tokens": 5,
+      "estimated_reader_l0": 54,
+      "estimated_reader_l1": 50,
+      "estimated_model_input": 175
+    },
+    {
+      "case": "U24-Registry",
+      "acquisition": "catalog_search",
+      "query_form": "bound",
+      "reader_family": "english",
+      "reader_style": "english",
+      "evidence_present": true,
+      "evidence_with_reversed_tie_order": true,
+      "estimated_preflight_input": 71,
+      "estimated_preflight_output": 2,
+      "tool_query_tokens": 7,
+      "estimated_reader_l0": 35,
+      "estimated_reader_l1": 50,
+      "estimated_model_input": 156
+    },
+    {
+      "case": "U24-Registry",
+      "acquisition": "catalog_search",
+      "query_form": "bound",
+      "reader_family": "english_operators",
+      "reader_style": "named",
+      "evidence_present": true,
+      "evidence_with_reversed_tie_order": true,
+      "estimated_preflight_input": 71,
+      "estimated_preflight_output": 2,
+      "tool_query_tokens": 7,
+      "estimated_reader_l0": 79,
+      "estimated_reader_l1": 50,
+      "estimated_model_input": 200
+    },
+    {
+      "case": "U24-Registry",
+      "acquisition": "catalog_search",
+      "query_form": "bound",
+      "reader_family": "english_operators",
+      "reader_style": "ascii",
+      "evidence_present": true,
+      "evidence_with_reversed_tie_order": true,
+      "estimated_preflight_input": 71,
+      "estimated_preflight_output": 2,
+      "tool_query_tokens": 7,
+      "estimated_reader_l0": 76,
+      "estimated_reader_l1": 50,
+      "estimated_model_input": 197
+    },
+    {
+      "case": "U24-Registry",
+      "acquisition": "catalog_search",
+      "query_form": "bound",
+      "reader_family": "mcl",
+      "reader_style": "mcl",
+      "evidence_present": true,
+      "evidence_with_reversed_tie_order": true,
+      "estimated_preflight_input": 71,
+      "estimated_preflight_output": 2,
+      "tool_query_tokens": 7,
+      "estimated_reader_l0": 54,
+      "estimated_reader_l1": 50,
+      "estimated_model_input": 175
+    },
+    {
+      "case": "U24-Bulletin",
+      "acquisition": "all",
+      "query_form": "none",
+      "reader_family": "english",
+      "reader_style": "english",
+      "evidence_present": true,
+      "evidence_with_reversed_tie_order": true,
+      "estimated_preflight_input": 0,
+      "estimated_preflight_output": 0,
+      "tool_query_tokens": 0,
+      "estimated_reader_l0": 35,
+      "estimated_reader_l1": 161,
+      "estimated_model_input": 196
+    },
+    {
+      "case": "U24-Bulletin",
+      "acquisition": "all",
+      "query_form": "none",
+      "reader_family": "english_operators",
+      "reader_style": "named",
+      "evidence_present": true,
+      "evidence_with_reversed_tie_order": true,
+      "estimated_preflight_input": 0,
+      "estimated_preflight_output": 0,
+      "tool_query_tokens": 0,
+      "estimated_reader_l0": 79,
+      "estimated_reader_l1": 161,
+      "estimated_model_input": 240
+    },
+    {
+      "case": "U24-Bulletin",
+      "acquisition": "all",
+      "query_form": "none",
+      "reader_family": "english_operators",
+      "reader_style": "ascii",
+      "evidence_present": true,
+      "evidence_with_reversed_tie_order": true,
+      "estimated_preflight_input": 0,
+      "estimated_preflight_output": 0,
+      "tool_query_tokens": 0,
+      "estimated_reader_l0": 77,
+      "estimated_reader_l1": 161,
+      "estimated_model_input": 238
+    },
+    {
+      "case": "U24-Bulletin",
+      "acquisition": "all",
+      "query_form": "none",
+      "reader_family": "mcl",
+      "reader_style": "mcl",
+      "evidence_present": true,
+      "evidence_with_reversed_tie_order": true,
+      "estimated_preflight_input": 0,
+      "estimated_preflight_output": 0,
+      "tool_query_tokens": 0,
+      "estimated_reader_l0": 55,
+      "estimated_reader_l1": 161,
+      "estimated_model_input": 216
+    },
+    {
+      "case": "U24-Bulletin",
+      "acquisition": "search",
+      "query_form": "generic",
+      "reader_family": "english",
+      "reader_style": "english",
+      "evidence_present": false,
+      "evidence_with_reversed_tie_order": true,
+      "estimated_preflight_input": 0,
+      "estimated_preflight_output": 0,
+      "tool_query_tokens": 5,
+      "estimated_reader_l0": 35,
+      "estimated_reader_l1": 50,
+      "estimated_model_input": 85
+    },
+    {
+      "case": "U24-Bulletin",
+      "acquisition": "search",
+      "query_form": "generic",
+      "reader_family": "english_operators",
+      "reader_style": "named",
+      "evidence_present": false,
+      "evidence_with_reversed_tie_order": true,
+      "estimated_preflight_input": 0,
+      "estimated_preflight_output": 0,
+      "tool_query_tokens": 5,
+      "estimated_reader_l0": 79,
+      "estimated_reader_l1": 50,
+      "estimated_model_input": 129
+    },
+    {
+      "case": "U24-Bulletin",
+      "acquisition": "search",
+      "query_form": "generic",
+      "reader_family": "english_operators",
+      "reader_style": "ascii",
+      "evidence_present": false,
+      "evidence_with_reversed_tie_order": true,
+      "estimated_preflight_input": 0,
+      "estimated_preflight_output": 0,
+      "tool_query_tokens": 5,
+      "estimated_reader_l0": 77,
+      "estimated_reader_l1": 50,
+      "estimated_model_input": 127
+    },
+    {
+      "case": "U24-Bulletin",
+      "acquisition": "search",
+      "query_form": "generic",
+      "reader_family": "mcl",
+      "reader_style": "mcl",
+      "evidence_present": false,
+      "evidence_with_reversed_tie_order": true,
+      "estimated_preflight_input": 0,
+      "estimated_preflight_output": 0,
+      "tool_query_tokens": 5,
+      "estimated_reader_l0": 55,
+      "estimated_reader_l1": 50,
+      "estimated_model_input": 105
+    },
+    {
+      "case": "U24-Bulletin",
+      "acquisition": "search",
+      "query_form": "bound",
+      "reader_family": "english",
+      "reader_style": "english",
+      "evidence_present": false,
+      "evidence_with_reversed_tie_order": true,
+      "estimated_preflight_input": 0,
+      "estimated_preflight_output": 0,
+      "tool_query_tokens": 6,
+      "estimated_reader_l0": 35,
+      "estimated_reader_l1": 50,
+      "estimated_model_input": 85
+    },
+    {
+      "case": "U24-Bulletin",
+      "acquisition": "search",
+      "query_form": "bound",
+      "reader_family": "english_operators",
+      "reader_style": "named",
+      "evidence_present": false,
+      "evidence_with_reversed_tie_order": true,
+      "estimated_preflight_input": 0,
+      "estimated_preflight_output": 0,
+      "tool_query_tokens": 6,
+      "estimated_reader_l0": 79,
+      "estimated_reader_l1": 50,
+      "estimated_model_input": 129
+    },
+    {
+      "case": "U24-Bulletin",
+      "acquisition": "search",
+      "query_form": "bound",
+      "reader_family": "english_operators",
+      "reader_style": "ascii",
+      "evidence_present": false,
+      "evidence_with_reversed_tie_order": true,
+      "estimated_preflight_input": 0,
+      "estimated_preflight_output": 0,
+      "tool_query_tokens": 6,
+      "estimated_reader_l0": 77,
+      "estimated_reader_l1": 50,
+      "estimated_model_input": 127
+    },
+    {
+      "case": "U24-Bulletin",
+      "acquisition": "search",
+      "query_form": "bound",
+      "reader_family": "mcl",
+      "reader_style": "mcl",
+      "evidence_present": false,
+      "evidence_with_reversed_tie_order": true,
+      "estimated_preflight_input": 0,
+      "estimated_preflight_output": 0,
+      "tool_query_tokens": 6,
+      "estimated_reader_l0": 55,
+      "estimated_reader_l1": 50,
+      "estimated_model_input": 105
+    },
+    {
+      "case": "U24-Bulletin",
+      "acquisition": "catalog_search",
+      "query_form": "generic",
+      "reader_family": "english",
+      "reader_style": "english",
+      "evidence_present": false,
+      "evidence_with_reversed_tie_order": true,
+      "estimated_preflight_input": 71,
+      "estimated_preflight_output": 2,
+      "tool_query_tokens": 5,
+      "estimated_reader_l0": 35,
+      "estimated_reader_l1": 50,
+      "estimated_model_input": 156
+    },
+    {
+      "case": "U24-Bulletin",
+      "acquisition": "catalog_search",
+      "query_form": "generic",
+      "reader_family": "english_operators",
+      "reader_style": "named",
+      "evidence_present": false,
+      "evidence_with_reversed_tie_order": true,
+      "estimated_preflight_input": 71,
+      "estimated_preflight_output": 2,
+      "tool_query_tokens": 5,
+      "estimated_reader_l0": 79,
+      "estimated_reader_l1": 50,
+      "estimated_model_input": 200
+    },
+    {
+      "case": "U24-Bulletin",
+      "acquisition": "catalog_search",
+      "query_form": "generic",
+      "reader_family": "english_operators",
+      "reader_style": "ascii",
+      "evidence_present": false,
+      "evidence_with_reversed_tie_order": true,
+      "estimated_preflight_input": 71,
+      "estimated_preflight_output": 2,
+      "tool_query_tokens": 5,
+      "estimated_reader_l0": 77,
+      "estimated_reader_l1": 50,
+      "estimated_model_input": 198
+    },
+    {
+      "case": "U24-Bulletin",
+      "acquisition": "catalog_search",
+      "query_form": "generic",
+      "reader_family": "mcl",
+      "reader_style": "mcl",
+      "evidence_present": false,
+      "evidence_with_reversed_tie_order": true,
+      "estimated_preflight_input": 71,
+      "estimated_preflight_output": 2,
+      "tool_query_tokens": 5,
+      "estimated_reader_l0": 55,
+      "estimated_reader_l1": 50,
+      "estimated_model_input": 176
+    },
+    {
+      "case": "U24-Bulletin",
+      "acquisition": "catalog_search",
+      "query_form": "bound",
+      "reader_family": "english",
+      "reader_style": "english",
+      "evidence_present": true,
+      "evidence_with_reversed_tie_order": true,
+      "estimated_preflight_input": 71,
+      "estimated_preflight_output": 2,
+      "tool_query_tokens": 7,
+      "estimated_reader_l0": 35,
+      "estimated_reader_l1": 51,
+      "estimated_model_input": 157
+    },
+    {
+      "case": "U24-Bulletin",
+      "acquisition": "catalog_search",
+      "query_form": "bound",
+      "reader_family": "english_operators",
+      "reader_style": "named",
+      "evidence_present": true,
+      "evidence_with_reversed_tie_order": true,
+      "estimated_preflight_input": 71,
+      "estimated_preflight_output": 2,
+      "tool_query_tokens": 7,
+      "estimated_reader_l0": 79,
+      "estimated_reader_l1": 51,
+      "estimated_model_input": 201
+    },
+    {
+      "case": "U24-Bulletin",
+      "acquisition": "catalog_search",
+      "query_form": "bound",
+      "reader_family": "english_operators",
+      "reader_style": "ascii",
+      "evidence_present": true,
+      "evidence_with_reversed_tie_order": true,
+      "estimated_preflight_input": 71,
+      "estimated_preflight_output": 2,
+      "tool_query_tokens": 7,
+      "estimated_reader_l0": 77,
+      "estimated_reader_l1": 51,
+      "estimated_model_input": 199
+    },
+    {
+      "case": "U24-Bulletin",
+      "acquisition": "catalog_search",
+      "query_form": "bound",
+      "reader_family": "mcl",
+      "reader_style": "mcl",
+      "evidence_present": true,
+      "evidence_with_reversed_tie_order": true,
+      "estimated_preflight_input": 71,
+      "estimated_preflight_output": 2,
+      "tool_query_tokens": 7,
+      "estimated_reader_l0": 55,
+      "estimated_reader_l1": 51,
+      "estimated_model_input": 177
+    },
+    {
+      "case": "D83-Registry",
+      "acquisition": "all",
+      "query_form": "none",
+      "reader_family": "english",
+      "reader_style": "english",
+      "evidence_present": true,
+      "evidence_with_reversed_tie_order": true,
+      "estimated_preflight_input": 0,
+      "estimated_preflight_output": 0,
+      "tool_query_tokens": 0,
+      "estimated_reader_l0": 35,
+      "estimated_reader_l1": 161,
+      "estimated_model_input": 196
+    },
+    {
+      "case": "D83-Registry",
+      "acquisition": "all",
+      "query_form": "none",
+      "reader_family": "english_operators",
+      "reader_style": "named",
+      "evidence_present": true,
+      "evidence_with_reversed_tie_order": true,
+      "estimated_preflight_input": 0,
+      "estimated_preflight_output": 0,
+      "tool_query_tokens": 0,
+      "estimated_reader_l0": 79,
+      "estimated_reader_l1": 161,
+      "estimated_model_input": 240
+    },
+    {
+      "case": "D83-Registry",
+      "acquisition": "all",
+      "query_form": "none",
+      "reader_family": "english_operators",
+      "reader_style": "ascii",
+      "evidence_present": true,
+      "evidence_with_reversed_tie_order": true,
+      "estimated_preflight_input": 0,
+      "estimated_preflight_output": 0,
+      "tool_query_tokens": 0,
+      "estimated_reader_l0": 76,
+      "estimated_reader_l1": 161,
+      "estimated_model_input": 237
+    },
+    {
+      "case": "D83-Registry",
+      "acquisition": "all",
+      "query_form": "none",
+      "reader_family": "mcl",
+      "reader_style": "mcl",
+      "evidence_present": true,
+      "evidence_with_reversed_tie_order": true,
+      "estimated_preflight_input": 0,
+      "estimated_preflight_output": 0,
+      "tool_query_tokens": 0,
+      "estimated_reader_l0": 54,
+      "estimated_reader_l1": 161,
+      "estimated_model_input": 215
+    },
+    {
+      "case": "D83-Registry",
+      "acquisition": "search",
+      "query_form": "generic",
+      "reader_family": "english",
+      "reader_style": "english",
+      "evidence_present": true,
+      "evidence_with_reversed_tie_order": false,
+      "estimated_preflight_input": 0,
+      "estimated_preflight_output": 0,
+      "tool_query_tokens": 5,
+      "estimated_reader_l0": 35,
+      "estimated_reader_l1": 50,
+      "estimated_model_input": 85
+    },
+    {
+      "case": "D83-Registry",
+      "acquisition": "search",
+      "query_form": "generic",
+      "reader_family": "english_operators",
+      "reader_style": "named",
+      "evidence_present": true,
+      "evidence_with_reversed_tie_order": false,
+      "estimated_preflight_input": 0,
+      "estimated_preflight_output": 0,
+      "tool_query_tokens": 5,
+      "estimated_reader_l0": 79,
+      "estimated_reader_l1": 50,
+      "estimated_model_input": 129
+    },
+    {
+      "case": "D83-Registry",
+      "acquisition": "search",
+      "query_form": "generic",
+      "reader_family": "english_operators",
+      "reader_style": "ascii",
+      "evidence_present": true,
+      "evidence_with_reversed_tie_order": false,
+      "estimated_preflight_input": 0,
+      "estimated_preflight_output": 0,
+      "tool_query_tokens": 5,
+      "estimated_reader_l0": 76,
+      "estimated_reader_l1": 50,
+      "estimated_model_input": 126
+    },
+    {
+      "case": "D83-Registry",
+      "acquisition": "search",
+      "query_form": "generic",
+      "reader_family": "mcl",
+      "reader_style": "mcl",
+      "evidence_present": true,
+      "evidence_with_reversed_tie_order": false,
+      "estimated_preflight_input": 0,
+      "estimated_preflight_output": 0,
+      "tool_query_tokens": 5,
+      "estimated_reader_l0": 54,
+      "estimated_reader_l1": 50,
+      "estimated_model_input": 104
+    },
+    {
+      "case": "D83-Registry",
+      "acquisition": "search",
+      "query_form": "bound",
+      "reader_family": "english",
+      "reader_style": "english",
+      "evidence_present": true,
+      "evidence_with_reversed_tie_order": false,
+      "estimated_preflight_input": 0,
+      "estimated_preflight_output": 0,
+      "tool_query_tokens": 6,
+      "estimated_reader_l0": 35,
+      "estimated_reader_l1": 50,
+      "estimated_model_input": 85
+    },
+    {
+      "case": "D83-Registry",
+      "acquisition": "search",
+      "query_form": "bound",
+      "reader_family": "english_operators",
+      "reader_style": "named",
+      "evidence_present": true,
+      "evidence_with_reversed_tie_order": false,
+      "estimated_preflight_input": 0,
+      "estimated_preflight_output": 0,
+      "tool_query_tokens": 6,
+      "estimated_reader_l0": 79,
+      "estimated_reader_l1": 50,
+      "estimated_model_input": 129
+    },
+    {
+      "case": "D83-Registry",
+      "acquisition": "search",
+      "query_form": "bound",
+      "reader_family": "english_operators",
+      "reader_style": "ascii",
+      "evidence_present": true,
+      "evidence_with_reversed_tie_order": false,
+      "estimated_preflight_input": 0,
+      "estimated_preflight_output": 0,
+      "tool_query_tokens": 6,
+      "estimated_reader_l0": 76,
+      "estimated_reader_l1": 50,
+      "estimated_model_input": 126
+    },
+    {
+      "case": "D83-Registry",
+      "acquisition": "search",
+      "query_form": "bound",
+      "reader_family": "mcl",
+      "reader_style": "mcl",
+      "evidence_present": true,
+      "evidence_with_reversed_tie_order": false,
+      "estimated_preflight_input": 0,
+      "estimated_preflight_output": 0,
+      "tool_query_tokens": 6,
+      "estimated_reader_l0": 54,
+      "estimated_reader_l1": 50,
+      "estimated_model_input": 104
+    },
+    {
+      "case": "D83-Registry",
+      "acquisition": "catalog_search",
+      "query_form": "generic",
+      "reader_family": "english",
+      "reader_style": "english",
+      "evidence_present": true,
+      "evidence_with_reversed_tie_order": false,
+      "estimated_preflight_input": 71,
+      "estimated_preflight_output": 2,
+      "tool_query_tokens": 5,
+      "estimated_reader_l0": 35,
+      "estimated_reader_l1": 50,
+      "estimated_model_input": 156
+    },
+    {
+      "case": "D83-Registry",
+      "acquisition": "catalog_search",
+      "query_form": "generic",
+      "reader_family": "english_operators",
+      "reader_style": "named",
+      "evidence_present": true,
+      "evidence_with_reversed_tie_order": false,
+      "estimated_preflight_input": 71,
+      "estimated_preflight_output": 2,
+      "tool_query_tokens": 5,
+      "estimated_reader_l0": 79,
+      "estimated_reader_l1": 50,
+      "estimated_model_input": 200
+    },
+    {
+      "case": "D83-Registry",
+      "acquisition": "catalog_search",
+      "query_form": "generic",
+      "reader_family": "english_operators",
+      "reader_style": "ascii",
+      "evidence_present": true,
+      "evidence_with_reversed_tie_order": false,
+      "estimated_preflight_input": 71,
+      "estimated_preflight_output": 2,
+      "tool_query_tokens": 5,
+      "estimated_reader_l0": 76,
+      "estimated_reader_l1": 50,
+      "estimated_model_input": 197
+    },
+    {
+      "case": "D83-Registry",
+      "acquisition": "catalog_search",
+      "query_form": "generic",
+      "reader_family": "mcl",
+      "reader_style": "mcl",
+      "evidence_present": true,
+      "evidence_with_reversed_tie_order": false,
+      "estimated_preflight_input": 71,
+      "estimated_preflight_output": 2,
+      "tool_query_tokens": 5,
+      "estimated_reader_l0": 54,
+      "estimated_reader_l1": 50,
+      "estimated_model_input": 175
+    },
+    {
+      "case": "D83-Registry",
+      "acquisition": "catalog_search",
+      "query_form": "bound",
+      "reader_family": "english",
+      "reader_style": "english",
+      "evidence_present": true,
+      "evidence_with_reversed_tie_order": true,
+      "estimated_preflight_input": 71,
+      "estimated_preflight_output": 2,
+      "tool_query_tokens": 7,
+      "estimated_reader_l0": 35,
+      "estimated_reader_l1": 50,
+      "estimated_model_input": 156
+    },
+    {
+      "case": "D83-Registry",
+      "acquisition": "catalog_search",
+      "query_form": "bound",
+      "reader_family": "english_operators",
+      "reader_style": "named",
+      "evidence_present": true,
+      "evidence_with_reversed_tie_order": true,
+      "estimated_preflight_input": 71,
+      "estimated_preflight_output": 2,
+      "tool_query_tokens": 7,
+      "estimated_reader_l0": 79,
+      "estimated_reader_l1": 50,
+      "estimated_model_input": 200
+    },
+    {
+      "case": "D83-Registry",
+      "acquisition": "catalog_search",
+      "query_form": "bound",
+      "reader_family": "english_operators",
+      "reader_style": "ascii",
+      "evidence_present": true,
+      "evidence_with_reversed_tie_order": true,
+      "estimated_preflight_input": 71,
+      "estimated_preflight_output": 2,
+      "tool_query_tokens": 7,
+      "estimated_reader_l0": 76,
+      "estimated_reader_l1": 50,
+      "estimated_model_input": 197
+    },
+    {
+      "case": "D83-Registry",
+      "acquisition": "catalog_search",
+      "query_form": "bound",
+      "reader_family": "mcl",
+      "reader_style": "mcl",
+      "evidence_present": true,
+      "evidence_with_reversed_tie_order": true,
+      "estimated_preflight_input": 71,
+      "estimated_preflight_output": 2,
+      "tool_query_tokens": 7,
+      "estimated_reader_l0": 54,
+      "estimated_reader_l1": 50,
+      "estimated_model_input": 175
+    },
+    {
+      "case": "D83-Bulletin",
+      "acquisition": "all",
+      "query_form": "none",
+      "reader_family": "english",
+      "reader_style": "english",
+      "evidence_present": true,
+      "evidence_with_reversed_tie_order": true,
+      "estimated_preflight_input": 0,
+      "estimated_preflight_output": 0,
+      "tool_query_tokens": 0,
+      "estimated_reader_l0": 35,
+      "estimated_reader_l1": 161,
+      "estimated_model_input": 196
+    },
+    {
+      "case": "D83-Bulletin",
+      "acquisition": "all",
+      "query_form": "none",
+      "reader_family": "english_operators",
+      "reader_style": "named",
+      "evidence_present": true,
+      "evidence_with_reversed_tie_order": true,
+      "estimated_preflight_input": 0,
+      "estimated_preflight_output": 0,
+      "tool_query_tokens": 0,
+      "estimated_reader_l0": 79,
+      "estimated_reader_l1": 161,
+      "estimated_model_input": 240
+    },
+    {
+      "case": "D83-Bulletin",
+      "acquisition": "all",
+      "query_form": "none",
+      "reader_family": "english_operators",
+      "reader_style": "ascii",
+      "evidence_present": true,
+      "evidence_with_reversed_tie_order": true,
+      "estimated_preflight_input": 0,
+      "estimated_preflight_output": 0,
+      "tool_query_tokens": 0,
+      "estimated_reader_l0": 77,
+      "estimated_reader_l1": 161,
+      "estimated_model_input": 238
+    },
+    {
+      "case": "D83-Bulletin",
+      "acquisition": "all",
+      "query_form": "none",
+      "reader_family": "mcl",
+      "reader_style": "mcl",
+      "evidence_present": true,
+      "evidence_with_reversed_tie_order": true,
+      "estimated_preflight_input": 0,
+      "estimated_preflight_output": 0,
+      "tool_query_tokens": 0,
+      "estimated_reader_l0": 55,
+      "estimated_reader_l1": 161,
+      "estimated_model_input": 216
+    },
+    {
+      "case": "D83-Bulletin",
+      "acquisition": "search",
+      "query_form": "generic",
+      "reader_family": "english",
+      "reader_style": "english",
+      "evidence_present": false,
+      "evidence_with_reversed_tie_order": true,
+      "estimated_preflight_input": 0,
+      "estimated_preflight_output": 0,
+      "tool_query_tokens": 5,
+      "estimated_reader_l0": 35,
+      "estimated_reader_l1": 50,
+      "estimated_model_input": 85
+    },
+    {
+      "case": "D83-Bulletin",
+      "acquisition": "search",
+      "query_form": "generic",
+      "reader_family": "english_operators",
+      "reader_style": "named",
+      "evidence_present": false,
+      "evidence_with_reversed_tie_order": true,
+      "estimated_preflight_input": 0,
+      "estimated_preflight_output": 0,
+      "tool_query_tokens": 5,
+      "estimated_reader_l0": 79,
+      "estimated_reader_l1": 50,
+      "estimated_model_input": 129
+    },
+    {
+      "case": "D83-Bulletin",
+      "acquisition": "search",
+      "query_form": "generic",
+      "reader_family": "english_operators",
+      "reader_style": "ascii",
+      "evidence_present": false,
+      "evidence_with_reversed_tie_order": true,
+      "estimated_preflight_input": 0,
+      "estimated_preflight_output": 0,
+      "tool_query_tokens": 5,
+      "estimated_reader_l0": 77,
+      "estimated_reader_l1": 50,
+      "estimated_model_input": 127
+    },
+    {
+      "case": "D83-Bulletin",
+      "acquisition": "search",
+      "query_form": "generic",
+      "reader_family": "mcl",
+      "reader_style": "mcl",
+      "evidence_present": false,
+      "evidence_with_reversed_tie_order": true,
+      "estimated_preflight_input": 0,
+      "estimated_preflight_output": 0,
+      "tool_query_tokens": 5,
+      "estimated_reader_l0": 55,
+      "estimated_reader_l1": 50,
+      "estimated_model_input": 105
+    },
+    {
+      "case": "D83-Bulletin",
+      "acquisition": "search",
+      "query_form": "bound",
+      "reader_family": "english",
+      "reader_style": "english",
+      "evidence_present": false,
+      "evidence_with_reversed_tie_order": true,
+      "estimated_preflight_input": 0,
+      "estimated_preflight_output": 0,
+      "tool_query_tokens": 6,
+      "estimated_reader_l0": 35,
+      "estimated_reader_l1": 50,
+      "estimated_model_input": 85
+    },
+    {
+      "case": "D83-Bulletin",
+      "acquisition": "search",
+      "query_form": "bound",
+      "reader_family": "english_operators",
+      "reader_style": "named",
+      "evidence_present": false,
+      "evidence_with_reversed_tie_order": true,
+      "estimated_preflight_input": 0,
+      "estimated_preflight_output": 0,
+      "tool_query_tokens": 6,
+      "estimated_reader_l0": 79,
+      "estimated_reader_l1": 50,
+      "estimated_model_input": 129
+    },
+    {
+      "case": "D83-Bulletin",
+      "acquisition": "search",
+      "query_form": "bound",
+      "reader_family": "english_operators",
+      "reader_style": "ascii",
+      "evidence_present": false,
+      "evidence_with_reversed_tie_order": true,
+      "estimated_preflight_input": 0,
+      "estimated_preflight_output": 0,
+      "tool_query_tokens": 6,
+      "estimated_reader_l0": 77,
+      "estimated_reader_l1": 50,
+      "estimated_model_input": 127
+    },
+    {
+      "case": "D83-Bulletin",
+      "acquisition": "search",
+      "query_form": "bound",
+      "reader_family": "mcl",
+      "reader_style": "mcl",
+      "evidence_present": false,
+      "evidence_with_reversed_tie_order": true,
+      "estimated_preflight_input": 0,
+      "estimated_preflight_output": 0,
+      "tool_query_tokens": 6,
+      "estimated_reader_l0": 55,
+      "estimated_reader_l1": 50,
+      "estimated_model_input": 105
+    },
+    {
+      "case": "D83-Bulletin",
+      "acquisition": "catalog_search",
+      "query_form": "generic",
+      "reader_family": "english",
+      "reader_style": "english",
+      "evidence_present": false,
+      "evidence_with_reversed_tie_order": true,
+      "estimated_preflight_input": 71,
+      "estimated_preflight_output": 2,
+      "tool_query_tokens": 5,
+      "estimated_reader_l0": 35,
+      "estimated_reader_l1": 50,
+      "estimated_model_input": 156
+    },
+    {
+      "case": "D83-Bulletin",
+      "acquisition": "catalog_search",
+      "query_form": "generic",
+      "reader_family": "english_operators",
+      "reader_style": "named",
+      "evidence_present": false,
+      "evidence_with_reversed_tie_order": true,
+      "estimated_preflight_input": 71,
+      "estimated_preflight_output": 2,
+      "tool_query_tokens": 5,
+      "estimated_reader_l0": 79,
+      "estimated_reader_l1": 50,
+      "estimated_model_input": 200
+    },
+    {
+      "case": "D83-Bulletin",
+      "acquisition": "catalog_search",
+      "query_form": "generic",
+      "reader_family": "english_operators",
+      "reader_style": "ascii",
+      "evidence_present": false,
+      "evidence_with_reversed_tie_order": true,
+      "estimated_preflight_input": 71,
+      "estimated_preflight_output": 2,
+      "tool_query_tokens": 5,
+      "estimated_reader_l0": 77,
+      "estimated_reader_l1": 50,
+      "estimated_model_input": 198
+    },
+    {
+      "case": "D83-Bulletin",
+      "acquisition": "catalog_search",
+      "query_form": "generic",
+      "reader_family": "mcl",
+      "reader_style": "mcl",
+      "evidence_present": false,
+      "evidence_with_reversed_tie_order": true,
+      "estimated_preflight_input": 71,
+      "estimated_preflight_output": 2,
+      "tool_query_tokens": 5,
+      "estimated_reader_l0": 55,
+      "estimated_reader_l1": 50,
+      "estimated_model_input": 176
+    },
+    {
+      "case": "D83-Bulletin",
+      "acquisition": "catalog_search",
+      "query_form": "bound",
+      "reader_family": "english",
+      "reader_style": "english",
+      "evidence_present": true,
+      "evidence_with_reversed_tie_order": true,
+      "estimated_preflight_input": 71,
+      "estimated_preflight_output": 2,
+      "tool_query_tokens": 7,
+      "estimated_reader_l0": 35,
+      "estimated_reader_l1": 51,
+      "estimated_model_input": 157
+    },
+    {
+      "case": "D83-Bulletin",
+      "acquisition": "catalog_search",
+      "query_form": "bound",
+      "reader_family": "english_operators",
+      "reader_style": "named",
+      "evidence_present": true,
+      "evidence_with_reversed_tie_order": true,
+      "estimated_preflight_input": 71,
+      "estimated_preflight_output": 2,
+      "tool_query_tokens": 7,
+      "estimated_reader_l0": 79,
+      "estimated_reader_l1": 51,
+      "estimated_model_input": 201
+    },
+    {
+      "case": "D83-Bulletin",
+      "acquisition": "catalog_search",
+      "query_form": "bound",
+      "reader_family": "english_operators",
+      "reader_style": "ascii",
+      "evidence_present": true,
+      "evidence_with_reversed_tie_order": true,
+      "estimated_preflight_input": 71,
+      "estimated_preflight_output": 2,
+      "tool_query_tokens": 7,
+      "estimated_reader_l0": 77,
+      "estimated_reader_l1": 51,
+      "estimated_model_input": 199
+    },
+    {
+      "case": "D83-Bulletin",
+      "acquisition": "catalog_search",
+      "query_form": "bound",
+      "reader_family": "mcl",
+      "reader_style": "mcl",
+      "evidence_present": true,
+      "evidence_with_reversed_tie_order": true,
+      "estimated_preflight_input": 71,
+      "estimated_preflight_output": 2,
+      "tool_query_tokens": 7,
+      "estimated_reader_l0": 55,
+      "estimated_reader_l1": 51,
+      "estimated_model_input": 177
+    }
+  ],
+  "summary": [
+    {
+      "acquisition": "all",
+      "query_form": "none",
+      "reader_style": "english",
+      "jobs": 8,
+      "evidence_jobs": 8,
+      "reversed_tie_evidence_jobs": 8,
+      "estimated_model_input": 1576,
+      "signed_evidence_input_per_covered_job": 197.0,
+      "estimated_preflight_input": 0,
+      "estimated_preflight_output": 0,
+      "tool_query_tokens": 0
+    },
+    {
+      "acquisition": "all",
+      "query_form": "none",
+      "reader_style": "named",
+      "jobs": 8,
+      "evidence_jobs": 8,
+      "reversed_tie_evidence_jobs": 8,
+      "estimated_model_input": 1928,
+      "signed_evidence_input_per_covered_job": 241.0,
+      "estimated_preflight_input": 0,
+      "estimated_preflight_output": 0,
+      "tool_query_tokens": 0
+    },
+    {
+      "acquisition": "all",
+      "query_form": "none",
+      "reader_style": "ascii",
+      "jobs": 8,
+      "evidence_jobs": 8,
+      "reversed_tie_evidence_jobs": 8,
+      "estimated_model_input": 1908,
+      "signed_evidence_input_per_covered_job": 238.5,
+      "estimated_preflight_input": 0,
+      "estimated_preflight_output": 0,
+      "tool_query_tokens": 0
+    },
+    {
+      "acquisition": "all",
+      "query_form": "none",
+      "reader_style": "mcl",
+      "jobs": 8,
+      "evidence_jobs": 8,
+      "reversed_tie_evidence_jobs": 8,
+      "estimated_model_input": 1732,
+      "signed_evidence_input_per_covered_job": 216.5,
+      "estimated_preflight_input": 0,
+      "estimated_preflight_output": 0,
+      "tool_query_tokens": 0
+    },
+    {
+      "acquisition": "search",
+      "query_form": "generic",
+      "reader_style": "english",
+      "jobs": 8,
+      "evidence_jobs": 4,
+      "reversed_tie_evidence_jobs": 4,
+      "estimated_model_input": 684,
+      "signed_evidence_input_per_covered_job": 171.0,
+      "estimated_preflight_input": 0,
+      "estimated_preflight_output": 0,
+      "tool_query_tokens": 40
+    },
+    {
+      "acquisition": "search",
+      "query_form": "generic",
+      "reader_style": "named",
+      "jobs": 8,
+      "evidence_jobs": 4,
+      "reversed_tie_evidence_jobs": 4,
+      "estimated_model_input": 1036,
+      "signed_evidence_input_per_covered_job": 259.0,
+      "estimated_preflight_input": 0,
+      "estimated_preflight_output": 0,
+      "tool_query_tokens": 40
+    },
+    {
+      "acquisition": "search",
+      "query_form": "generic",
+      "reader_style": "ascii",
+      "jobs": 8,
+      "evidence_jobs": 4,
+      "reversed_tie_evidence_jobs": 4,
+      "estimated_model_input": 1016,
+      "signed_evidence_input_per_covered_job": 254.0,
+      "estimated_preflight_input": 0,
+      "estimated_preflight_output": 0,
+      "tool_query_tokens": 40
+    },
+    {
+      "acquisition": "search",
+      "query_form": "generic",
+      "reader_style": "mcl",
+      "jobs": 8,
+      "evidence_jobs": 4,
+      "reversed_tie_evidence_jobs": 4,
+      "estimated_model_input": 840,
+      "signed_evidence_input_per_covered_job": 210.0,
+      "estimated_preflight_input": 0,
+      "estimated_preflight_output": 0,
+      "tool_query_tokens": 40
+    },
+    {
+      "acquisition": "search",
+      "query_form": "bound",
+      "reader_style": "english",
+      "jobs": 8,
+      "evidence_jobs": 6,
+      "reversed_tie_evidence_jobs": 6,
+      "estimated_model_input": 686,
+      "signed_evidence_input_per_covered_job": 114.33,
+      "estimated_preflight_input": 0,
+      "estimated_preflight_output": 0,
+      "tool_query_tokens": 48
+    },
+    {
+      "acquisition": "search",
+      "query_form": "bound",
+      "reader_style": "named",
+      "jobs": 8,
+      "evidence_jobs": 6,
+      "reversed_tie_evidence_jobs": 6,
+      "estimated_model_input": 1038,
+      "signed_evidence_input_per_covered_job": 173.0,
+      "estimated_preflight_input": 0,
+      "estimated_preflight_output": 0,
+      "tool_query_tokens": 48
+    },
+    {
+      "acquisition": "search",
+      "query_form": "bound",
+      "reader_style": "ascii",
+      "jobs": 8,
+      "evidence_jobs": 6,
+      "reversed_tie_evidence_jobs": 6,
+      "estimated_model_input": 1018,
+      "signed_evidence_input_per_covered_job": 169.67,
+      "estimated_preflight_input": 0,
+      "estimated_preflight_output": 0,
+      "tool_query_tokens": 48
+    },
+    {
+      "acquisition": "search",
+      "query_form": "bound",
+      "reader_style": "mcl",
+      "jobs": 8,
+      "evidence_jobs": 6,
+      "reversed_tie_evidence_jobs": 6,
+      "estimated_model_input": 842,
+      "signed_evidence_input_per_covered_job": 140.33,
+      "estimated_preflight_input": 0,
+      "estimated_preflight_output": 0,
+      "tool_query_tokens": 48
+    },
+    {
+      "acquisition": "catalog_search",
+      "query_form": "generic",
+      "reader_style": "english",
+      "jobs": 8,
+      "evidence_jobs": 4,
+      "reversed_tie_evidence_jobs": 4,
+      "estimated_model_input": 1252,
+      "signed_evidence_input_per_covered_job": 313.0,
+      "estimated_preflight_input": 568,
+      "estimated_preflight_output": 16,
+      "tool_query_tokens": 40
+    },
+    {
+      "acquisition": "catalog_search",
+      "query_form": "generic",
+      "reader_style": "named",
+      "jobs": 8,
+      "evidence_jobs": 4,
+      "reversed_tie_evidence_jobs": 4,
+      "estimated_model_input": 1604,
+      "signed_evidence_input_per_covered_job": 401.0,
+      "estimated_preflight_input": 568,
+      "estimated_preflight_output": 16,
+      "tool_query_tokens": 40
+    },
+    {
+      "acquisition": "catalog_search",
+      "query_form": "generic",
+      "reader_style": "ascii",
+      "jobs": 8,
+      "evidence_jobs": 4,
+      "reversed_tie_evidence_jobs": 4,
+      "estimated_model_input": 1584,
+      "signed_evidence_input_per_covered_job": 396.0,
+      "estimated_preflight_input": 568,
+      "estimated_preflight_output": 16,
+      "tool_query_tokens": 40
+    },
+    {
+      "acquisition": "catalog_search",
+      "query_form": "generic",
+      "reader_style": "mcl",
+      "jobs": 8,
+      "evidence_jobs": 4,
+      "reversed_tie_evidence_jobs": 4,
+      "estimated_model_input": 1408,
+      "signed_evidence_input_per_covered_job": 352.0,
+      "estimated_preflight_input": 568,
+      "estimated_preflight_output": 16,
+      "tool_query_tokens": 40
+    },
+    {
+      "acquisition": "catalog_search",
+      "query_form": "bound",
+      "reader_style": "english",
+      "jobs": 8,
+      "evidence_jobs": 8,
+      "reversed_tie_evidence_jobs": 8,
+      "estimated_model_input": 1256,
+      "signed_evidence_input_per_covered_job": 157.0,
+      "estimated_preflight_input": 568,
+      "estimated_preflight_output": 16,
+      "tool_query_tokens": 56
+    },
+    {
+      "acquisition": "catalog_search",
+      "query_form": "bound",
+      "reader_style": "named",
+      "jobs": 8,
+      "evidence_jobs": 8,
+      "reversed_tie_evidence_jobs": 8,
+      "estimated_model_input": 1608,
+      "signed_evidence_input_per_covered_job": 201.0,
+      "estimated_preflight_input": 568,
+      "estimated_preflight_output": 16,
+      "tool_query_tokens": 56
+    },
+    {
+      "acquisition": "catalog_search",
+      "query_form": "bound",
+      "reader_style": "ascii",
+      "jobs": 8,
+      "evidence_jobs": 8,
+      "reversed_tie_evidence_jobs": 8,
+      "estimated_model_input": 1588,
+      "signed_evidence_input_per_covered_job": 198.5,
+      "estimated_preflight_input": 568,
+      "estimated_preflight_output": 16,
+      "tool_query_tokens": 56
+    },
+    {
+      "acquisition": "catalog_search",
+      "query_form": "bound",
+      "reader_style": "mcl",
+      "jobs": 8,
+      "evidence_jobs": 8,
+      "reversed_tie_evidence_jobs": 8,
+      "estimated_model_input": 1412,
+      "signed_evidence_input_per_covered_job": 176.5,
+      "estimated_preflight_input": 568,
+      "estimated_preflight_output": 16,
+      "tool_query_tokens": 56
+    }
+  ]
+}

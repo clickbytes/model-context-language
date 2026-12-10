@@ -14,3 +14,6 @@ results/s21-*.jsonl text eol=lf
 results/s21-clarification.json text eol=lf
 results/s2[2-8]-*.jsonl text eol=lf
 results/input-gates.json text eol=lf
+results/master-matrix.json text eol=lf
+results/first-search-matrix.json text eol=lf
+results/operator-savings.json text eol=lf
