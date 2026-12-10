@@ -171,8 +171,8 @@ def plot_short(data, dest):
 
     fig, ax = plt.subplots(figsize=(8, 3.8), layout="constrained")
     rows = [
-        ("S4 English", "s8", "reference"),
-        ("S4 short", "s8", "plain"),
+        ("S4 English, repeated in S8", "s8", "reference"),
+        ("S4 short, repeated in S8", "s8", "plain"),
         ("Scalar edit", "s8", "scalar"),
         ("Column words", "s13", "historical/words"),
         ("Indexed notation", "s13", "historical/notation"),

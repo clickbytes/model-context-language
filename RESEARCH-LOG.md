@@ -4,7 +4,15 @@
 
 | Month | Work recorded |
 |---|---|
-| [December 2026](journal/2026-12.md) | Initial metaprompts, H1–H10 handoff series, R1 handoffs, expanded R2/S2 matrices and live S3–S7 permutations across two Luna profiles |
+| [December 2026](journal/2026-12.md) | Initial metaprompts, H1–H10 handoffs, R1–R3 representations and syntax studies across two Luna profiles |
+
+## Last recorded and last confirmed
+
+On the same ordered payload, retrieving the last entry and retrieving the last confirmation can require different rows. S8–S13 test typed status columns, free-text commitments, stable host filtering and two equally short instruction designs. An indexed predicate passed each profile's 16 historical and eight new cases. [Results with three figures](results/dual-read-series.pl.md) · [Exact prompts](candidates/dual-read/README.pl.md)
+
+![Ambiguity and token cost for eleven ways of preserving information for both reads](docs/figures/dual-read-retention.png)
+
+R3 enumerates 341 histories of up to four events. The last two chronological rows determine both answers in 257 histories. Keeping the last row and the last qualifying row determines both answers in all 341 at 8.04 mean L1 tokens. The calculation counts possible source histories and includes concrete ambiguity witnesses. [Data, assumptions and reproduction command](results/dual-read-retention.pl.md)
 
 ## Live permutations of syntax, fields and source order
 
