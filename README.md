@@ -136,6 +136,25 @@ Each generation freezes a baseline, a candidate, the payloads and the scoring ru
 
 The next experiment asks how long one initial instruction guides a reader when the next document ID is revealed only by reading the current one. The same inspection can take one, two, four or eight dependent reads. Four instruction spellings and two ways of working, acting directly or planning first, share the same records and budgets. The local rehearsal prepares 64 pilot episodes. Comparing real agents also requires verifying that their client sends the task metaprompt only at session opening. [S29 scenario and experiment matrix in Polish](experiments/inspection-episode.pl.md)
 
+An outer selector can use the completed episodes to allocate the next round of experiments. The configuration is fixed throughout each episode. The first observable error determines which change to test.
+
+```mermaid
+flowchart TD
+    pair["Play the same histories with English and a candidate"] --> signal{"What did the run reveal?"}
+    signal -->|Missing evidence| fetch["Change what is retrieved or retained"]
+    signal -->|Wrong action with evidence present| brief["Change one instruction or output rule"]
+    signal -->|Correct but expensive| reuse["Test grouping or a cheaper execution mode"]
+    fetch --> test["Compare the child with its parent"]
+    brief --> test
+    reuse --> test
+    test -->|Update the next development choice| pair
+    test -->|Freeze a promising version| fresh["Test on unseen histories"]
+    fresh -->|Meets quality and cost targets| extend["Try a deeper or branching task"]
+    fresh -->|Regression or inconclusive| retain["Retain the incumbent"]
+```
+
+In the six S27 transfer graphs on each profile, full English used 251.5 application input tokens per correct job. The shorter gate used 351 once failed attempts were included. This points to a specific experiment on the allowed stop codes. An offline Thompson-sampling replay shows how earlier outcomes change which candidate gets another trial. [Iteration graph, reward and worked replay in Polish](results/iteration-graph.pl.md)
+
 | To follow a design question | Experiments and evidence |
 |---|---|
 | What survives when we replace a history with objects, relations, anchors or a thread? | [16 packet representations and 8 instruction formats](experiments/expanded-matrices.pl.md) · [Which rows must a reader retain?](results/dual-read-retention.pl.md) |

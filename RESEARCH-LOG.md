@@ -6,6 +6,10 @@
 |---|---|
 | [December 2026](journal/2026-12.md) | Initial metaprompts, H1–H10 handoffs, R1–R3 representations, syntax studies, S22–S28 input gates and the joint matrix for search, syntax and task complexity |
 
+## Learning which configuration to try next
+
+The [iteration graph](results/iteration-graph.pl.md) connects a first observable failure to a change in evidence, wording, output contract or execution cost. A retrospective selector reads S27 outcomes in five blocks per profile. It keeps both visit allowances of the same graph together and reveals the English control plus one candidate on each block. With seed 29 the last block updates the clarified candidate to Beta(4,2) on GPT-6 Luna and Beta(5,1) on GPT-5.6 Luna. The replay uses the original observations and starts no model sessions. [Replay command and code](experiments/iteration_replay.py) · [S27 source data](results/input-gates.json)
+
 ## One instruction across N dependent actions
 
 The proposed S29 trial turns the inspection into a sequence of evidence requests. The actor starts with one record ID and learns each next ID from signed source rows. A local director can rehearse four depths in two counterfactual pairs. The 64-episode pilot crosses two depths with four L0 renderings and direct or plan-first action. The case ending and the projected number of calls can be checked locally. A model comparison still needs an audited continuation transport. [Scenario, metrics and branches](experiments/inspection-episode.pl.md) · [Local rehearsal](experiments/inspection_episode.py) · [Session journal](journal/2026-12.md)
