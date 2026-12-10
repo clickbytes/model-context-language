@@ -10,6 +10,8 @@
 
 The hour-long S30–S40 series collected 3,376 first attempts across four local checkpoints. It moved from 15 starting forms per small profile through six live generations to two-source switches, joins between evidence threads and host-resolved citations. Each actor received its metaprompt once. The capture includes malformed actions, unfinished paths and failed transfers. [Results and measured decisions in Polish](results/organic-series.pl.md) · [Session chronology](journal/2026-12.md) · [Archive replay and native verification](experiments/organic-reproduction.md)
 
+In the Cedar case, Qwen3.5 read both terminal records and then cited the two starting IDs. Across that transfer cell, a perfect final answer could have recovered two more jobs. The follow-up design varies the choice of evidence edge and the timing of the citation independently. [Archived Cedar example](results/organic-series.pl.md#przebieg-cedar) · [Planned comparison](results/organic-series.pl.md#plan-kolejnej-generacji)
+
 ![Exact jobs out of 32 for full answers, named evidence pointers and positional pointers across development and fresh transfer.](docs/figures/organic-pointers.png)
 
 Each cell uses the same 32 paired jobs within its panel and counts an episode only when the full trajectory and joined answer match. The development panel uses one or three reads per thread, the transfer panel two or four with new source names. The figure uses the archived S38/S39 first attempts. Regenerate it with `uv run --no-project --with matplotlib==3.10.8 python experiments/plot_organic.py`. [Figure source](experiments/plot_organic.py) · [Full matrix](results/organic-series.json)

@@ -31,6 +31,8 @@ flowchart TD
     H --> T["Dwa wątki · sprawdź źródło, końcowe ID i sumę"]
     T --> P["Nazwane odwołania · porównaj z pełnym wynikiem i krotką"]
     P --> V["Świeże źródła i dłuższe ścieżki · sprawdź oba kierunki przełączenia"]
+    V --> D["S39 · Qwen3.5: 5/32 dokładnych ścieżek, 3/32 poprawnych wyników"]
+    D -.-> N["Plan 2 × 2 · wybór krawędzi × moment zapisu dowodu"]
 ```
 
 ![Wyniki czterech zamrożonych instrukcji na czterech modelach. Po prawej wynik Qwen3.5 zależnie od liczby wymaganych odczytów.](../docs/figures/organic-transfer.png)
@@ -83,7 +85,23 @@ Na tym samym rekordzie agent mógł wysłać `{"cite":{"source":"Bulletin","A":"
 
 Na Qwen3.5 koszt zmalał z 5090 do 1094,44 tokena na poprawny epizod. Host rozwiązał 24 odwołania, z których 16 zamknęło poprawny przebieg. Zmiana układu tych samych faktów na obiekt grupowany po źródle dała 14/32 i 6/16 par z nazwanymi odwołaniami. Krótsza krotka na obu większych profilach dała łącznie 0/128 w dwóch układach dowodów. Według ustalonego kryterium Qwen wybrał nazwane odwołania, a Gemma pełną odpowiedź. [S38–S40](../experiments/pointer-protocol.pl.md) · [Manifest S39](s39-finalists.json)
 
-Na nowych nazwach Atlas i Cedar oraz po 2 lub 4 odczytach na wątek Qwen3.5 miał 3/32 z nazwanymi odwołaniami i 0/32 z pełną odpowiedzią. Pozostałe trzy profile miały po 0/32 w obu komórkach. **Żaden profil nie zaliczył obu stron żadnego z 16 przełączeń.** Przykładowo, po odczytach N5, F7, Y2 i L0 model wskazał początkowe N5 i Y2 jako dokumenty końcowe. Jedna hipoteza dotyczy nazw A i B. Ten sam napis określa wątek na wejściu i miejsce na jego wynik na wyjściu. Przyczynę testuje S40 na świeżych światach. [Pierwsze próby Qwen3.5](s39-qwen35.jsonl)
+Na nowych nazwach Atlas i Cedar oraz po 2 lub 4 odczytach na wątek Qwen3.5 miał 3/32 z nazwanymi odwołaniami i 0/32 z pełną odpowiedzią. Koszt nazwanego zapisu wyniósł 6881,67 tokena na poprawny epizod. Host zdołał odczytać wartości i obliczyć sumę w 10 z 32 prób. Pozostałe trzy profile miały po 0/32 w obu formatach. **Żaden profil nie zaliczył obu stron żadnego z 16 przełączeń.** [Wyniki S39 z kosztami](organic-series.json)
+
+### Przebieg Cedar
+
+W S39 Qwen3.5 4B dostał w L0 polecenie użycia podpisanych wierszy Cedar. Dane początkowe wskazywały `N5` dla wątku A i `Y2` dla B. W archiwum próba ma ziarno 229, głębokość 2 i wariant liczników `swap=1`. Z odczytanych danych można odtworzyć pełne uzasadnienie wyniku.
+
+| Wątek | Kolejność odczytów modelu | Dane Cedar w pierwszym rekordzie | Dane Cedar w końcowym rekordzie |
+|---|---|---|---|
+| A | `N5 → F7` | `N5` wskazuje `F7` | `F7` podaje 0 błędów |
+| B | `Y2 → L0` | `Y2` wskazuje `L0` | `L0` podaje 1 błąd |
+
+| Ostatnia akcja | Wskazanie modelu lub klucza | Wynik po stronie hosta |
+|---|---|---|
+| Zarejestrowana odpowiedź | `{"cite":{"source":"Cedar","A":"N5","B":"Y2"}}` | `unbound`. Pod tymi ID były odnośniki do następnych rekordów. |
+| Odpowiedź wynikająca z dowodów | `{"cite":{"source":"Cedar","A":"F7","B":"L0"}}` | Oba liczniki zostały już odczytane. Host mógłby zwrócić sumę 1. |
+
+Cztery odczyty i końcowa akcja zużyły 490 tokenów wejścia i 47 wyjścia. W tym epizodzie host nie wykonał dodawania. W drugim wariancie liczników (`swap=0`) model przeszedł tę samą ścieżkę i prawidłowo wskazał `F7` oraz `L0`. Zmieniły się wtedy wartości dowodów. [Nieudana próba, wiersz 4](https://github.com/clickbytes/model-context-language/blob/126cdf3142b6ce922f0dce941ab02dfd3f8a64e5/results/s39-qwen35.jsonl#L4) · [Poprawna próba, wiersz 15](https://github.com/clickbytes/model-context-language/blob/126cdf3142b6ce922f0dce941ab02dfd3f8a64e5/results/s39-qwen35.jsonl#L15)
 
 ## Zakres wniosków
 
@@ -98,20 +116,24 @@ Zanim zmienimy składnię następny raz, można policzyć granicę tego, co sam 
 | Qwen3.5 4B | 14/32 | 5/32 | 3/32 |
 | Gemma 4 E2B | 0/32 | 0/32 | 0/32 |
 
-W dwóch brakujących przypadkach Qwen3.5 przeszedł dokładnie właściwą ścieżkę, po czym wskazał oba początkowe ID. W przykładzie z ziarnem 229 właściwe odwołania to Cedar/F7 i Cedar/L0. Przy utrzymaniu zapisanych odczytów idealna korekta odpowiedzi podniosłaby 3/32 najwyżej do **5/32**. Pozostałe 27 epizodów wymaga zmiany wcześniejszej decyzji. To obliczona granica dla tych śladów. Dodatkowe akcje lub inny tekst L0 mogą zmienić samą ścieżkę.
+Wśród pięciu dokładnych ścieżek Qwena trzy zakończyły się poprawnie. W dwóch pozostałych model wskazał oba początkowe ID, jak w przebiegu Cedar powyżej. Przy utrzymaniu zapisanych odczytów idealna korekta odpowiedzi podniosłaby 3/32 najwyżej do **5/32**. Pozostałe 27 epizodów wymaga zmiany wcześniejszej decyzji. Inne L0 lub dodatkowa akcja mogą zmienić samą ścieżkę.
 
 W S40 na świeżych światach wydłużyliśmy nazwy pól do `A_terminal_id` i `B_terminal_id` oraz niezależnie dodaliśmy dosłowne objaśnienie końcowego rekordu. Każda z czterech kombinacji dała po **0/16 na obu większych profilach**. U Qwena samo dodatkowe zdanie zmniejszyło liczbę odpowiedzi wskazujących oba początki z 10 do 5, ale inne błędy nadal uniemożliwiały poprawny wynik. [Próby Qwen3.5](s40-qwen35.jsonl) · [Próby Gemmy 4](s40-gemma4.jsonl)
 
-**Następna generacja powinna osobno zmieniać nawigację i zapis dowodu w chwili odczytu.** Jedna oś porówna jawne podanie następnego ID z akcją wskazującą źródło konkretnej krawędzi. Druga porówna odtwarzanie końcowych ID z pamięci z zapisaniem wybranego dowodu do wątku A lub B od razu przy obserwacji. Wszystkie źródła dostaną równoprawne odwołania, a decyzje o źródle i wątku podejmie model. Trzeba policzyć dodatkowe akcje hosta i sprawdzić, czy zmienił się pierwszy błędny odczyt. Na podzbiorze z prawidłową ścieżką można oddzielnie ocenić koszt samego wiązania.
+## Plan kolejnej generacji
+
+Wynik S39 wskazuje dwa miejsca, w których agent potrzebuje podjąć decyzję. W `N5` wybiera krawędź prowadzącą do `F7`. W `F7` może przypisać znaleziony dowód do wątku A. Proponujemy skrzyżować sposób wykonania pierwszej czynności z momentem wykonania drugiej. Poniższe cztery warunki czekają na pomiar.
 
 | Proponowana macierz następnej generacji | Końcowe ID podawane przy zakończeniu | Dowód zapisywany w chwili odczytu |
 |---|---|---|
-| Aktor podaje następne ID | Kontrola S39 z nazwanymi polami | Sam efekt wcześniejszego zapisania kotwicy |
-| Aktor wskazuje źródło krawędzi | Sam efekt przejścia po wskazanym źródle | Wspólny efekt obu zmian i ich interakcja |
+| Aktor podaje następne ID | Ponownie uruchomić kontrolę S39: po odczytach aktor podaje źródło i oba końcowe ID. | Przy tych samych akcjach odczytu aktor zapisuje dowód od razu w A lub B. |
+| Aktor wskazuje źródło krawędzi | Host przechodzi po odnośniku z wybranego wiersza. Aktor nadal podaje oba końcowe ID przy zakończeniu. | Host przechodzi po wskazanej krawędzi. Aktor zapisuje każdy znaleziony dowód do wybranego wątku. |
 
-Przykładowe zdarzenie dla wyżej wymienionego świata to `{"save":{"thread":"A","record":"F7","source":"Cedar"}}`. Host może zapisać tylko widoczny, już odczytany fakt. Inne źródło na tym samym rekordzie również da się wskazać i ocenić jako błąd. W tej propozycji akcja zapisu zużywa turę. Dla dwóch czteroodczytowych wątków budżet musi pomieścić osiem odczytów, dwa zapisy i zakończenie, czyli co najmniej 11 tur. Każda komórka powinna dostać ten sam budżet i własną nową kontrolę. Tych czterech warunków nie uruchamialiśmy w tej godzinie.
+Przykładowy zapis to `{"save":{"thread":"A","record":"F7","source":"Cedar"}}`. Host przyjmuje wyłącznie już odczytany fakt. Aktor może wskazać także konkurencyjne źródło. Przy zakończeniu host rozwiązuje zapisane odwołania A i B i dodaje wartości. Każdy warunek dostanie te same nowe światy, jedno L0 na epizod i wspólny limit **8 odczytów i 11 tur**. Przy czterech odczytach na wątek mieszczą się w nim dwa zapisy i zakończenie.
 
-### Liczebność i transport
+**Główna miara** to liczba par, w których oba przebiegi i oba wyniki są dokładne po zmianie zaufanego źródła w L0 przy tych samych danych świata. Dla każdej komórki wskażemy pierwszy błędny odczyt, dopuszczając każdy poprawny przeplot wątków. Podamy liczbę dokładnych epizodów i koszt jednego sukcesu, dzieląc wszystkie tokeny wejścia i wyjścia przez tę liczbę. Przy zerze sukcesów koszt jednostkowy pozostaje nieokreślony. Osobno policzymy przejścia po krawędzi, zapisy i rozwiązania odwołań przez host. Wśród dokładnych ścieżek porównamy poprawność końcowych odwołań.
+
+## Liczebność i transport
 
 Wykonano wszystkie **3376 zaplanowanych pierwszych prób**, łącznie 11 832 tury, 1 097 400 nowych tokenów wejścia i 115 841 tokenów wyjścia. Każdy epizod zawiera jedno otwarcie. Poniższe liczby uwzględniają także próby zakończone przekroczeniem limitu lub odrzuconą akcją.
 

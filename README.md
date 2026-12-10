@@ -161,11 +161,21 @@ The live selector tried six generations per small-model profile. Each generation
 
 On Qwen3.5, numbered steps improved the English control from 10/32 to 22/32. Changing the opening from JSON to two lines preserved 22/32 and lowered the complete token cost per correct job from 663 to 655. On Gemma 4 the original English control led with 4/32. At a single read Qwen3.5 saw the terminal count and still followed a different source's link in all eight numbered-step cases. That observation led to an experiment where changing just the source in L0 had to switch the same record from “stop” to “continue.” Neither larger checkpoint passed both sides of any of the 16 switches with the frozen revisions. [Transfer and stopping evidence](results/organic-series.pl.md)
 
-The next task joined two evidence threads. Even after reading the correct terminal IDs, readers sometimes combined counts from different sources. The resulting design lets a model return an explicit reference such as `{"cite":{"source":"Bulletin","A":"Q6","B":"M5"}}`. The host resolves only previously read facts under that source and adds their values. A three-slot JSON array can call the same operation. Comparing these spellings separately from the evidence layout measures when a compact notation pays for itself. [Pointer protocol and held-out transfer](experiments/pointer-protocol.pl.md) · [First-attempt results](results/organic-series.pl.md)
+### What should an agent return after following two threads?
 
-With the same evidence rows, Qwen3.5 completed 4/32 jobs when asked for IDs, counts and a sum, 16/32 with named references and 0/32 with the three-slot array. On fresh, longer threads with renamed sources, named references completed 3/32 and passed both sides of 0/16 source switches. The agent sometimes cited the starting IDs after it had already read the terminal records. This is the next distinction the language has to express. [Development and transfer figure](docs/figures/organic-pointers.png) · [Research journal](journal/2026-12.md)
+In one S38 inspection, the Bulletin row at the end of thread A reported two failures at record `A5`. Thread B ended at `P0` with zero. The same evidence supports all three answers below. The full answer asks the model to add the counts. With either reference format, the host looks up the two cited records under the named source and adds their observed counts.
 
-Depth explains where the apparent gain concentrated. **Fifteen of the 16 development successes came from single-read threads, where the starting ID was also the correct terminal citation.** Only one of 16 three-read cases passed. In transfer, only 5/32 Qwen3.5 traces contained exactly the required reads. Perfect final citations could have recovered just two more jobs on those traces. Spelling out the terminal-ID fields on fresh cases gave 0/16 under every wording on both larger profiles. The next comparison needs to change how the agent chooses a source edge and when it records a terminal reference. [Trajectory analysis and next comparison](results/organic-series.pl.md#zakres-wniosków)
+| Answer format | Correct final action for this inspection | Exact episodes on Qwen3.5 4B across the same 32 jobs |
+|---|---|---:|
+| Full answer | `{"finish":{"A":["A5",2],"B":["P0",0],"total":2}}` | 4/32 |
+| Named references | `{"cite":{"source":"Bulletin","A":"A5","B":"P0"}}` | 16/32 |
+| Three-slot array | `["Bulletin","A5","P0"]` | 0/32 |
+
+![Qwen3.5 4B completed 15 of 16 single-read development jobs with named references and one of 16 three-read jobs. The transfer panel shows both frozen formats on four models.](docs/figures/organic-pointers.png)
+
+**Fifteen of the 16 successes with named references came from single-read threads.** In those jobs, copying the starting ID also gave the correct terminal ID. At three reads per thread, only 1/16 passed. Across all 32 jobs, named references used 1,094 tokens per correct episode, including failed attempts, versus 5,090 for the full answer. [S38 comparison and costs](results/organic-series.pl.md#obiekt-krotka-i-pełna-odpowiedź)
+
+In S39, the sources had new names and each thread required two or four reads. Named references achieved 3/32, with **0/16** pairs correct under both choices of trusted source. In one failed episode Qwen3.5 read the Cedar paths `N5 → F7` and `Y2 → L0`, then cited `N5` and `Y2`. Only 5/32 episodes had exactly the required reads. Fixing every final citation on those traces could recover at most two more jobs. The proposed experiment varies **how the agent chooses the next edge** and **when it saves a terminal record to a thread**. [Cedar trace](results/organic-series.pl.md#przebieg-cedar) · [Proposed two-by-two comparison](results/organic-series.pl.md#plan-kolejnej-generacji)
 
 | To follow a design question | Experiments and evidence |
 |---|---|
