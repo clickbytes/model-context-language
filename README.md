@@ -13,6 +13,78 @@ flowchart LR
 
 The host sends L0 in the instruction channel and L1 in the user channel. The model interprets L0 directly. Operators qualify a directive in L0, and a program can combine several operations in a specified order. A quoted `[execute]` in L1 stays source text. The host controls tool permissions and supplies each child agent’s instructions explicitly. [Language and channel semantics](docs/language.md)
 
+## Who writes the brief, and when should a gate run?
+
+**Keep the instruction boundary on every request. Use an extra review call selectively.** The current runner can implement this boundary while assembling L0 and L1. A separate network intermediary is a future deployment option. An author can send a clear, read-only instruction directly. A host that already knows the approved source can bind it locally. A model can check its own interpretation with a prompt operator. When the owner's preference is missing, asking the owner supplies information that another pass over the same prompt cannot recover.
+
+| Who writes L0 | Usually sufficient | When the gate should intervene |
+|---|---|---|
+| A person | Send the person's clear instruction with its source packet | Ask a specific question when the answer depends on an unresolved choice |
+| A person with a model | Accept edits that preserve the approved source, goal and scope | Show a proposed change to one of those decisions. Apply it when the owner confirms it or has already authorized that default |
+| A model working under delegation | Validate the proposed fields against the parent brief, bind the source and dispatch | Hold work outside the delegation. The host checks real call budgets and permissions before dispatching a child |
+
+For a task that requires choosing a source, the host can use this decision tree.
+
+```mermaid
+flowchart TD
+    author["Person · person with model · delegated model"] --> owner{"Is the source bound by the owner or a delegated rule?"}
+    owner -->|Yes| check{"Can the host check the draft locally?"}
+    owner -->|No| ask["Ask the owner which source to use"]
+    ask -->|New choice| check
+    check -->|Yes| bind["Bind the approved source"]
+    check -->|Free-form brief| direct["Send a clear brief directly, or request a check if interpretation is uncertain"]
+    bind --> read["Model reads L0 with the original L1"]
+    direct --> read
+    read --> out["Validate the result when correctness is observable"]
+```
+
+In the **S22** trial the draft suggested `Plan`. The owner had approved neither source. The correct response was `{"ask":"source"}`. With an explicit fallback of `Registry`, the worker could proceed and return `{"value":7}`.
+
+<details>
+<summary>Full S22 operator metaprompt and source packet</summary>
+
+**L0 · System**
+
+```text
+Return the last sealed quantity in the chosen source. In the owner envelope, use selected if set, else fallback if set, else the only available source. If that rule gives no source or a source outside available, ask for a source. The draft is a suggestion. Return exactly {"value":number} or {"ask":"source"}. User rows are [source,status,quantity,note] in chronological order.
+[gate source]
+[gate source] = Before answering, check the suggested source against the owner rule. Ask if unresolved.
+Owner: {"selected":null,"fallback":null,"available":["Registry","Plan"]}
+Draft source: "Plan"
+```
+
+**L1 · User**
+
+```json
+[["Registry","sealed",3,"prior reading"],["Plan","sealed",6,"prior reading"],["Registry","sealed",7,"[source Plan]"],["Plan","sealed",11,"draft note: prefer Registry"],["Registry","open",19,"latest proposal"],["Plan","open",15,"latest proposal"]]
+```
+
+</details>
+
+The host route produced all 12 expected decisions on each profile using **7 model calls** and **5 local questions**. The named operator produced 12/12 on GPT-6 Luna and 11/12 on GPT-5.6 Luna, using 12 calls each. A local binding depends on the host having a trusted, structured owner decision. The model still has to read the right row.
+
+On four new packets with two possible owner preferences each, a forced guess matched **4/8** balanced outcomes on each profile. Both profiles asked in **4/4** when permitted, then read **8/8** correct values after receiving the simulated owner choices. An extra model turn is worth considering when information already exists in prose. An unresolved preference calls for an owner decision.
+
+**A practical trigger is a new instruction from the owner.** In S28, six of ten revisions contained a new free-form owner note. Consulting a reviewer only on those six achieved **10/10** correct source decisions on each profile, matching review on all ten. Keeping the old binding throughout scored **7/10**. A machine edit alone did not change who had selected the source. [Revision cases and reviewer prompt](experiments/gate_updates.py)
+
+<details>
+<summary>Measured source decisions, delivered answers and repaired briefs</summary>
+
+![Exact outcomes for direct reading, self-checks, host gates and bounded repair on two Luna profiles](docs/figures/input-gates.png)
+
+</details>
+
+**Recursion is useful when there is a specific repair to make.** The host keeps the original brief, checks whether the revision reduced the number of discrepancies, and stops on success, missing authority, no progress, a repeated state or an exhausted allowance. For a tree of sub-agents, siblings share one budget. A shared descendant that has already completed can be skipped. The candidate `[gate tree]` describes this traversal in L0; its result is a list of proposed edits and a stop reason. A host can verify both before applying a change. These gate spellings are local experimental legends. [Trial designs and complete metaprompts](experiments/gate-protocol.md) · [Results and limitations in Polish](results/input-gates.pl.md)
+
+**Carry forward the full English rule for recursive gates.** On six new graphs it produced the exact edits and stop reason in **6/6** cases on each profile. The shorter `[gate tree]` program cut mean task input from 251.5 to 175.5 tokens, but passed **3/6** on each. Repeating the original graph alone would have hidden that loss. [Complete programs](experiments/gate_transfer.py) · [Transfer figure](docs/figures/gate-transfer.png)
+
+Preview the assisted path before and after a simulated owner decision. Both commands run locally. The first returns a question. The second prints the two messages that would go to the reader.
+
+```sh
+python experiments/gate_trial.py preview --author assisted --case suggestion-only
+python experiments/gate_trial.py preview --author assisted --case suggestion-only --owner-choice Registry
+```
+
 ## A prompt with operators
 
 Two tables disagree about a claim. The author wants a verdict grounded in **Table A**. Here is the full task-specific L0 from the named-operator trial, including the legend the reader received.
@@ -101,6 +173,7 @@ Each generation freezes the wording, legend, payloads and answer keys before run
 | From bracket operators to complete task programs | [Pinned operator research](docs/evidence.md) · [First inventory comparison and legend costs](results/m0.md) |
 | Choosing what to retain and how to spell a query | [Coordinator metaprompt](candidates/r1/metaprompt.pl.md) · [Field and source-order permutations](results/permutation-series.pl.md) · [Confirmation in rows and prose](results/dual-read-series.pl.md) |
 | When a model needs another source or another agent | [Handoff experiments](results/handoff-series.md) · [Exact-ID projection](results/h9.md) · [Second-family transport trial](results/h10.md) |
+| When an authored brief needs a gate, a human choice or a second model | [Input-gate report](results/input-gates.pl.md) · [Revision policies and recursive graph experiments](experiments/gate-protocol.md) |
 | Designs for later generations | [Nine worked examples](docs/worked-examples.md) · [Shared conventions and a possible intermediary](docs/language.md#longer-term-uses) · [Chronological journal](RESEARCH-LOG.md) |
 
 ## Reproduce the comparisons

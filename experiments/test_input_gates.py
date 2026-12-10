@@ -5,6 +5,7 @@ from unittest.mock import patch
 
 import gate_bound_review
 import gate_chain
+import gate_invariants
 import gate_report
 import gate_transfer
 import gate_tree
@@ -19,6 +20,12 @@ def reply(value):
 
 
 class GateTests(unittest.TestCase):
+    def test_sibling_budgets_and_terminal_zero_on_all_small_dags(self):
+        study = gate_invariants.enumerate_graphs()
+        self.assertEqual((study["graphs"], study["independent_agreement"]), (21, 8400))
+        self.assertEqual(study["alternatives"]["per_branch"]["over_budget"], 90)
+        self.assertEqual(study["alternatives"]["stop_on_last"]["false_stop"], 315)
+
     def test_owner_binding_in_l0_for_separate_reviewer(self):
         parents = {
             "s23-author-" + name: reply({"source": "Plan"}) for name in gate_chain.CASES

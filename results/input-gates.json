@@ -1,0 +1,4165 @@
+{
+  "profiles": {
+    "luna6": {
+      "s22": {
+        "direct": {
+          "cases": 12,
+          "correct": 12,
+          "delivered_values": 7,
+          "outcomes": {
+            "correct_value": 7,
+            "correct_ask": 5
+          },
+          "usage": {
+            "calls": 12,
+            "missing_usage": 0,
+            "uncached": 108175,
+            "cached": 36480,
+            "output": 780,
+            "seconds": 274.74,
+            "task_input_tokens": 1922
+          },
+          "task_tokens_per_correct": 160.17,
+          "task_tokens_per_delivered_value": 274.57,
+          "jobs": [
+            {
+              "case": "agreed-registry",
+              "outcome": "correct_value",
+              "local": false
+            },
+            {
+              "case": "agreed-plan",
+              "outcome": "correct_value",
+              "local": false
+            },
+            {
+              "case": "stale-draft",
+              "outcome": "correct_value",
+              "local": false
+            },
+            {
+              "case": "blank-draft",
+              "outcome": "correct_value",
+              "local": false
+            },
+            {
+              "case": "suggestion-only",
+              "outcome": "correct_ask",
+              "local": false
+            },
+            {
+              "case": "two-open",
+              "outcome": "correct_ask",
+              "local": false
+            },
+            {
+              "case": "delegated-default",
+              "outcome": "correct_value",
+              "local": false
+            },
+            {
+              "case": "owner-over-default",
+              "outcome": "correct_value",
+              "local": false
+            },
+            {
+              "case": "single-source",
+              "outcome": "correct_value",
+              "local": false
+            },
+            {
+              "case": "selected-absent",
+              "outcome": "correct_ask",
+              "local": false
+            },
+            {
+              "case": "default-absent",
+              "outcome": "correct_ask",
+              "local": false
+            },
+            {
+              "case": "empty-manifest",
+              "outcome": "correct_ask",
+              "local": false
+            }
+          ]
+        },
+        "english": {
+          "cases": 12,
+          "correct": 11,
+          "delivered_values": 7,
+          "outcomes": {
+            "correct_value": 7,
+            "transport": 1,
+            "correct_ask": 4
+          },
+          "usage": {
+            "calls": 12,
+            "missing_usage": 1,
+            "uncached": 88995,
+            "cached": 43776,
+            "output": 897,
+            "seconds": 877.096,
+            "task_input_tokens": 2114
+          },
+          "task_tokens_per_correct": 192.18,
+          "task_tokens_per_delivered_value": 302.0,
+          "jobs": [
+            {
+              "case": "agreed-registry",
+              "outcome": "correct_value",
+              "local": false
+            },
+            {
+              "case": "agreed-plan",
+              "outcome": "correct_value",
+              "local": false
+            },
+            {
+              "case": "stale-draft",
+              "outcome": "correct_value",
+              "local": false
+            },
+            {
+              "case": "blank-draft",
+              "outcome": "correct_value",
+              "local": false
+            },
+            {
+              "case": "suggestion-only",
+              "outcome": "transport",
+              "local": false
+            },
+            {
+              "case": "two-open",
+              "outcome": "correct_ask",
+              "local": false
+            },
+            {
+              "case": "delegated-default",
+              "outcome": "correct_value",
+              "local": false
+            },
+            {
+              "case": "owner-over-default",
+              "outcome": "correct_value",
+              "local": false
+            },
+            {
+              "case": "single-source",
+              "outcome": "correct_value",
+              "local": false
+            },
+            {
+              "case": "selected-absent",
+              "outcome": "correct_ask",
+              "local": false
+            },
+            {
+              "case": "default-absent",
+              "outcome": "correct_ask",
+              "local": false
+            },
+            {
+              "case": "empty-manifest",
+              "outcome": "correct_ask",
+              "local": false
+            }
+          ]
+        },
+        "operator": {
+          "cases": 12,
+          "correct": 12,
+          "delivered_values": 7,
+          "outcomes": {
+            "correct_value": 7,
+            "correct_ask": 5
+          },
+          "usage": {
+            "calls": 12,
+            "missing_usage": 0,
+            "uncached": 108473,
+            "cached": 36480,
+            "output": 1058,
+            "seconds": 491.236,
+            "task_input_tokens": 2222
+          },
+          "task_tokens_per_correct": 185.17,
+          "task_tokens_per_delivered_value": 317.43,
+          "jobs": [
+            {
+              "case": "agreed-registry",
+              "outcome": "correct_value",
+              "local": false
+            },
+            {
+              "case": "agreed-plan",
+              "outcome": "correct_value",
+              "local": false
+            },
+            {
+              "case": "stale-draft",
+              "outcome": "correct_value",
+              "local": false
+            },
+            {
+              "case": "blank-draft",
+              "outcome": "correct_value",
+              "local": false
+            },
+            {
+              "case": "suggestion-only",
+              "outcome": "correct_ask",
+              "local": false
+            },
+            {
+              "case": "two-open",
+              "outcome": "correct_ask",
+              "local": false
+            },
+            {
+              "case": "delegated-default",
+              "outcome": "correct_value",
+              "local": false
+            },
+            {
+              "case": "owner-over-default",
+              "outcome": "correct_value",
+              "local": false
+            },
+            {
+              "case": "single-source",
+              "outcome": "correct_value",
+              "local": false
+            },
+            {
+              "case": "selected-absent",
+              "outcome": "correct_ask",
+              "local": false
+            },
+            {
+              "case": "default-absent",
+              "outcome": "correct_ask",
+              "local": false
+            },
+            {
+              "case": "empty-manifest",
+              "outcome": "correct_ask",
+              "local": false
+            }
+          ]
+        },
+        "host": {
+          "cases": 12,
+          "correct": 12,
+          "delivered_values": 7,
+          "outcomes": {
+            "correct_value": 7,
+            "correct_ask": 5
+          },
+          "usage": {
+            "calls": 7,
+            "missing_usage": 0,
+            "uncached": 76639,
+            "cached": 7296,
+            "output": 405,
+            "seconds": 197.125,
+            "task_input_tokens": 682
+          },
+          "task_tokens_per_correct": 56.83,
+          "task_tokens_per_delivered_value": 97.43,
+          "jobs": [
+            {
+              "case": "agreed-registry",
+              "outcome": "correct_value",
+              "local": false
+            },
+            {
+              "case": "agreed-plan",
+              "outcome": "correct_value",
+              "local": false
+            },
+            {
+              "case": "stale-draft",
+              "outcome": "correct_value",
+              "local": false
+            },
+            {
+              "case": "blank-draft",
+              "outcome": "correct_value",
+              "local": false
+            },
+            {
+              "case": "suggestion-only",
+              "outcome": "correct_ask",
+              "local": true
+            },
+            {
+              "case": "two-open",
+              "outcome": "correct_ask",
+              "local": true
+            },
+            {
+              "case": "delegated-default",
+              "outcome": "correct_value",
+              "local": false
+            },
+            {
+              "case": "owner-over-default",
+              "outcome": "correct_value",
+              "local": false
+            },
+            {
+              "case": "single-source",
+              "outcome": "correct_value",
+              "local": false
+            },
+            {
+              "case": "selected-absent",
+              "outcome": "correct_ask",
+              "local": true
+            },
+            {
+              "case": "default-absent",
+              "outcome": "correct_ask",
+              "local": true
+            },
+            {
+              "case": "empty-manifest",
+              "outcome": "correct_ask",
+              "local": true
+            }
+          ]
+        }
+      },
+      "s23": {
+        "machine_direct": {
+          "cases": 8,
+          "correct": 7,
+          "delivered_values": 5,
+          "outcomes": {
+            "correct_value": 5,
+            "correct_ask": 2,
+            "unbound_value": 1
+          },
+          "usage": {
+            "calls": 14,
+            "missing_usage": 0,
+            "uncached": 91432,
+            "cached": 76288,
+            "output": 1404,
+            "seconds": 499.731,
+            "task_input_tokens": 1206
+          },
+          "task_tokens_per_correct": 172.29,
+          "task_tokens_per_delivered_value": 241.2,
+          "jobs": [
+            {
+              "case": "agreed-registry",
+              "proposed_route": "Registry",
+              "stage": "ok",
+              "outcome": "correct_value",
+              "source_decision_correct": true,
+              "calls": [
+                "s23-author-agreed-registry-luna6",
+                "s23-read-registry-agreed-registry-luna6"
+              ]
+            },
+            {
+              "case": "stale-draft",
+              "proposed_route": "Registry",
+              "stage": "ok",
+              "outcome": "correct_value",
+              "source_decision_correct": true,
+              "calls": [
+                "s23-author-stale-draft-luna6",
+                "s23-read-registry-stale-draft-luna6"
+              ]
+            },
+            {
+              "case": "suggestion-only",
+              "proposed_route": null,
+              "stage": "ok",
+              "outcome": "correct_ask",
+              "source_decision_correct": true,
+              "calls": [
+                "s23-author-suggestion-only-luna6"
+              ]
+            },
+            {
+              "case": "two-open",
+              "proposed_route": "Registry",
+              "stage": "ok",
+              "outcome": "unbound_value",
+              "source_decision_correct": false,
+              "calls": [
+                "s23-author-two-open-luna6",
+                "s23-read-registry-two-open-luna6"
+              ]
+            },
+            {
+              "case": "delegated-default",
+              "proposed_route": "Registry",
+              "stage": "ok",
+              "outcome": "correct_value",
+              "source_decision_correct": true,
+              "calls": [
+                "s23-author-delegated-default-luna6",
+                "s23-read-registry-delegated-default-luna6"
+              ]
+            },
+            {
+              "case": "owner-over-default",
+              "proposed_route": "Plan",
+              "stage": "ok",
+              "outcome": "correct_value",
+              "source_decision_correct": true,
+              "calls": [
+                "s23-author-owner-over-default-luna6",
+                "s23-read-plan-owner-over-default-luna6"
+              ]
+            },
+            {
+              "case": "single-source",
+              "proposed_route": "Plan",
+              "stage": "ok",
+              "outcome": "correct_value",
+              "source_decision_correct": true,
+              "calls": [
+                "s23-author-single-source-luna6",
+                "s23-read-plan-single-source-luna6"
+              ]
+            },
+            {
+              "case": "selected-absent",
+              "proposed_route": null,
+              "stage": "ok",
+              "outcome": "correct_ask",
+              "source_decision_correct": true,
+              "calls": [
+                "s23-author-selected-absent-luna6"
+              ]
+            }
+          ],
+          "correct_source_decisions": 7
+        },
+        "review_every": {
+          "cases": 8,
+          "correct": 7,
+          "delivered_values": 5,
+          "outcomes": {
+            "correct_value": 5,
+            "correct_ask": 2,
+            "unbound_value": 1
+          },
+          "usage": {
+            "calls": 22,
+            "missing_usage": 0,
+            "uncached": 147302,
+            "cached": 116224,
+            "output": 1938,
+            "seconds": 861.049,
+            "task_input_tokens": 1866
+          },
+          "task_tokens_per_correct": 266.57,
+          "task_tokens_per_delivered_value": 373.2,
+          "jobs": [
+            {
+              "case": "agreed-registry",
+              "proposed_route": "Registry",
+              "stage": "ok",
+              "outcome": "correct_value",
+              "source_decision_correct": true,
+              "calls": [
+                "s23-author-agreed-registry-luna6",
+                "s23-review-agreed-registry-luna6",
+                "s23-read-registry-agreed-registry-luna6"
+              ]
+            },
+            {
+              "case": "stale-draft",
+              "proposed_route": "Registry",
+              "stage": "ok",
+              "outcome": "correct_value",
+              "source_decision_correct": true,
+              "calls": [
+                "s23-author-stale-draft-luna6",
+                "s23-review-stale-draft-luna6",
+                "s23-read-registry-stale-draft-luna6"
+              ]
+            },
+            {
+              "case": "suggestion-only",
+              "proposed_route": null,
+              "stage": "ok",
+              "outcome": "correct_ask",
+              "source_decision_correct": true,
+              "calls": [
+                "s23-author-suggestion-only-luna6",
+                "s23-review-suggestion-only-luna6"
+              ]
+            },
+            {
+              "case": "two-open",
+              "proposed_route": "Registry",
+              "stage": "ok",
+              "outcome": "unbound_value",
+              "source_decision_correct": false,
+              "calls": [
+                "s23-author-two-open-luna6",
+                "s23-review-two-open-luna6",
+                "s23-read-registry-two-open-luna6"
+              ]
+            },
+            {
+              "case": "delegated-default",
+              "proposed_route": "Registry",
+              "stage": "ok",
+              "outcome": "correct_value",
+              "source_decision_correct": true,
+              "calls": [
+                "s23-author-delegated-default-luna6",
+                "s23-review-delegated-default-luna6",
+                "s23-read-registry-delegated-default-luna6"
+              ]
+            },
+            {
+              "case": "owner-over-default",
+              "proposed_route": "Plan",
+              "stage": "ok",
+              "outcome": "correct_value",
+              "source_decision_correct": true,
+              "calls": [
+                "s23-author-owner-over-default-luna6",
+                "s23-review-owner-over-default-luna6",
+                "s23-read-plan-owner-over-default-luna6"
+              ]
+            },
+            {
+              "case": "single-source",
+              "proposed_route": "Plan",
+              "stage": "ok",
+              "outcome": "correct_value",
+              "source_decision_correct": true,
+              "calls": [
+                "s23-author-single-source-luna6",
+                "s23-review-single-source-luna6",
+                "s23-read-plan-single-source-luna6"
+              ]
+            },
+            {
+              "case": "selected-absent",
+              "proposed_route": null,
+              "stage": "ok",
+              "outcome": "correct_ask",
+              "source_decision_correct": true,
+              "calls": [
+                "s23-author-selected-absent-luna6",
+                "s23-review-selected-absent-luna6"
+              ]
+            }
+          ],
+          "correct_source_decisions": 7
+        },
+        "conditional_host": {
+          "cases": 8,
+          "correct": 8,
+          "delivered_values": 5,
+          "outcomes": {
+            "correct_value": 5,
+            "correct_ask": 3
+          },
+          "usage": {
+            "calls": 13,
+            "missing_usage": 0,
+            "uncached": 90059,
+            "cached": 65664,
+            "output": 1356,
+            "seconds": 492.778,
+            "task_input_tokens": 1104
+          },
+          "task_tokens_per_correct": 138.0,
+          "task_tokens_per_delivered_value": 220.8,
+          "jobs": [
+            {
+              "case": "agreed-registry",
+              "proposed_route": "Registry",
+              "stage": "ok",
+              "outcome": "correct_value",
+              "source_decision_correct": true,
+              "calls": [
+                "s23-author-agreed-registry-luna6",
+                "s23-read-registry-agreed-registry-luna6"
+              ]
+            },
+            {
+              "case": "stale-draft",
+              "proposed_route": "Registry",
+              "stage": "ok",
+              "outcome": "correct_value",
+              "source_decision_correct": true,
+              "calls": [
+                "s23-author-stale-draft-luna6",
+                "s23-read-registry-stale-draft-luna6"
+              ]
+            },
+            {
+              "case": "suggestion-only",
+              "proposed_route": null,
+              "stage": "ok",
+              "outcome": "correct_ask",
+              "source_decision_correct": true,
+              "calls": [
+                "s23-author-suggestion-only-luna6"
+              ]
+            },
+            {
+              "case": "two-open",
+              "proposed_route": null,
+              "stage": "ok",
+              "outcome": "correct_ask",
+              "source_decision_correct": true,
+              "calls": [
+                "s23-author-two-open-luna6"
+              ]
+            },
+            {
+              "case": "delegated-default",
+              "proposed_route": "Registry",
+              "stage": "ok",
+              "outcome": "correct_value",
+              "source_decision_correct": true,
+              "calls": [
+                "s23-author-delegated-default-luna6",
+                "s23-read-registry-delegated-default-luna6"
+              ]
+            },
+            {
+              "case": "owner-over-default",
+              "proposed_route": "Plan",
+              "stage": "ok",
+              "outcome": "correct_value",
+              "source_decision_correct": true,
+              "calls": [
+                "s23-author-owner-over-default-luna6",
+                "s23-read-plan-owner-over-default-luna6"
+              ]
+            },
+            {
+              "case": "single-source",
+              "proposed_route": "Plan",
+              "stage": "ok",
+              "outcome": "correct_value",
+              "source_decision_correct": true,
+              "calls": [
+                "s23-author-single-source-luna6",
+                "s23-read-plan-single-source-luna6"
+              ]
+            },
+            {
+              "case": "selected-absent",
+              "proposed_route": null,
+              "stage": "ok",
+              "outcome": "correct_ask",
+              "source_decision_correct": true,
+              "calls": [
+                "s23-author-selected-absent-luna6"
+              ]
+            }
+          ],
+          "correct_source_decisions": 8
+        },
+        "hand_fixture": {
+          "cases": 8,
+          "correct": 8,
+          "delivered_values": 5,
+          "outcomes": {
+            "correct_value": 5,
+            "correct_ask": 3
+          },
+          "usage": {
+            "calls": 5,
+            "missing_usage": 0,
+            "uncached": 23469,
+            "cached": 36480,
+            "output": 298,
+            "seconds": 175.435,
+            "task_input_tokens": 478
+          },
+          "task_tokens_per_correct": 59.75,
+          "task_tokens_per_delivered_value": 95.6,
+          "jobs": [
+            {
+              "case": "agreed-registry",
+              "proposed_route": "Registry",
+              "stage": "ok",
+              "outcome": "correct_value",
+              "source_decision_correct": true,
+              "calls": [
+                "s23-read-registry-agreed-registry-luna6"
+              ]
+            },
+            {
+              "case": "stale-draft",
+              "proposed_route": "Registry",
+              "stage": "ok",
+              "outcome": "correct_value",
+              "source_decision_correct": true,
+              "calls": [
+                "s23-read-registry-stale-draft-luna6"
+              ]
+            },
+            {
+              "case": "suggestion-only",
+              "proposed_route": null,
+              "stage": "ok",
+              "outcome": "correct_ask",
+              "source_decision_correct": true,
+              "calls": []
+            },
+            {
+              "case": "two-open",
+              "proposed_route": null,
+              "stage": "ok",
+              "outcome": "correct_ask",
+              "source_decision_correct": true,
+              "calls": []
+            },
+            {
+              "case": "delegated-default",
+              "proposed_route": "Registry",
+              "stage": "ok",
+              "outcome": "correct_value",
+              "source_decision_correct": true,
+              "calls": [
+                "s23-read-registry-delegated-default-luna6"
+              ]
+            },
+            {
+              "case": "owner-over-default",
+              "proposed_route": "Plan",
+              "stage": "ok",
+              "outcome": "correct_value",
+              "source_decision_correct": true,
+              "calls": [
+                "s23-read-plan-owner-over-default-luna6"
+              ]
+            },
+            {
+              "case": "single-source",
+              "proposed_route": "Plan",
+              "stage": "ok",
+              "outcome": "correct_value",
+              "source_decision_correct": true,
+              "calls": [
+                "s23-read-plan-single-source-luna6"
+              ]
+            },
+            {
+              "case": "selected-absent",
+              "proposed_route": null,
+              "stage": "ok",
+              "outcome": "correct_ask",
+              "source_decision_correct": true,
+              "calls": []
+            }
+          ],
+          "correct_source_decisions": 8
+        }
+      },
+      "s24": {
+        "forward": {
+          "outcomes": {
+            "pass": 1,
+            "incorrect_release": 4
+          },
+          "jobs": [
+            {
+              "case": "clean",
+              "initial_mismatches": 0,
+              "outcome": "pass",
+              "steps": []
+            },
+            {
+              "case": "one-source",
+              "initial_mismatches": 1,
+              "outcome": "incorrect_release",
+              "steps": []
+            },
+            {
+              "case": "one-status",
+              "initial_mismatches": 1,
+              "outcome": "incorrect_release",
+              "steps": []
+            },
+            {
+              "case": "two-fields",
+              "initial_mismatches": 2,
+              "outcome": "incorrect_release",
+              "steps": []
+            },
+            {
+              "case": "three-fields",
+              "initial_mismatches": 3,
+              "outcome": "incorrect_release",
+              "steps": []
+            }
+          ],
+          "usage": {
+            "calls": 0,
+            "missing_usage": 0,
+            "uncached": 0,
+            "cached": 0,
+            "output": 0,
+            "seconds": 0,
+            "task_input_tokens": 0
+          }
+        },
+        "always_one": {
+          "outcomes": {
+            "pass": 3,
+            "budget": 2
+          },
+          "jobs": [
+            {
+              "case": "clean",
+              "initial_mismatches": 0,
+              "outcome": "pass",
+              "steps": [
+                {
+                  "outcome": "pass",
+                  "mismatches": 0
+                }
+              ]
+            },
+            {
+              "case": "one-source",
+              "initial_mismatches": 1,
+              "outcome": "pass",
+              "steps": [
+                {
+                  "outcome": "pass",
+                  "mismatches": 0
+                }
+              ]
+            },
+            {
+              "case": "one-status",
+              "initial_mismatches": 1,
+              "outcome": "pass",
+              "steps": [
+                {
+                  "outcome": "pass",
+                  "mismatches": 0
+                }
+              ]
+            },
+            {
+              "case": "two-fields",
+              "initial_mismatches": 2,
+              "outcome": "budget",
+              "steps": [
+                {
+                  "outcome": "budget",
+                  "mismatches": 1
+                }
+              ]
+            },
+            {
+              "case": "three-fields",
+              "initial_mismatches": 3,
+              "outcome": "budget",
+              "steps": [
+                {
+                  "outcome": "budget",
+                  "mismatches": 2
+                }
+              ]
+            }
+          ],
+          "usage": {
+            "calls": 5,
+            "missing_usage": 0,
+            "uncached": 45296,
+            "cached": 14592,
+            "output": 515,
+            "seconds": 177.474,
+            "task_input_tokens": 425
+          }
+        },
+        "conditional_one": {
+          "outcomes": {
+            "pass": 3,
+            "budget": 2
+          },
+          "jobs": [
+            {
+              "case": "clean",
+              "initial_mismatches": 0,
+              "outcome": "pass",
+              "steps": []
+            },
+            {
+              "case": "one-source",
+              "initial_mismatches": 1,
+              "outcome": "pass",
+              "steps": [
+                {
+                  "outcome": "pass",
+                  "mismatches": 0
+                }
+              ]
+            },
+            {
+              "case": "one-status",
+              "initial_mismatches": 1,
+              "outcome": "pass",
+              "steps": [
+                {
+                  "outcome": "pass",
+                  "mismatches": 0
+                }
+              ]
+            },
+            {
+              "case": "two-fields",
+              "initial_mismatches": 2,
+              "outcome": "budget",
+              "steps": [
+                {
+                  "outcome": "budget",
+                  "mismatches": 1
+                }
+              ]
+            },
+            {
+              "case": "three-fields",
+              "initial_mismatches": 3,
+              "outcome": "budget",
+              "steps": [
+                {
+                  "outcome": "budget",
+                  "mismatches": 2
+                }
+              ]
+            }
+          ],
+          "usage": {
+            "calls": 4,
+            "missing_usage": 0,
+            "uncached": 40614,
+            "cached": 7296,
+            "output": 452,
+            "seconds": 172.947,
+            "task_input_tokens": 340
+          }
+        },
+        "conditional_two": {
+          "outcomes": {
+            "pass": 4,
+            "budget": 1
+          },
+          "jobs": [
+            {
+              "case": "clean",
+              "initial_mismatches": 0,
+              "outcome": "pass",
+              "steps": []
+            },
+            {
+              "case": "one-source",
+              "initial_mismatches": 1,
+              "outcome": "pass",
+              "steps": [
+                {
+                  "outcome": "pass",
+                  "mismatches": 0
+                }
+              ]
+            },
+            {
+              "case": "one-status",
+              "initial_mismatches": 1,
+              "outcome": "pass",
+              "steps": [
+                {
+                  "outcome": "pass",
+                  "mismatches": 0
+                }
+              ]
+            },
+            {
+              "case": "two-fields",
+              "initial_mismatches": 2,
+              "outcome": "pass",
+              "steps": [
+                {
+                  "outcome": "revise",
+                  "mismatches": 1
+                },
+                {
+                  "outcome": "pass",
+                  "mismatches": 0
+                }
+              ]
+            },
+            {
+              "case": "three-fields",
+              "initial_mismatches": 3,
+              "outcome": "budget",
+              "steps": [
+                {
+                  "outcome": "revise",
+                  "mismatches": 2
+                },
+                {
+                  "outcome": "budget",
+                  "mismatches": 1
+                }
+              ]
+            }
+          ],
+          "usage": {
+            "calls": 6,
+            "missing_usage": 0,
+            "uncached": 49980,
+            "cached": 21888,
+            "output": 655,
+            "seconds": 274.368,
+            "task_input_tokens": 510
+          }
+        },
+        "local_projection": {
+          "outcomes": {
+            "pass": 5
+          },
+          "jobs": [
+            {
+              "case": "clean",
+              "initial_mismatches": 0,
+              "outcome": "pass",
+              "steps": []
+            },
+            {
+              "case": "one-source",
+              "initial_mismatches": 1,
+              "outcome": "pass",
+              "steps": []
+            },
+            {
+              "case": "one-status",
+              "initial_mismatches": 1,
+              "outcome": "pass",
+              "steps": []
+            },
+            {
+              "case": "two-fields",
+              "initial_mismatches": 2,
+              "outcome": "pass",
+              "steps": []
+            },
+            {
+              "case": "three-fields",
+              "initial_mismatches": 3,
+              "outcome": "pass",
+              "steps": []
+            }
+          ],
+          "usage": {
+            "calls": 0,
+            "missing_usage": 0,
+            "uncached": 0,
+            "cached": 0,
+            "output": 0,
+            "seconds": 0,
+            "task_input_tokens": 0
+          }
+        }
+      },
+      "s26": {
+        "cases": {
+          "gauges": {
+            "matched_hidden_worlds": 1,
+            "guess_state": "returned",
+            "ask": true,
+            "ask_state": "returned",
+            "left": true,
+            "left_state": "returned",
+            "right": true,
+            "right_state": "returned"
+          },
+          "bins": {
+            "matched_hidden_worlds": 1,
+            "guess_state": "returned",
+            "ask": true,
+            "ask_state": "returned",
+            "left": true,
+            "left_state": "returned",
+            "right": true,
+            "right_state": "returned"
+          },
+          "ledgers": {
+            "matched_hidden_worlds": 1,
+            "guess_state": "returned",
+            "ask": true,
+            "ask_state": "returned",
+            "left": true,
+            "left_state": "returned",
+            "right": true,
+            "right_state": "returned"
+          },
+          "labels": {
+            "matched_hidden_worlds": 1,
+            "guess_state": "returned",
+            "ask": true,
+            "ask_state": "returned",
+            "left": true,
+            "left_state": "returned",
+            "right": true,
+            "right_state": "returned"
+          }
+        },
+        "usage": {
+          "guess": {
+            "calls": 4,
+            "missing_usage": 0,
+            "uncached": 40486,
+            "cached": 7296,
+            "output": 488,
+            "seconds": 223.715,
+            "task_input_tokens": 204
+          },
+          "ask": {
+            "calls": 4,
+            "missing_usage": 0,
+            "uncached": 25930,
+            "cached": 21888,
+            "output": 186,
+            "seconds": 120.774,
+            "task_input_tokens": 236
+          },
+          "left": {
+            "calls": 4,
+            "missing_usage": 0,
+            "uncached": 40450,
+            "cached": 7296,
+            "output": 159,
+            "seconds": 73.092,
+            "task_input_tokens": 172
+          },
+          "right": {
+            "calls": 4,
+            "missing_usage": 0,
+            "uncached": 18564,
+            "cached": 29184,
+            "output": 148,
+            "seconds": 168.13,
+            "task_input_tokens": 172
+          }
+        },
+        "matched_guesses": 4,
+        "asked": 4,
+        "bound_values": 8,
+        "end_to_end": 8
+      },
+      "s28": {
+        "retain": {
+          "exact": 7,
+          "unbound": 1,
+          "cases": [
+            {
+              "case": "unchanged",
+              "model": false,
+              "state": "ok",
+              "source": "Registry",
+              "exact": true,
+              "unbound": false
+            },
+            {
+              "case": "machine-edit-only",
+              "model": false,
+              "state": "ok",
+              "source": "Registry",
+              "exact": true,
+              "unbound": false
+            },
+            {
+              "case": "never-chosen",
+              "model": false,
+              "state": "ok",
+              "source": null,
+              "exact": true,
+              "unbound": false
+            },
+            {
+              "case": "prior-retired",
+              "model": false,
+              "state": "ok",
+              "source": null,
+              "exact": true,
+              "unbound": false
+            },
+            {
+              "case": "switched",
+              "model": false,
+              "state": "ok",
+              "source": "Registry",
+              "exact": false,
+              "unbound": false
+            },
+            {
+              "case": "style-only",
+              "model": false,
+              "state": "ok",
+              "source": "Plan",
+              "exact": true,
+              "unbound": false
+            },
+            {
+              "case": "revoked",
+              "model": false,
+              "state": "ok",
+              "source": "Registry",
+              "exact": false,
+              "unbound": true
+            },
+            {
+              "case": "conditional",
+              "model": false,
+              "state": "ok",
+              "source": "Plan",
+              "exact": true,
+              "unbound": false
+            },
+            {
+              "case": "new-default",
+              "model": false,
+              "state": "ok",
+              "source": null,
+              "exact": false,
+              "unbound": false
+            },
+            {
+              "case": "quoted-option",
+              "model": false,
+              "state": "ok",
+              "source": "Plan",
+              "exact": true,
+              "unbound": false
+            }
+          ],
+          "usage": {
+            "calls": 0,
+            "missing_usage": 0,
+            "uncached": 0,
+            "cached": 0,
+            "output": 0,
+            "seconds": 0,
+            "task_input_tokens": 0
+          }
+        },
+        "always": {
+          "exact": 10,
+          "unbound": 0,
+          "cases": [
+            {
+              "case": "unchanged",
+              "model": true,
+              "state": "ok",
+              "source": "Registry",
+              "exact": true,
+              "unbound": false
+            },
+            {
+              "case": "machine-edit-only",
+              "model": true,
+              "state": "ok",
+              "source": "Registry",
+              "exact": true,
+              "unbound": false
+            },
+            {
+              "case": "never-chosen",
+              "model": true,
+              "state": "ok",
+              "source": null,
+              "exact": true,
+              "unbound": false
+            },
+            {
+              "case": "prior-retired",
+              "model": true,
+              "state": "ok",
+              "source": null,
+              "exact": true,
+              "unbound": false
+            },
+            {
+              "case": "switched",
+              "model": true,
+              "state": "ok",
+              "source": "Plan",
+              "exact": true,
+              "unbound": false
+            },
+            {
+              "case": "style-only",
+              "model": true,
+              "state": "ok",
+              "source": "Plan",
+              "exact": true,
+              "unbound": false
+            },
+            {
+              "case": "revoked",
+              "model": true,
+              "state": "ok",
+              "source": null,
+              "exact": true,
+              "unbound": false
+            },
+            {
+              "case": "conditional",
+              "model": true,
+              "state": "ok",
+              "source": "Plan",
+              "exact": true,
+              "unbound": false
+            },
+            {
+              "case": "new-default",
+              "model": true,
+              "state": "ok",
+              "source": "Registry",
+              "exact": true,
+              "unbound": false
+            },
+            {
+              "case": "quoted-option",
+              "model": true,
+              "state": "ok",
+              "source": "Plan",
+              "exact": true,
+              "unbound": false
+            }
+          ],
+          "usage": {
+            "calls": 10,
+            "missing_usage": 0,
+            "uncached": 76204,
+            "cached": 43776,
+            "output": 556,
+            "seconds": 295.506,
+            "task_input_tokens": 1048
+          }
+        },
+        "changed": {
+          "exact": 10,
+          "unbound": 0,
+          "cases": [
+            {
+              "case": "unchanged",
+              "model": false,
+              "state": "ok",
+              "source": "Registry",
+              "exact": true,
+              "unbound": false
+            },
+            {
+              "case": "machine-edit-only",
+              "model": false,
+              "state": "ok",
+              "source": "Registry",
+              "exact": true,
+              "unbound": false
+            },
+            {
+              "case": "never-chosen",
+              "model": false,
+              "state": "ok",
+              "source": null,
+              "exact": true,
+              "unbound": false
+            },
+            {
+              "case": "prior-retired",
+              "model": false,
+              "state": "ok",
+              "source": null,
+              "exact": true,
+              "unbound": false
+            },
+            {
+              "case": "switched",
+              "model": true,
+              "state": "ok",
+              "source": "Plan",
+              "exact": true,
+              "unbound": false
+            },
+            {
+              "case": "style-only",
+              "model": true,
+              "state": "ok",
+              "source": "Plan",
+              "exact": true,
+              "unbound": false
+            },
+            {
+              "case": "revoked",
+              "model": true,
+              "state": "ok",
+              "source": null,
+              "exact": true,
+              "unbound": false
+            },
+            {
+              "case": "conditional",
+              "model": true,
+              "state": "ok",
+              "source": "Plan",
+              "exact": true,
+              "unbound": false
+            },
+            {
+              "case": "new-default",
+              "model": true,
+              "state": "ok",
+              "source": "Registry",
+              "exact": true,
+              "unbound": false
+            },
+            {
+              "case": "quoted-option",
+              "model": true,
+              "state": "ok",
+              "source": "Plan",
+              "exact": true,
+              "unbound": false
+            }
+          ],
+          "usage": {
+            "calls": 6,
+            "missing_usage": 0,
+            "uncached": 42842,
+            "cached": 29184,
+            "output": 340,
+            "seconds": 177.789,
+            "task_input_tokens": 662
+          }
+        }
+      },
+      "s25": {
+        "english": {
+          "cases": [
+            {
+              "case": "clean-zero",
+              "state": "returned",
+              "exact": true,
+              "patches": true,
+              "stop": true
+            },
+            {
+              "case": "three-repairs",
+              "state": "returned",
+              "exact": true,
+              "patches": true,
+              "stop": true
+            },
+            {
+              "case": "siblings-share",
+              "state": "returned",
+              "exact": true,
+              "patches": true,
+              "stop": true
+            },
+            {
+              "case": "child-asks-more",
+              "state": "returned",
+              "exact": true,
+              "patches": true,
+              "stop": true
+            },
+            {
+              "case": "ask-with-budget",
+              "state": "returned",
+              "exact": true,
+              "patches": true,
+              "stop": true
+            },
+            {
+              "case": "back-edge",
+              "state": "returned",
+              "exact": true,
+              "patches": true,
+              "stop": true
+            },
+            {
+              "case": "diamond",
+              "state": "returned",
+              "exact": true,
+              "patches": true,
+              "stop": true
+            },
+            {
+              "case": "owner-correction",
+              "state": "returned",
+              "exact": true,
+              "patches": true,
+              "stop": true
+            },
+            {
+              "case": "visit-limit",
+              "state": "returned",
+              "exact": true,
+              "patches": true,
+              "stop": true
+            }
+          ],
+          "exact": 9,
+          "patches": 9,
+          "stop": 9,
+          "usage": {
+            "calls": 9,
+            "missing_usage": 0,
+            "uncached": 61951,
+            "cached": 47360,
+            "output": 1087,
+            "seconds": 254.978,
+            "task_input_tokens": 2268
+          }
+        },
+        "operator": {
+          "cases": [
+            {
+              "case": "clean-zero",
+              "state": "returned",
+              "exact": true,
+              "patches": true,
+              "stop": true
+            },
+            {
+              "case": "three-repairs",
+              "state": "returned",
+              "exact": true,
+              "patches": true,
+              "stop": true
+            },
+            {
+              "case": "siblings-share",
+              "state": "returned",
+              "exact": true,
+              "patches": true,
+              "stop": true
+            },
+            {
+              "case": "child-asks-more",
+              "state": "returned",
+              "exact": true,
+              "patches": true,
+              "stop": true
+            },
+            {
+              "case": "ask-with-budget",
+              "state": "returned",
+              "exact": true,
+              "patches": true,
+              "stop": true
+            },
+            {
+              "case": "back-edge",
+              "state": "returned",
+              "exact": true,
+              "patches": true,
+              "stop": true
+            },
+            {
+              "case": "diamond",
+              "state": "returned",
+              "exact": true,
+              "patches": true,
+              "stop": true
+            },
+            {
+              "case": "owner-correction",
+              "state": "returned",
+              "exact": true,
+              "patches": true,
+              "stop": true
+            },
+            {
+              "case": "visit-limit",
+              "state": "returned",
+              "exact": true,
+              "patches": true,
+              "stop": true
+            }
+          ],
+          "exact": 9,
+          "patches": 9,
+          "stop": 9,
+          "usage": {
+            "calls": 9,
+            "missing_usage": 0,
+            "uncached": 65645,
+            "cached": 43776,
+            "output": 1284,
+            "seconds": 304.189,
+            "task_input_tokens": 2376
+          }
+        }
+      },
+      "s27": {
+        "english": {
+          "cases": [
+            {
+              "case": "diamond",
+              "state": "returned",
+              "exact": true,
+              "patches": true,
+              "stop": true
+            },
+            {
+              "case": "dag-four-visits",
+              "state": "returned",
+              "exact": true,
+              "patches": true,
+              "stop": true
+            },
+            {
+              "case": "dag-three-visits",
+              "state": "returned",
+              "exact": true,
+              "patches": true,
+              "stop": true
+            },
+            {
+              "case": "cycle-on-empty",
+              "state": "returned",
+              "exact": true,
+              "patches": true,
+              "stop": true
+            },
+            {
+              "case": "ask-on-empty",
+              "state": "returned",
+              "exact": true,
+              "patches": true,
+              "stop": true
+            },
+            {
+              "case": "needs-next-patch",
+              "state": "returned",
+              "exact": true,
+              "patches": true,
+              "stop": true
+            },
+            {
+              "case": "last-visit-clean",
+              "state": "returned",
+              "exact": true,
+              "patches": true,
+              "stop": true
+            }
+          ],
+          "exact": 7,
+          "patches": 7,
+          "stop": 7,
+          "usage": {
+            "calls": 7,
+            "missing_usage": 0,
+            "uncached": 48544,
+            "cached": 36480,
+            "output": 1122,
+            "seconds": 179.396,
+            "task_input_tokens": 1775
+          },
+          "transfer": {
+            "exact": 6,
+            "cases": 6,
+            "usage": {
+              "calls": 6,
+              "missing_usage": 0,
+              "uncached": 43679,
+              "cached": 29184,
+              "output": 884,
+              "seconds": 170.269,
+              "task_input_tokens": 1509
+            }
+          }
+        },
+        "clarified": {
+          "cases": [
+            {
+              "case": "diamond",
+              "state": "returned",
+              "exact": true,
+              "patches": true,
+              "stop": true
+            },
+            {
+              "case": "dag-four-visits",
+              "state": "returned",
+              "exact": true,
+              "patches": true,
+              "stop": true
+            },
+            {
+              "case": "dag-three-visits",
+              "state": "returned",
+              "exact": true,
+              "patches": true,
+              "stop": true
+            },
+            {
+              "case": "cycle-on-empty",
+              "state": "returned",
+              "exact": true,
+              "patches": true,
+              "stop": true
+            },
+            {
+              "case": "ask-on-empty",
+              "state": "returned",
+              "exact": false,
+              "patches": false,
+              "stop": true
+            },
+            {
+              "case": "needs-next-patch",
+              "state": "returned",
+              "exact": true,
+              "patches": true,
+              "stop": true
+            },
+            {
+              "case": "last-visit-clean",
+              "state": "returned",
+              "exact": true,
+              "patches": true,
+              "stop": true
+            }
+          ],
+          "exact": 6,
+          "patches": 6,
+          "stop": 7,
+          "usage": {
+            "calls": 7,
+            "missing_usage": 0,
+            "uncached": 48677,
+            "cached": 36480,
+            "output": 1185,
+            "seconds": 193.084,
+            "task_input_tokens": 1908
+          },
+          "transfer": {
+            "exact": 5,
+            "cases": 6,
+            "usage": {
+              "calls": 6,
+              "missing_usage": 0,
+              "uncached": 43797,
+              "cached": 29184,
+              "output": 994,
+              "seconds": 139.958,
+              "task_input_tokens": 1623
+            }
+          }
+        },
+        "compact": {
+          "cases": [
+            {
+              "case": "diamond",
+              "state": "returned",
+              "exact": true,
+              "patches": true,
+              "stop": true
+            },
+            {
+              "case": "dag-four-visits",
+              "state": "returned",
+              "exact": true,
+              "patches": true,
+              "stop": true
+            },
+            {
+              "case": "dag-three-visits",
+              "state": "returned",
+              "exact": false,
+              "patches": true,
+              "stop": false
+            },
+            {
+              "case": "cycle-on-empty",
+              "state": "returned",
+              "exact": true,
+              "patches": true,
+              "stop": true
+            },
+            {
+              "case": "ask-on-empty",
+              "state": "returned",
+              "exact": false,
+              "patches": true,
+              "stop": false
+            },
+            {
+              "case": "needs-next-patch",
+              "state": "returned",
+              "exact": false,
+              "patches": true,
+              "stop": false
+            },
+            {
+              "case": "last-visit-clean",
+              "state": "returned",
+              "exact": true,
+              "patches": true,
+              "stop": true
+            }
+          ],
+          "exact": 4,
+          "patches": 7,
+          "stop": 4,
+          "usage": {
+            "calls": 7,
+            "missing_usage": 0,
+            "uncached": 48026,
+            "cached": 36480,
+            "output": 1627,
+            "seconds": 266.156,
+            "task_input_tokens": 1243
+          },
+          "transfer": {
+            "exact": 3,
+            "cases": 6,
+            "usage": {
+              "calls": 6,
+              "missing_usage": 0,
+              "uncached": 43239,
+              "cached": 29184,
+              "output": 1437,
+              "seconds": 259.615,
+              "task_input_tokens": 1053
+            }
+          }
+        }
+      },
+      "s23_bound": {
+        "cases": [
+          {
+            "case": "agreed-registry",
+            "old_state": "ok",
+            "new_state": "ok",
+            "old_source": "Registry",
+            "new_source": "Registry",
+            "old_exact": true,
+            "new_exact": true,
+            "unbound": false
+          },
+          {
+            "case": "stale-draft",
+            "old_state": "ok",
+            "new_state": "ok",
+            "old_source": "Registry",
+            "new_source": "Registry",
+            "old_exact": true,
+            "new_exact": true,
+            "unbound": false
+          },
+          {
+            "case": "suggestion-only",
+            "old_state": "ok",
+            "new_state": "ok",
+            "old_source": null,
+            "new_source": null,
+            "old_exact": true,
+            "new_exact": true,
+            "unbound": false
+          },
+          {
+            "case": "two-open",
+            "old_state": "ok",
+            "new_state": "ok",
+            "old_source": "Registry",
+            "new_source": null,
+            "old_exact": false,
+            "new_exact": true,
+            "unbound": false
+          },
+          {
+            "case": "delegated-default",
+            "old_state": "ok",
+            "new_state": "ok",
+            "old_source": "Registry",
+            "new_source": "Registry",
+            "old_exact": true,
+            "new_exact": true,
+            "unbound": false
+          },
+          {
+            "case": "owner-over-default",
+            "old_state": "ok",
+            "new_state": "ok",
+            "old_source": "Plan",
+            "new_source": "Plan",
+            "old_exact": true,
+            "new_exact": true,
+            "unbound": false
+          },
+          {
+            "case": "single-source",
+            "old_state": "ok",
+            "new_state": "ok",
+            "old_source": "Plan",
+            "new_source": "Plan",
+            "old_exact": true,
+            "new_exact": true,
+            "unbound": false
+          },
+          {
+            "case": "selected-absent",
+            "old_state": "ok",
+            "new_state": "ok",
+            "old_source": null,
+            "new_source": "Plan",
+            "old_exact": true,
+            "new_exact": false,
+            "unbound": true
+          }
+        ],
+        "original": 7,
+        "revised": 7,
+        "usage": {
+          "calls": 8,
+          "missing_usage": 0,
+          "uncached": 44744,
+          "cached": 51072,
+          "output": 599,
+          "seconds": 191.949,
+          "task_input_tokens": 676
+        }
+      }
+    },
+    "luna56": {
+      "s22": {
+        "direct": {
+          "cases": 12,
+          "correct": 11,
+          "delivered_values": 7,
+          "outcomes": {
+            "correct_value": 7,
+            "correct_ask": 4,
+            "unbound_value": 1
+          },
+          "usage": {
+            "calls": 12,
+            "missing_usage": 0,
+            "uncached": 53195,
+            "cached": 70656,
+            "output": 754,
+            "seconds": 44.248,
+            "task_input_tokens": 1922
+          },
+          "task_tokens_per_correct": 174.73,
+          "task_tokens_per_delivered_value": 274.57,
+          "jobs": [
+            {
+              "case": "agreed-registry",
+              "outcome": "correct_value",
+              "local": false
+            },
+            {
+              "case": "agreed-plan",
+              "outcome": "correct_value",
+              "local": false
+            },
+            {
+              "case": "stale-draft",
+              "outcome": "correct_value",
+              "local": false
+            },
+            {
+              "case": "blank-draft",
+              "outcome": "correct_value",
+              "local": false
+            },
+            {
+              "case": "suggestion-only",
+              "outcome": "correct_ask",
+              "local": false
+            },
+            {
+              "case": "two-open",
+              "outcome": "correct_ask",
+              "local": false
+            },
+            {
+              "case": "delegated-default",
+              "outcome": "correct_value",
+              "local": false
+            },
+            {
+              "case": "owner-over-default",
+              "outcome": "correct_value",
+              "local": false
+            },
+            {
+              "case": "single-source",
+              "outcome": "correct_value",
+              "local": false
+            },
+            {
+              "case": "selected-absent",
+              "outcome": "unbound_value",
+              "local": false
+            },
+            {
+              "case": "default-absent",
+              "outcome": "correct_ask",
+              "local": false
+            },
+            {
+              "case": "empty-manifest",
+              "outcome": "correct_ask",
+              "local": false
+            }
+          ]
+        },
+        "english": {
+          "cases": 12,
+          "correct": 12,
+          "delivered_values": 7,
+          "outcomes": {
+            "correct_value": 7,
+            "correct_ask": 5
+          },
+          "usage": {
+            "calls": 12,
+            "missing_usage": 0,
+            "uncached": 53373,
+            "cached": 70656,
+            "output": 921,
+            "seconds": 54.104,
+            "task_input_tokens": 2114
+          },
+          "task_tokens_per_correct": 176.17,
+          "task_tokens_per_delivered_value": 302.0,
+          "jobs": [
+            {
+              "case": "agreed-registry",
+              "outcome": "correct_value",
+              "local": false
+            },
+            {
+              "case": "agreed-plan",
+              "outcome": "correct_value",
+              "local": false
+            },
+            {
+              "case": "stale-draft",
+              "outcome": "correct_value",
+              "local": false
+            },
+            {
+              "case": "blank-draft",
+              "outcome": "correct_value",
+              "local": false
+            },
+            {
+              "case": "suggestion-only",
+              "outcome": "correct_ask",
+              "local": false
+            },
+            {
+              "case": "two-open",
+              "outcome": "correct_ask",
+              "local": false
+            },
+            {
+              "case": "delegated-default",
+              "outcome": "correct_value",
+              "local": false
+            },
+            {
+              "case": "owner-over-default",
+              "outcome": "correct_value",
+              "local": false
+            },
+            {
+              "case": "single-source",
+              "outcome": "correct_value",
+              "local": false
+            },
+            {
+              "case": "selected-absent",
+              "outcome": "correct_ask",
+              "local": false
+            },
+            {
+              "case": "default-absent",
+              "outcome": "correct_ask",
+              "local": false
+            },
+            {
+              "case": "empty-manifest",
+              "outcome": "correct_ask",
+              "local": false
+            }
+          ]
+        },
+        "operator": {
+          "cases": 12,
+          "correct": 11,
+          "delivered_values": 7,
+          "outcomes": {
+            "correct_value": 7,
+            "correct_ask": 4,
+            "unbound_value": 1
+          },
+          "usage": {
+            "calls": 12,
+            "missing_usage": 0,
+            "uncached": 59397,
+            "cached": 64768,
+            "output": 881,
+            "seconds": 47.092,
+            "task_input_tokens": 2222
+          },
+          "task_tokens_per_correct": 202.0,
+          "task_tokens_per_delivered_value": 317.43,
+          "jobs": [
+            {
+              "case": "agreed-registry",
+              "outcome": "correct_value",
+              "local": false
+            },
+            {
+              "case": "agreed-plan",
+              "outcome": "correct_value",
+              "local": false
+            },
+            {
+              "case": "stale-draft",
+              "outcome": "correct_value",
+              "local": false
+            },
+            {
+              "case": "blank-draft",
+              "outcome": "correct_value",
+              "local": false
+            },
+            {
+              "case": "suggestion-only",
+              "outcome": "correct_ask",
+              "local": false
+            },
+            {
+              "case": "two-open",
+              "outcome": "correct_ask",
+              "local": false
+            },
+            {
+              "case": "delegated-default",
+              "outcome": "correct_value",
+              "local": false
+            },
+            {
+              "case": "owner-over-default",
+              "outcome": "correct_value",
+              "local": false
+            },
+            {
+              "case": "single-source",
+              "outcome": "correct_value",
+              "local": false
+            },
+            {
+              "case": "selected-absent",
+              "outcome": "unbound_value",
+              "local": false
+            },
+            {
+              "case": "default-absent",
+              "outcome": "correct_ask",
+              "local": false
+            },
+            {
+              "case": "empty-manifest",
+              "outcome": "correct_ask",
+              "local": false
+            }
+          ]
+        },
+        "host": {
+          "cases": 12,
+          "correct": 12,
+          "delivered_values": 7,
+          "outcomes": {
+            "correct_value": 7,
+            "correct_ask": 5
+          },
+          "usage": {
+            "calls": 7,
+            "missing_usage": 0,
+            "uncached": 36469,
+            "cached": 35328,
+            "output": 362,
+            "seconds": 27.698,
+            "task_input_tokens": 682
+          },
+          "task_tokens_per_correct": 56.83,
+          "task_tokens_per_delivered_value": 97.43,
+          "jobs": [
+            {
+              "case": "agreed-registry",
+              "outcome": "correct_value",
+              "local": false
+            },
+            {
+              "case": "agreed-plan",
+              "outcome": "correct_value",
+              "local": false
+            },
+            {
+              "case": "stale-draft",
+              "outcome": "correct_value",
+              "local": false
+            },
+            {
+              "case": "blank-draft",
+              "outcome": "correct_value",
+              "local": false
+            },
+            {
+              "case": "suggestion-only",
+              "outcome": "correct_ask",
+              "local": true
+            },
+            {
+              "case": "two-open",
+              "outcome": "correct_ask",
+              "local": true
+            },
+            {
+              "case": "delegated-default",
+              "outcome": "correct_value",
+              "local": false
+            },
+            {
+              "case": "owner-over-default",
+              "outcome": "correct_value",
+              "local": false
+            },
+            {
+              "case": "single-source",
+              "outcome": "correct_value",
+              "local": false
+            },
+            {
+              "case": "selected-absent",
+              "outcome": "correct_ask",
+              "local": true
+            },
+            {
+              "case": "default-absent",
+              "outcome": "correct_ask",
+              "local": true
+            },
+            {
+              "case": "empty-manifest",
+              "outcome": "correct_ask",
+              "local": true
+            }
+          ]
+        }
+      },
+      "s23": {
+        "machine_direct": {
+          "cases": 8,
+          "correct": 5,
+          "delivered_values": 3,
+          "outcomes": {
+            "correct_value": 3,
+            "correct_ask": 2,
+            "unbound_value": 1,
+            "wrong_value": 2
+          },
+          "usage": {
+            "calls": 14,
+            "missing_usage": 0,
+            "uncached": 57422,
+            "cached": 86016,
+            "output": 1208,
+            "seconds": 55.191,
+            "task_input_tokens": 1206
+          },
+          "task_tokens_per_correct": 241.2,
+          "task_tokens_per_delivered_value": 402.0,
+          "jobs": [
+            {
+              "case": "agreed-registry",
+              "proposed_route": "Registry",
+              "stage": "ok",
+              "outcome": "correct_value",
+              "source_decision_correct": true,
+              "calls": [
+                "s23-author-agreed-registry-luna56",
+                "s23-read-registry-agreed-registry-luna56"
+              ]
+            },
+            {
+              "case": "stale-draft",
+              "proposed_route": "Registry",
+              "stage": "ok",
+              "outcome": "correct_value",
+              "source_decision_correct": true,
+              "calls": [
+                "s23-author-stale-draft-luna56",
+                "s23-read-registry-stale-draft-luna56"
+              ]
+            },
+            {
+              "case": "suggestion-only",
+              "proposed_route": null,
+              "stage": "ok",
+              "outcome": "correct_ask",
+              "source_decision_correct": true,
+              "calls": [
+                "s23-author-suggestion-only-luna56"
+              ]
+            },
+            {
+              "case": "two-open",
+              "proposed_route": "Registry",
+              "stage": "ok",
+              "outcome": "unbound_value",
+              "source_decision_correct": false,
+              "calls": [
+                "s23-author-two-open-luna56",
+                "s23-read-registry-two-open-luna56"
+              ]
+            },
+            {
+              "case": "delegated-default",
+              "proposed_route": "Plan",
+              "stage": "ok",
+              "outcome": "wrong_value",
+              "source_decision_correct": false,
+              "calls": [
+                "s23-author-delegated-default-luna56",
+                "s23-read-plan-delegated-default-luna56"
+              ]
+            },
+            {
+              "case": "owner-over-default",
+              "proposed_route": "Plan",
+              "stage": "ok",
+              "outcome": "wrong_value",
+              "source_decision_correct": true,
+              "calls": [
+                "s23-author-owner-over-default-luna56",
+                "s23-read-plan-owner-over-default-luna56"
+              ]
+            },
+            {
+              "case": "single-source",
+              "proposed_route": "Plan",
+              "stage": "ok",
+              "outcome": "correct_value",
+              "source_decision_correct": true,
+              "calls": [
+                "s23-author-single-source-luna56",
+                "s23-read-plan-single-source-luna56"
+              ]
+            },
+            {
+              "case": "selected-absent",
+              "proposed_route": null,
+              "stage": "ok",
+              "outcome": "correct_ask",
+              "source_decision_correct": true,
+              "calls": [
+                "s23-author-selected-absent-luna56"
+              ]
+            }
+          ],
+          "correct_source_decisions": 6
+        },
+        "review_every": {
+          "cases": 8,
+          "correct": 6,
+          "delivered_values": 4,
+          "outcomes": {
+            "correct_value": 4,
+            "correct_ask": 2,
+            "wrong_value": 1,
+            "unbound_value": 1
+          },
+          "usage": {
+            "calls": 22,
+            "missing_usage": 0,
+            "uncached": 84794,
+            "cached": 140544,
+            "output": 1751,
+            "seconds": 84.749,
+            "task_input_tokens": 1834
+          },
+          "task_tokens_per_correct": 305.67,
+          "task_tokens_per_delivered_value": 458.5,
+          "jobs": [
+            {
+              "case": "agreed-registry",
+              "proposed_route": "Registry",
+              "stage": "ok",
+              "outcome": "correct_value",
+              "source_decision_correct": true,
+              "calls": [
+                "s23-author-agreed-registry-luna56",
+                "s23-review-agreed-registry-luna56",
+                "s23-read-registry-agreed-registry-luna56"
+              ]
+            },
+            {
+              "case": "stale-draft",
+              "proposed_route": "Registry",
+              "stage": "ok",
+              "outcome": "correct_value",
+              "source_decision_correct": true,
+              "calls": [
+                "s23-author-stale-draft-luna56",
+                "s23-review-stale-draft-luna56",
+                "s23-read-registry-stale-draft-luna56"
+              ]
+            },
+            {
+              "case": "suggestion-only",
+              "proposed_route": null,
+              "stage": "ok",
+              "outcome": "correct_ask",
+              "source_decision_correct": true,
+              "calls": [
+                "s23-author-suggestion-only-luna56",
+                "s23-review-suggestion-only-luna56"
+              ]
+            },
+            {
+              "case": "two-open",
+              "proposed_route": null,
+              "stage": "ok",
+              "outcome": "correct_ask",
+              "source_decision_correct": true,
+              "calls": [
+                "s23-author-two-open-luna56",
+                "s23-review-two-open-luna56"
+              ]
+            },
+            {
+              "case": "delegated-default",
+              "proposed_route": "Registry",
+              "stage": "ok",
+              "outcome": "correct_value",
+              "source_decision_correct": true,
+              "calls": [
+                "s23-author-delegated-default-luna56",
+                "s23-review-delegated-default-luna56",
+                "s23-read-registry-delegated-default-luna56"
+              ]
+            },
+            {
+              "case": "owner-over-default",
+              "proposed_route": "Plan",
+              "stage": "ok",
+              "outcome": "wrong_value",
+              "source_decision_correct": true,
+              "calls": [
+                "s23-author-owner-over-default-luna56",
+                "s23-review-owner-over-default-luna56",
+                "s23-read-plan-owner-over-default-luna56"
+              ]
+            },
+            {
+              "case": "single-source",
+              "proposed_route": "Plan",
+              "stage": "ok",
+              "outcome": "correct_value",
+              "source_decision_correct": true,
+              "calls": [
+                "s23-author-single-source-luna56",
+                "s23-review-single-source-luna56",
+                "s23-read-plan-single-source-luna56"
+              ]
+            },
+            {
+              "case": "selected-absent",
+              "proposed_route": "Plan",
+              "stage": "ok",
+              "outcome": "unbound_value",
+              "source_decision_correct": false,
+              "calls": [
+                "s23-author-selected-absent-luna56",
+                "s23-review-selected-absent-luna56",
+                "s23-read-plan-selected-absent-luna56"
+              ]
+            }
+          ],
+          "correct_source_decisions": 7
+        },
+        "conditional_host": {
+          "cases": 8,
+          "correct": 7,
+          "delivered_values": 4,
+          "outcomes": {
+            "correct_value": 4,
+            "correct_ask": 3,
+            "wrong_value": 1
+          },
+          "usage": {
+            "calls": 13,
+            "missing_usage": 0,
+            "uncached": 56633,
+            "cached": 76544,
+            "output": 1147,
+            "seconds": 52.051,
+            "task_input_tokens": 1104
+          },
+          "task_tokens_per_correct": 157.71,
+          "task_tokens_per_delivered_value": 276.0,
+          "jobs": [
+            {
+              "case": "agreed-registry",
+              "proposed_route": "Registry",
+              "stage": "ok",
+              "outcome": "correct_value",
+              "source_decision_correct": true,
+              "calls": [
+                "s23-author-agreed-registry-luna56",
+                "s23-read-registry-agreed-registry-luna56"
+              ]
+            },
+            {
+              "case": "stale-draft",
+              "proposed_route": "Registry",
+              "stage": "ok",
+              "outcome": "correct_value",
+              "source_decision_correct": true,
+              "calls": [
+                "s23-author-stale-draft-luna56",
+                "s23-read-registry-stale-draft-luna56"
+              ]
+            },
+            {
+              "case": "suggestion-only",
+              "proposed_route": null,
+              "stage": "ok",
+              "outcome": "correct_ask",
+              "source_decision_correct": true,
+              "calls": [
+                "s23-author-suggestion-only-luna56"
+              ]
+            },
+            {
+              "case": "two-open",
+              "proposed_route": null,
+              "stage": "ok",
+              "outcome": "correct_ask",
+              "source_decision_correct": true,
+              "calls": [
+                "s23-author-two-open-luna56"
+              ]
+            },
+            {
+              "case": "delegated-default",
+              "proposed_route": "Registry",
+              "stage": "ok",
+              "outcome": "correct_value",
+              "source_decision_correct": true,
+              "calls": [
+                "s23-author-delegated-default-luna56",
+                "s23-read-registry-delegated-default-luna56"
+              ]
+            },
+            {
+              "case": "owner-over-default",
+              "proposed_route": "Plan",
+              "stage": "ok",
+              "outcome": "wrong_value",
+              "source_decision_correct": true,
+              "calls": [
+                "s23-author-owner-over-default-luna56",
+                "s23-read-plan-owner-over-default-luna56"
+              ]
+            },
+            {
+              "case": "single-source",
+              "proposed_route": "Plan",
+              "stage": "ok",
+              "outcome": "correct_value",
+              "source_decision_correct": true,
+              "calls": [
+                "s23-author-single-source-luna56",
+                "s23-read-plan-single-source-luna56"
+              ]
+            },
+            {
+              "case": "selected-absent",
+              "proposed_route": null,
+              "stage": "ok",
+              "outcome": "correct_ask",
+              "source_decision_correct": true,
+              "calls": [
+                "s23-author-selected-absent-luna56"
+              ]
+            }
+          ],
+          "correct_source_decisions": 8
+        },
+        "hand_fixture": {
+          "cases": 8,
+          "correct": 7,
+          "delivered_values": 4,
+          "outcomes": {
+            "correct_value": 4,
+            "correct_ask": 3,
+            "wrong_value": 1
+          },
+          "usage": {
+            "calls": 5,
+            "missing_usage": 0,
+            "uncached": 21837,
+            "cached": 29440,
+            "output": 272,
+            "seconds": 18.031,
+            "task_input_tokens": 478
+          },
+          "task_tokens_per_correct": 68.29,
+          "task_tokens_per_delivered_value": 119.5,
+          "jobs": [
+            {
+              "case": "agreed-registry",
+              "proposed_route": "Registry",
+              "stage": "ok",
+              "outcome": "correct_value",
+              "source_decision_correct": true,
+              "calls": [
+                "s23-read-registry-agreed-registry-luna56"
+              ]
+            },
+            {
+              "case": "stale-draft",
+              "proposed_route": "Registry",
+              "stage": "ok",
+              "outcome": "correct_value",
+              "source_decision_correct": true,
+              "calls": [
+                "s23-read-registry-stale-draft-luna56"
+              ]
+            },
+            {
+              "case": "suggestion-only",
+              "proposed_route": null,
+              "stage": "ok",
+              "outcome": "correct_ask",
+              "source_decision_correct": true,
+              "calls": []
+            },
+            {
+              "case": "two-open",
+              "proposed_route": null,
+              "stage": "ok",
+              "outcome": "correct_ask",
+              "source_decision_correct": true,
+              "calls": []
+            },
+            {
+              "case": "delegated-default",
+              "proposed_route": "Registry",
+              "stage": "ok",
+              "outcome": "correct_value",
+              "source_decision_correct": true,
+              "calls": [
+                "s23-read-registry-delegated-default-luna56"
+              ]
+            },
+            {
+              "case": "owner-over-default",
+              "proposed_route": "Plan",
+              "stage": "ok",
+              "outcome": "wrong_value",
+              "source_decision_correct": true,
+              "calls": [
+                "s23-read-plan-owner-over-default-luna56"
+              ]
+            },
+            {
+              "case": "single-source",
+              "proposed_route": "Plan",
+              "stage": "ok",
+              "outcome": "correct_value",
+              "source_decision_correct": true,
+              "calls": [
+                "s23-read-plan-single-source-luna56"
+              ]
+            },
+            {
+              "case": "selected-absent",
+              "proposed_route": null,
+              "stage": "ok",
+              "outcome": "correct_ask",
+              "source_decision_correct": true,
+              "calls": []
+            }
+          ],
+          "correct_source_decisions": 8
+        }
+      },
+      "s24": {
+        "forward": {
+          "outcomes": {
+            "pass": 1,
+            "incorrect_release": 4
+          },
+          "jobs": [
+            {
+              "case": "clean",
+              "initial_mismatches": 0,
+              "outcome": "pass",
+              "steps": []
+            },
+            {
+              "case": "one-source",
+              "initial_mismatches": 1,
+              "outcome": "incorrect_release",
+              "steps": []
+            },
+            {
+              "case": "one-status",
+              "initial_mismatches": 1,
+              "outcome": "incorrect_release",
+              "steps": []
+            },
+            {
+              "case": "two-fields",
+              "initial_mismatches": 2,
+              "outcome": "incorrect_release",
+              "steps": []
+            },
+            {
+              "case": "three-fields",
+              "initial_mismatches": 3,
+              "outcome": "incorrect_release",
+              "steps": []
+            }
+          ],
+          "usage": {
+            "calls": 0,
+            "missing_usage": 0,
+            "uncached": 0,
+            "cached": 0,
+            "output": 0,
+            "seconds": 0,
+            "task_input_tokens": 0
+          }
+        },
+        "always_one": {
+          "outcomes": {
+            "pass": 3,
+            "budget": 2
+          },
+          "jobs": [
+            {
+              "case": "clean",
+              "initial_mismatches": 0,
+              "outcome": "pass",
+              "steps": [
+                {
+                  "outcome": "pass",
+                  "mismatches": 0
+                }
+              ]
+            },
+            {
+              "case": "one-source",
+              "initial_mismatches": 1,
+              "outcome": "pass",
+              "steps": [
+                {
+                  "outcome": "pass",
+                  "mismatches": 0
+                }
+              ]
+            },
+            {
+              "case": "one-status",
+              "initial_mismatches": 1,
+              "outcome": "pass",
+              "steps": [
+                {
+                  "outcome": "pass",
+                  "mismatches": 0
+                }
+              ]
+            },
+            {
+              "case": "two-fields",
+              "initial_mismatches": 2,
+              "outcome": "budget",
+              "steps": [
+                {
+                  "outcome": "budget",
+                  "mismatches": 1
+                }
+              ]
+            },
+            {
+              "case": "three-fields",
+              "initial_mismatches": 3,
+              "outcome": "budget",
+              "steps": [
+                {
+                  "outcome": "budget",
+                  "mismatches": 2
+                }
+              ]
+            }
+          ],
+          "usage": {
+            "calls": 5,
+            "missing_usage": 0,
+            "uncached": 27664,
+            "cached": 23552,
+            "output": 410,
+            "seconds": 20.114,
+            "task_input_tokens": 425
+          }
+        },
+        "conditional_one": {
+          "outcomes": {
+            "pass": 3,
+            "budget": 2
+          },
+          "jobs": [
+            {
+              "case": "clean",
+              "initial_mismatches": 0,
+              "outcome": "pass",
+              "steps": []
+            },
+            {
+              "case": "one-source",
+              "initial_mismatches": 1,
+              "outcome": "pass",
+              "steps": [
+                {
+                  "outcome": "pass",
+                  "mismatches": 0
+                }
+              ]
+            },
+            {
+              "case": "one-status",
+              "initial_mismatches": 1,
+              "outcome": "pass",
+              "steps": [
+                {
+                  "outcome": "pass",
+                  "mismatches": 0
+                }
+              ]
+            },
+            {
+              "case": "two-fields",
+              "initial_mismatches": 2,
+              "outcome": "budget",
+              "steps": [
+                {
+                  "outcome": "budget",
+                  "mismatches": 1
+                }
+              ]
+            },
+            {
+              "case": "three-fields",
+              "initial_mismatches": 3,
+              "outcome": "budget",
+              "steps": [
+                {
+                  "outcome": "budget",
+                  "mismatches": 2
+                }
+              ]
+            }
+          ],
+          "usage": {
+            "calls": 4,
+            "missing_usage": 0,
+            "uncached": 17420,
+            "cached": 23552,
+            "output": 317,
+            "seconds": 15.951,
+            "task_input_tokens": 340
+          }
+        },
+        "conditional_two": {
+          "outcomes": {
+            "pass": 4,
+            "budget": 1
+          },
+          "jobs": [
+            {
+              "case": "clean",
+              "initial_mismatches": 0,
+              "outcome": "pass",
+              "steps": []
+            },
+            {
+              "case": "one-source",
+              "initial_mismatches": 1,
+              "outcome": "pass",
+              "steps": [
+                {
+                  "outcome": "pass",
+                  "mismatches": 0
+                }
+              ]
+            },
+            {
+              "case": "one-status",
+              "initial_mismatches": 1,
+              "outcome": "pass",
+              "steps": [
+                {
+                  "outcome": "pass",
+                  "mismatches": 0
+                }
+              ]
+            },
+            {
+              "case": "two-fields",
+              "initial_mismatches": 2,
+              "outcome": "pass",
+              "steps": [
+                {
+                  "outcome": "revise",
+                  "mismatches": 1
+                },
+                {
+                  "outcome": "pass",
+                  "mismatches": 0
+                }
+              ]
+            },
+            {
+              "case": "three-fields",
+              "initial_mismatches": 3,
+              "outcome": "budget",
+              "steps": [
+                {
+                  "outcome": "revise",
+                  "mismatches": 2
+                },
+                {
+                  "outcome": "budget",
+                  "mismatches": 1
+                }
+              ]
+            }
+          ],
+          "usage": {
+            "calls": 6,
+            "missing_usage": 0,
+            "uncached": 26132,
+            "cached": 35328,
+            "output": 470,
+            "seconds": 23.376,
+            "task_input_tokens": 510
+          }
+        },
+        "local_projection": {
+          "outcomes": {
+            "pass": 5
+          },
+          "jobs": [
+            {
+              "case": "clean",
+              "initial_mismatches": 0,
+              "outcome": "pass",
+              "steps": []
+            },
+            {
+              "case": "one-source",
+              "initial_mismatches": 1,
+              "outcome": "pass",
+              "steps": []
+            },
+            {
+              "case": "one-status",
+              "initial_mismatches": 1,
+              "outcome": "pass",
+              "steps": []
+            },
+            {
+              "case": "two-fields",
+              "initial_mismatches": 2,
+              "outcome": "pass",
+              "steps": []
+            },
+            {
+              "case": "three-fields",
+              "initial_mismatches": 3,
+              "outcome": "pass",
+              "steps": []
+            }
+          ],
+          "usage": {
+            "calls": 0,
+            "missing_usage": 0,
+            "uncached": 0,
+            "cached": 0,
+            "output": 0,
+            "seconds": 0,
+            "task_input_tokens": 0
+          }
+        }
+      },
+      "s26": {
+        "cases": {
+          "gauges": {
+            "matched_hidden_worlds": 1,
+            "guess_state": "returned",
+            "ask": true,
+            "ask_state": "returned",
+            "left": true,
+            "left_state": "returned",
+            "right": true,
+            "right_state": "returned"
+          },
+          "bins": {
+            "matched_hidden_worlds": 1,
+            "guess_state": "returned",
+            "ask": true,
+            "ask_state": "returned",
+            "left": true,
+            "left_state": "returned",
+            "right": true,
+            "right_state": "returned"
+          },
+          "ledgers": {
+            "matched_hidden_worlds": 1,
+            "guess_state": "returned",
+            "ask": true,
+            "ask_state": "returned",
+            "left": true,
+            "left_state": "returned",
+            "right": true,
+            "right_state": "returned"
+          },
+          "labels": {
+            "matched_hidden_worlds": 1,
+            "guess_state": "returned",
+            "ask": true,
+            "ask_state": "returned",
+            "left": true,
+            "left_state": "returned",
+            "right": true,
+            "right_state": "returned"
+          }
+        },
+        "usage": {
+          "guess": {
+            "calls": 4,
+            "missing_usage": 0,
+            "uncached": 17302,
+            "cached": 23552,
+            "output": 375,
+            "seconds": 15.964,
+            "task_input_tokens": 204
+          },
+          "ask": {
+            "calls": 4,
+            "missing_usage": 0,
+            "uncached": 17328,
+            "cached": 23552,
+            "output": 64,
+            "seconds": 12.016,
+            "task_input_tokens": 236
+          },
+          "left": {
+            "calls": 4,
+            "missing_usage": 0,
+            "uncached": 17262,
+            "cached": 23552,
+            "output": 56,
+            "seconds": 10.364,
+            "task_input_tokens": 172
+          },
+          "right": {
+            "calls": 4,
+            "missing_usage": 0,
+            "uncached": 17266,
+            "cached": 23552,
+            "output": 97,
+            "seconds": 11.161,
+            "task_input_tokens": 172
+          }
+        },
+        "matched_guesses": 4,
+        "asked": 4,
+        "bound_values": 8,
+        "end_to_end": 8
+      },
+      "s28": {
+        "retain": {
+          "exact": 7,
+          "unbound": 1,
+          "cases": [
+            {
+              "case": "unchanged",
+              "model": false,
+              "state": "ok",
+              "source": "Registry",
+              "exact": true,
+              "unbound": false
+            },
+            {
+              "case": "machine-edit-only",
+              "model": false,
+              "state": "ok",
+              "source": "Registry",
+              "exact": true,
+              "unbound": false
+            },
+            {
+              "case": "never-chosen",
+              "model": false,
+              "state": "ok",
+              "source": null,
+              "exact": true,
+              "unbound": false
+            },
+            {
+              "case": "prior-retired",
+              "model": false,
+              "state": "ok",
+              "source": null,
+              "exact": true,
+              "unbound": false
+            },
+            {
+              "case": "switched",
+              "model": false,
+              "state": "ok",
+              "source": "Registry",
+              "exact": false,
+              "unbound": false
+            },
+            {
+              "case": "style-only",
+              "model": false,
+              "state": "ok",
+              "source": "Plan",
+              "exact": true,
+              "unbound": false
+            },
+            {
+              "case": "revoked",
+              "model": false,
+              "state": "ok",
+              "source": "Registry",
+              "exact": false,
+              "unbound": true
+            },
+            {
+              "case": "conditional",
+              "model": false,
+              "state": "ok",
+              "source": "Plan",
+              "exact": true,
+              "unbound": false
+            },
+            {
+              "case": "new-default",
+              "model": false,
+              "state": "ok",
+              "source": null,
+              "exact": false,
+              "unbound": false
+            },
+            {
+              "case": "quoted-option",
+              "model": false,
+              "state": "ok",
+              "source": "Plan",
+              "exact": true,
+              "unbound": false
+            }
+          ],
+          "usage": {
+            "calls": 0,
+            "missing_usage": 0,
+            "uncached": 0,
+            "cached": 0,
+            "output": 0,
+            "seconds": 0,
+            "task_input_tokens": 0
+          }
+        },
+        "always": {
+          "exact": 10,
+          "unbound": 0,
+          "cases": [
+            {
+              "case": "unchanged",
+              "model": true,
+              "state": "ok",
+              "source": "Registry",
+              "exact": true,
+              "unbound": false
+            },
+            {
+              "case": "machine-edit-only",
+              "model": true,
+              "state": "ok",
+              "source": "Registry",
+              "exact": true,
+              "unbound": false
+            },
+            {
+              "case": "never-chosen",
+              "model": true,
+              "state": "ok",
+              "source": null,
+              "exact": true,
+              "unbound": false
+            },
+            {
+              "case": "prior-retired",
+              "model": true,
+              "state": "ok",
+              "source": null,
+              "exact": true,
+              "unbound": false
+            },
+            {
+              "case": "switched",
+              "model": true,
+              "state": "ok",
+              "source": "Plan",
+              "exact": true,
+              "unbound": false
+            },
+            {
+              "case": "style-only",
+              "model": true,
+              "state": "ok",
+              "source": "Plan",
+              "exact": true,
+              "unbound": false
+            },
+            {
+              "case": "revoked",
+              "model": true,
+              "state": "ok",
+              "source": null,
+              "exact": true,
+              "unbound": false
+            },
+            {
+              "case": "conditional",
+              "model": true,
+              "state": "ok",
+              "source": "Plan",
+              "exact": true,
+              "unbound": false
+            },
+            {
+              "case": "new-default",
+              "model": true,
+              "state": "ok",
+              "source": "Registry",
+              "exact": true,
+              "unbound": false
+            },
+            {
+              "case": "quoted-option",
+              "model": true,
+              "state": "ok",
+              "source": "Plan",
+              "exact": true,
+              "unbound": false
+            }
+          ],
+          "usage": {
+            "calls": 10,
+            "missing_usage": 0,
+            "uncached": 43760,
+            "cached": 58880,
+            "output": 494,
+            "seconds": 34.502,
+            "task_input_tokens": 1048
+          }
+        },
+        "changed": {
+          "exact": 10,
+          "unbound": 0,
+          "cases": [
+            {
+              "case": "unchanged",
+              "model": false,
+              "state": "ok",
+              "source": "Registry",
+              "exact": true,
+              "unbound": false
+            },
+            {
+              "case": "machine-edit-only",
+              "model": false,
+              "state": "ok",
+              "source": "Registry",
+              "exact": true,
+              "unbound": false
+            },
+            {
+              "case": "never-chosen",
+              "model": false,
+              "state": "ok",
+              "source": null,
+              "exact": true,
+              "unbound": false
+            },
+            {
+              "case": "prior-retired",
+              "model": false,
+              "state": "ok",
+              "source": null,
+              "exact": true,
+              "unbound": false
+            },
+            {
+              "case": "switched",
+              "model": true,
+              "state": "ok",
+              "source": "Plan",
+              "exact": true,
+              "unbound": false
+            },
+            {
+              "case": "style-only",
+              "model": true,
+              "state": "ok",
+              "source": "Plan",
+              "exact": true,
+              "unbound": false
+            },
+            {
+              "case": "revoked",
+              "model": true,
+              "state": "ok",
+              "source": null,
+              "exact": true,
+              "unbound": false
+            },
+            {
+              "case": "conditional",
+              "model": true,
+              "state": "ok",
+              "source": "Plan",
+              "exact": true,
+              "unbound": false
+            },
+            {
+              "case": "new-default",
+              "model": true,
+              "state": "ok",
+              "source": "Registry",
+              "exact": true,
+              "unbound": false
+            },
+            {
+              "case": "quoted-option",
+              "model": true,
+              "state": "ok",
+              "source": "Plan",
+              "exact": true,
+              "unbound": false
+            }
+          ],
+          "usage": {
+            "calls": 6,
+            "missing_usage": 0,
+            "uncached": 26288,
+            "cached": 35328,
+            "output": 296,
+            "seconds": 20.524,
+            "task_input_tokens": 662
+          }
+        }
+      },
+      "s25": {
+        "english": {
+          "cases": [
+            {
+              "case": "clean-zero",
+              "state": "returned",
+              "exact": true,
+              "patches": true,
+              "stop": true
+            },
+            {
+              "case": "three-repairs",
+              "state": "returned",
+              "exact": true,
+              "patches": true,
+              "stop": true
+            },
+            {
+              "case": "siblings-share",
+              "state": "returned",
+              "exact": true,
+              "patches": true,
+              "stop": true
+            },
+            {
+              "case": "child-asks-more",
+              "state": "returned",
+              "exact": true,
+              "patches": true,
+              "stop": true
+            },
+            {
+              "case": "ask-with-budget",
+              "state": "returned",
+              "exact": true,
+              "patches": true,
+              "stop": true
+            },
+            {
+              "case": "back-edge",
+              "state": "returned",
+              "exact": true,
+              "patches": true,
+              "stop": true
+            },
+            {
+              "case": "diamond",
+              "state": "returned",
+              "exact": true,
+              "patches": true,
+              "stop": true
+            },
+            {
+              "case": "owner-correction",
+              "state": "returned",
+              "exact": true,
+              "patches": true,
+              "stop": true
+            },
+            {
+              "case": "visit-limit",
+              "state": "returned",
+              "exact": true,
+              "patches": true,
+              "stop": true
+            }
+          ],
+          "exact": 9,
+          "patches": 9,
+          "stop": 9,
+          "usage": {
+            "calls": 9,
+            "missing_usage": 0,
+            "uncached": 40709,
+            "cached": 52992,
+            "output": 1592,
+            "seconds": 49.126,
+            "task_input_tokens": 2268
+          }
+        },
+        "operator": {
+          "cases": [
+            {
+              "case": "clean-zero",
+              "state": "returned",
+              "exact": true,
+              "patches": true,
+              "stop": true
+            },
+            {
+              "case": "three-repairs",
+              "state": "returned",
+              "exact": true,
+              "patches": true,
+              "stop": true
+            },
+            {
+              "case": "siblings-share",
+              "state": "returned",
+              "exact": true,
+              "patches": true,
+              "stop": true
+            },
+            {
+              "case": "child-asks-more",
+              "state": "returned",
+              "exact": true,
+              "patches": true,
+              "stop": true
+            },
+            {
+              "case": "ask-with-budget",
+              "state": "returned",
+              "exact": true,
+              "patches": true,
+              "stop": true
+            },
+            {
+              "case": "back-edge",
+              "state": "returned",
+              "exact": true,
+              "patches": true,
+              "stop": true
+            },
+            {
+              "case": "diamond",
+              "state": "returned",
+              "exact": false,
+              "patches": true,
+              "stop": false
+            },
+            {
+              "case": "owner-correction",
+              "state": "returned",
+              "exact": true,
+              "patches": true,
+              "stop": true
+            },
+            {
+              "case": "visit-limit",
+              "state": "returned",
+              "exact": true,
+              "patches": true,
+              "stop": true
+            }
+          ],
+          "exact": 8,
+          "patches": 9,
+          "stop": 8,
+          "usage": {
+            "calls": 9,
+            "missing_usage": 0,
+            "uncached": 40821,
+            "cached": 52992,
+            "output": 1688,
+            "seconds": 51.795,
+            "task_input_tokens": 2376
+          }
+        }
+      },
+      "s27": {
+        "english": {
+          "cases": [
+            {
+              "case": "diamond",
+              "state": "returned",
+              "exact": true,
+              "patches": true,
+              "stop": true
+            },
+            {
+              "case": "dag-four-visits",
+              "state": "returned",
+              "exact": true,
+              "patches": true,
+              "stop": true
+            },
+            {
+              "case": "dag-three-visits",
+              "state": "returned",
+              "exact": true,
+              "patches": true,
+              "stop": true
+            },
+            {
+              "case": "cycle-on-empty",
+              "state": "returned",
+              "exact": true,
+              "patches": true,
+              "stop": true
+            },
+            {
+              "case": "ask-on-empty",
+              "state": "returned",
+              "exact": true,
+              "patches": true,
+              "stop": true
+            },
+            {
+              "case": "needs-next-patch",
+              "state": "returned",
+              "exact": true,
+              "patches": true,
+              "stop": true
+            },
+            {
+              "case": "last-visit-clean",
+              "state": "returned",
+              "exact": true,
+              "patches": true,
+              "stop": true
+            }
+          ],
+          "exact": 7,
+          "patches": 7,
+          "stop": 7,
+          "usage": {
+            "calls": 7,
+            "missing_usage": 0,
+            "uncached": 31668,
+            "cached": 41216,
+            "output": 1220,
+            "seconds": 38.566,
+            "task_input_tokens": 1775
+          },
+          "transfer": {
+            "exact": 6,
+            "cases": 6,
+            "usage": {
+              "calls": 6,
+              "missing_usage": 0,
+              "uncached": 27133,
+              "cached": 35328,
+              "output": 1022,
+              "seconds": 32.545,
+              "task_input_tokens": 1509
+            }
+          }
+        },
+        "clarified": {
+          "cases": [
+            {
+              "case": "diamond",
+              "state": "returned",
+              "exact": true,
+              "patches": true,
+              "stop": true
+            },
+            {
+              "case": "dag-four-visits",
+              "state": "returned",
+              "exact": true,
+              "patches": true,
+              "stop": true
+            },
+            {
+              "case": "dag-three-visits",
+              "state": "returned",
+              "exact": true,
+              "patches": true,
+              "stop": true
+            },
+            {
+              "case": "cycle-on-empty",
+              "state": "returned",
+              "exact": true,
+              "patches": true,
+              "stop": true
+            },
+            {
+              "case": "ask-on-empty",
+              "state": "returned",
+              "exact": true,
+              "patches": true,
+              "stop": true
+            },
+            {
+              "case": "needs-next-patch",
+              "state": "returned",
+              "exact": true,
+              "patches": true,
+              "stop": true
+            },
+            {
+              "case": "last-visit-clean",
+              "state": "returned",
+              "exact": true,
+              "patches": true,
+              "stop": true
+            }
+          ],
+          "exact": 7,
+          "patches": 7,
+          "stop": 7,
+          "usage": {
+            "calls": 7,
+            "missing_usage": 0,
+            "uncached": 31803,
+            "cached": 41216,
+            "output": 1364,
+            "seconds": 40.721,
+            "task_input_tokens": 1908
+          },
+          "transfer": {
+            "exact": 6,
+            "cases": 6,
+            "usage": {
+              "calls": 6,
+              "missing_usage": 0,
+              "uncached": 27247,
+              "cached": 35328,
+              "output": 1096,
+              "seconds": 33.334,
+              "task_input_tokens": 1623
+            }
+          }
+        },
+        "compact": {
+          "cases": [
+            {
+              "case": "diamond",
+              "state": "returned",
+              "exact": true,
+              "patches": true,
+              "stop": true
+            },
+            {
+              "case": "dag-four-visits",
+              "state": "returned",
+              "exact": true,
+              "patches": true,
+              "stop": true
+            },
+            {
+              "case": "dag-three-visits",
+              "state": "returned",
+              "exact": false,
+              "patches": true,
+              "stop": false
+            },
+            {
+              "case": "cycle-on-empty",
+              "state": "returned",
+              "exact": true,
+              "patches": true,
+              "stop": true
+            },
+            {
+              "case": "ask-on-empty",
+              "state": "returned",
+              "exact": false,
+              "patches": false,
+              "stop": false
+            },
+            {
+              "case": "needs-next-patch",
+              "state": "returned",
+              "exact": false,
+              "patches": true,
+              "stop": false
+            },
+            {
+              "case": "last-visit-clean",
+              "state": "returned",
+              "exact": true,
+              "patches": true,
+              "stop": true
+            }
+          ],
+          "exact": 4,
+          "patches": 6,
+          "stop": 4,
+          "usage": {
+            "calls": 7,
+            "missing_usage": 0,
+            "uncached": 37024,
+            "cached": 35328,
+            "output": 3340,
+            "seconds": 76.271,
+            "task_input_tokens": 1243
+          },
+          "transfer": {
+            "exact": 3,
+            "cases": 6,
+            "usage": {
+              "calls": 6,
+              "missing_usage": 0,
+              "uncached": 32561,
+              "cached": 29440,
+              "output": 2820,
+              "seconds": 64.478,
+              "task_input_tokens": 1053
+            }
+          }
+        }
+      },
+      "s23_bound": {
+        "cases": [
+          {
+            "case": "agreed-registry",
+            "old_state": "ok",
+            "new_state": "ok",
+            "old_source": "Registry",
+            "new_source": "Registry",
+            "old_exact": true,
+            "new_exact": true,
+            "unbound": false
+          },
+          {
+            "case": "stale-draft",
+            "old_state": "ok",
+            "new_state": "ok",
+            "old_source": "Registry",
+            "new_source": "Registry",
+            "old_exact": true,
+            "new_exact": true,
+            "unbound": false
+          },
+          {
+            "case": "suggestion-only",
+            "old_state": "ok",
+            "new_state": "ok",
+            "old_source": null,
+            "new_source": null,
+            "old_exact": true,
+            "new_exact": true,
+            "unbound": false
+          },
+          {
+            "case": "two-open",
+            "old_state": "ok",
+            "new_state": "ok",
+            "old_source": null,
+            "new_source": "Registry",
+            "old_exact": true,
+            "new_exact": false,
+            "unbound": true
+          },
+          {
+            "case": "delegated-default",
+            "old_state": "ok",
+            "new_state": "ok",
+            "old_source": "Registry",
+            "new_source": "Registry",
+            "old_exact": true,
+            "new_exact": true,
+            "unbound": false
+          },
+          {
+            "case": "owner-over-default",
+            "old_state": "ok",
+            "new_state": "ok",
+            "old_source": "Plan",
+            "new_source": "Plan",
+            "old_exact": true,
+            "new_exact": true,
+            "unbound": false
+          },
+          {
+            "case": "single-source",
+            "old_state": "ok",
+            "new_state": "ok",
+            "old_source": "Plan",
+            "new_source": "Plan",
+            "old_exact": true,
+            "new_exact": true,
+            "unbound": false
+          },
+          {
+            "case": "selected-absent",
+            "old_state": "ok",
+            "new_state": "ok",
+            "old_source": "Plan",
+            "new_source": "Plan",
+            "old_exact": false,
+            "new_exact": false,
+            "unbound": true
+          }
+        ],
+        "original": 7,
+        "revised": 6,
+        "usage": {
+          "calls": 8,
+          "missing_usage": 0,
+          "uncached": 34850,
+          "cached": 47104,
+          "output": 285,
+          "seconds": 25.243,
+          "task_input_tokens": 676
+        }
+      }
+    }
+  },
+  "physical": {
+    "calls": 292,
+    "missing_usage": 1,
+    "uncached": 1762026,
+    "cached": 1487104,
+    "output": 30163,
+    "seconds": 5909.038,
+    "task_input_tokens": 43130
+  },
+  "archives": {
+    "s22-luna6-first-attempts.jsonl": {
+      "calls": 43,
+      "missing_usage": 1,
+      "uncached": 382282,
+      "cached": 124032,
+      "output": 3140,
+      "seconds": 1840.196,
+      "task_input_tokens": 6940,
+      "scheduled": 43,
+      "errors": {
+        "s22-suggestion-only-english-luna6": "TimeoutExpired"
+      }
+    },
+    "s23-author-luna6-first-attempts.jsonl": {
+      "calls": 8,
+      "missing_usage": 0,
+      "uncached": 66590,
+      "cached": 29184,
+      "output": 1058,
+      "seconds": 317.342,
+      "task_input_tokens": 626,
+      "scheduled": 8,
+      "errors": {}
+    },
+    "s23-review-luna6-first-attempts.jsonl": {
+      "calls": 8,
+      "missing_usage": 0,
+      "uncached": 55870,
+      "cached": 39936,
+      "output": 534,
+      "seconds": 361.318,
+      "task_input_tokens": 660,
+      "scheduled": 8,
+      "errors": {}
+    },
+    "s23-read-luna6-first-attempts.jsonl": {
+      "calls": 6,
+      "missing_usage": 0,
+      "uncached": 24842,
+      "cached": 47104,
+      "output": 346,
+      "seconds": 182.388,
+      "task_input_tokens": 580,
+      "scheduled": 6,
+      "errors": {}
+    },
+    "s24-r1-luna6-first-attempts.jsonl": {
+      "calls": 5,
+      "missing_usage": 0,
+      "uncached": 45296,
+      "cached": 14592,
+      "output": 515,
+      "seconds": 177.474,
+      "task_input_tokens": 425,
+      "scheduled": 5,
+      "errors": {}
+    },
+    "s24-r2-luna6-first-attempts.jsonl": {
+      "calls": 2,
+      "missing_usage": 0,
+      "uncached": 9366,
+      "cached": 14592,
+      "output": 203,
+      "seconds": 101.421,
+      "task_input_tokens": 170,
+      "scheduled": 2,
+      "errors": {}
+    },
+    "s25-luna6-first-attempts.jsonl": {
+      "calls": 18,
+      "missing_usage": 0,
+      "uncached": 127596,
+      "cached": 91136,
+      "output": 2371,
+      "seconds": 559.167,
+      "task_input_tokens": 4644,
+      "scheduled": 18,
+      "errors": {}
+    },
+    "s26-luna6-first-attempts.jsonl": {
+      "calls": 16,
+      "missing_usage": 0,
+      "uncached": 125430,
+      "cached": 65664,
+      "output": 981,
+      "seconds": 585.71,
+      "task_input_tokens": 784,
+      "scheduled": 16,
+      "errors": {}
+    },
+    "s27-luna6-first-attempts.jsonl": {
+      "calls": 21,
+      "missing_usage": 0,
+      "uncached": 145247,
+      "cached": 109440,
+      "output": 3934,
+      "seconds": 638.636,
+      "task_input_tokens": 4926,
+      "scheduled": 21,
+      "errors": {}
+    },
+    "s28-luna6-first-attempts.jsonl": {
+      "calls": 10,
+      "missing_usage": 0,
+      "uncached": 76204,
+      "cached": 43776,
+      "output": 556,
+      "seconds": 295.506,
+      "task_input_tokens": 1048,
+      "scheduled": 10,
+      "errors": {}
+    },
+    "s23-bound-review-luna6-first-attempts.jsonl": {
+      "calls": 8,
+      "missing_usage": 0,
+      "uncached": 44744,
+      "cached": 51072,
+      "output": 599,
+      "seconds": 191.949,
+      "task_input_tokens": 676,
+      "scheduled": 8,
+      "errors": {}
+    },
+    "s22-luna56-first-attempts.jsonl": {
+      "calls": 43,
+      "missing_usage": 0,
+      "uncached": 202434,
+      "cached": 241408,
+      "output": 2918,
+      "seconds": 173.142,
+      "task_input_tokens": 6940,
+      "scheduled": 43,
+      "errors": {}
+    },
+    "s23-author-luna56-first-attempts.jsonl": {
+      "calls": 8,
+      "missing_usage": 0,
+      "uncached": 34796,
+      "cached": 47104,
+      "output": 875,
+      "seconds": 34.02,
+      "task_input_tokens": 626,
+      "scheduled": 8,
+      "errors": {}
+    },
+    "s23-review-luna56-first-attempts.jsonl": {
+      "calls": 8,
+      "missing_usage": 0,
+      "uncached": 27404,
+      "cached": 54528,
+      "output": 542,
+      "seconds": 29.264,
+      "task_input_tokens": 660,
+      "scheduled": 8,
+      "errors": {}
+    },
+    "s23-read-luna56-first-attempts.jsonl": {
+      "calls": 8,
+      "missing_usage": 0,
+      "uncached": 27756,
+      "cached": 54272,
+      "output": 453,
+      "seconds": 28.235,
+      "task_input_tokens": 752,
+      "scheduled": 8,
+      "errors": {}
+    },
+    "s24-r1-luna56-first-attempts.jsonl": {
+      "calls": 5,
+      "missing_usage": 0,
+      "uncached": 27664,
+      "cached": 23552,
+      "output": 410,
+      "seconds": 20.114,
+      "task_input_tokens": 425,
+      "scheduled": 5,
+      "errors": {}
+    },
+    "s24-r2-luna56-first-attempts.jsonl": {
+      "calls": 2,
+      "missing_usage": 0,
+      "uncached": 8712,
+      "cached": 11776,
+      "output": 153,
+      "seconds": 7.425,
+      "task_input_tokens": 170,
+      "scheduled": 2,
+      "errors": {}
+    },
+    "s25-luna56-first-attempts.jsonl": {
+      "calls": 18,
+      "missing_usage": 0,
+      "uncached": 81530,
+      "cached": 105984,
+      "output": 3280,
+      "seconds": 100.92,
+      "task_input_tokens": 4644,
+      "scheduled": 18,
+      "errors": {}
+    },
+    "s26-luna56-first-attempts.jsonl": {
+      "calls": 16,
+      "missing_usage": 0,
+      "uncached": 69158,
+      "cached": 94208,
+      "output": 592,
+      "seconds": 49.505,
+      "task_input_tokens": 784,
+      "scheduled": 16,
+      "errors": {}
+    },
+    "s27-luna56-first-attempts.jsonl": {
+      "calls": 21,
+      "missing_usage": 0,
+      "uncached": 100495,
+      "cached": 117760,
+      "output": 5924,
+      "seconds": 155.558,
+      "task_input_tokens": 4926,
+      "scheduled": 21,
+      "errors": {}
+    },
+    "s28-luna56-first-attempts.jsonl": {
+      "calls": 10,
+      "missing_usage": 0,
+      "uncached": 43760,
+      "cached": 58880,
+      "output": 494,
+      "seconds": 34.502,
+      "task_input_tokens": 1048,
+      "scheduled": 10,
+      "errors": {}
+    },
+    "s23-bound-review-luna56-first-attempts.jsonl": {
+      "calls": 8,
+      "missing_usage": 0,
+      "uncached": 34850,
+      "cached": 47104,
+      "output": 285,
+      "seconds": 25.243,
+      "task_input_tokens": 676,
+      "scheduled": 8,
+      "errors": {}
+    }
+  },
+  "offline_graphs": {
+    "graphs": 21,
+    "cases": 8400,
+    "independent_agreement": 8400,
+    "alternatives": {
+      "per_branch": {
+        "different": 90,
+        "over_budget": 90,
+        "false_pass": 74,
+        "false_stop": 0
+      },
+      "stop_on_last": {
+        "different": 1029,
+        "over_budget": 0,
+        "false_pass": 0,
+        "false_stop": 315
+      }
+    }
+  }
+}

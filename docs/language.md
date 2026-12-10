@@ -27,6 +27,12 @@ Programs are versioned text. M0 uses named fields to preserve source identity. I
 
 The primary arm sends the raw candidate to the model. English expansion is a separate control. A host-side interpreter can supply a reference answer for test fixtures. It must not replace the participant in a measured arm. A tool request in a program or answer grants no authority. The host controls tool access. On delegation it must explicitly supply the child's instructions.
 
+## Input gates and revision
+
+The author of a draft can be a person, a person assisted by a model, or a delegated model. Keep the owner-approved scope and source separately from the proposed wording. A local gate can resolve a typed binding, ask for a missing choice, or pass an approved brief with the original L1. A separate model can interpret a new free-form owner amendment when the host only knows that it changed. For a clear read-only instruction, direct dispatch is also a candidate.
+
+The experimental `[gate source]` and `[gate tree]` spellings carry local legends. The latter asks for a proposed patch list and a stop reason. A recursive host checks each patch against the original owner decision, shares allowances across siblings and stops on a repeated active node. Previously completed nodes can be reused. A later model turn requires remaining host budget, a verifiable discrepancy and information capable of resolving it. The language can express this procedure today through L0. [Source-gate preview](../experiments/gate_trial.py) · [Gate comparisons and measured trade-offs](../results/input-gates.pl.md)
+
 ## Longer-term uses
 
 1. **Compact instructions.** Measure a full metaprompt first, including its local legend.

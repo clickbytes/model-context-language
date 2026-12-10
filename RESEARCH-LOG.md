@@ -4,7 +4,13 @@
 
 | Month | Work recorded |
 |---|---|
-| [December 2026](journal/2026-12.md) | Initial metaprompts, H1–H10 handoffs, R1–R3 representations and syntax studies across two Luna profiles |
+| [December 2026](journal/2026-12.md) | Initial metaprompts, H1–H10 handoffs, R1–R3 representations, syntax studies and S22–S28 input gates across two Luna profiles |
+
+## Input gates, owner decisions and recursive briefs
+
+![Source routing, worker handoffs and bounded repair on matched cases](docs/figures/input-gates.png)
+
+S22 resolved twelve source decisions per profile with seven model reads and five local questions. S23 followed a machine proposal into a second model and separated source selection from answer quality. S24 compared one and two repair calls with direct local binding. S25 and S27 tested whether a single metaprompt could describe visiting, repairing and stopping on a graph. S26 isolated an undisclosed owner preference. S28 tested a selective reviewer when the host only knows that a new free-form owner amendment arrived. [Session report in Polish](results/input-gates.pl.md) · [Preregistered comparisons](experiments/gate-protocol.md) · [All denominators, attempts and client usage](results/input-gates.json)
 
 ## How query complexity changes the comparison with standard English
 

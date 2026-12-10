@@ -7,6 +7,7 @@ import json
 import dual_reads
 import gate_bound_review
 import gate_chain as chain
+from gate_invariants import enumerate_graphs
 from gate_session import STAGES
 import gate_transfer
 import gate_tree as tree
@@ -382,7 +383,12 @@ def make(encoder, raw=False):
                         )
     if len({c["id"] for c in physical}) != len(physical):
         raise ValueError("Duplicate physical attempt")
-    return dict(profiles=profiles, physical=cost(physical, encoder), archives=archive)
+    return dict(
+        profiles=profiles,
+        physical=cost(physical, encoder),
+        archives=archive,
+        offline_graphs=enumerate_graphs(),
+    )
 
 
 def plot(report, path):
