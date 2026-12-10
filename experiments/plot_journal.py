@@ -3,6 +3,9 @@ import json
 import matplotlib.pyplot as plt
 import tiktoken
 
+import dual_followup_report
+import dual_packet_frontier
+import dual_report
 import handoff
 import handoff_projection
 import metaprompt_short
@@ -96,3 +99,13 @@ if __name__ == "__main__":
     session = {name: json.loads((handoff.ROOT / "results" / (name + ".json")).read_bytes())
                for name in ("s3-permutations", "s4-positional", "s5-deferred", "s6-transfer", "s7-index")}
     replay_permutations.all_plots(session, FIGURES)
+    dual = json.loads((handoff.ROOT / "results/dual-read-matrix.json").read_bytes())
+    dual_report.plot_readers(dual, FIGURES / "dual-reads.png")
+    dual_report.plot_guard(dual, FIGURES / "dual-read-guard.png")
+    dual_report.plot_short(dual, FIGURES / "dual-read-cost.png")
+    followup = json.loads((handoff.ROOT / "results/dual-read-followup.json").read_bytes())
+    dual_followup_report.plot(followup, FIGURES / "dual-read-programs.png")
+    retention = json.loads((handoff.ROOT / "results/dual-read-retention.json").read_bytes())
+    dual_packet_frontier.plot(retention, FIGURES / "dual-read-retention.png")
+    witness = json.loads((handoff.ROOT / "results/dual-read-witness.json").read_bytes())
+    dual_followup_report.plot_clause_and_packet_trials(followup, witness, FIGURES / "dual-read-transfer.png")

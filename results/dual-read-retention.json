@@ -674,5 +674,265 @@
       "mean_payload_tokens": 4.997067448680352,
       "counterexamples": {}
     }
+  },
+  "deferred_reads": [
+    "last",
+    "last_OK",
+    "last_WAIT",
+    "all_three"
+  ],
+  "deferred_matrix": {
+    "suffix_2": {
+      "worlds": 341,
+      "distinct_packets": 21,
+      "unambiguous": {
+        "last": 341,
+        "last_OK": 257,
+        "last_WAIT": 257,
+        "all_three": 173
+      },
+      "mean_payload_tokens": 10.912023460410557,
+      "counterexamples": {
+        "last_WAIT": {
+          "same_packet": [
+            [
+              "OK",
+              "A"
+            ],
+            [
+              "OK",
+              "A"
+            ]
+          ],
+          "histories": [
+            [
+              [
+                "OK",
+                "A"
+              ],
+              [
+                "OK",
+                "A"
+              ]
+            ],
+            [
+              [
+                "WAIT",
+                "A"
+              ],
+              [
+                "OK",
+                "A"
+              ],
+              [
+                "OK",
+                "A"
+              ]
+            ]
+          ],
+          "different_keys": [
+            null,
+            "A"
+          ]
+        },
+        "all_three": {
+          "same_packet": [
+            [
+              "OK",
+              "A"
+            ],
+            [
+              "OK",
+              "A"
+            ]
+          ],
+          "histories": [
+            [
+              [
+                "OK",
+                "A"
+              ],
+              [
+                "OK",
+                "A"
+              ]
+            ],
+            [
+              [
+                "WAIT",
+                "A"
+              ],
+              [
+                "OK",
+                "A"
+              ],
+              [
+                "OK",
+                "A"
+              ]
+            ]
+          ],
+          "different_keys": [
+            [
+              "A",
+              "A",
+              null
+            ],
+            [
+              "A",
+              "A",
+              "A"
+            ]
+          ]
+        },
+        "last_OK": {
+          "same_packet": [
+            [
+              "WAIT",
+              "A"
+            ],
+            [
+              "WAIT",
+              "A"
+            ]
+          ],
+          "histories": [
+            [
+              [
+                "WAIT",
+                "A"
+              ],
+              [
+                "WAIT",
+                "A"
+              ]
+            ],
+            [
+              [
+                "OK",
+                "A"
+              ],
+              [
+                "WAIT",
+                "A"
+              ],
+              [
+                "WAIT",
+                "A"
+              ]
+            ]
+          ],
+          "different_keys": [
+            null,
+            "A"
+          ]
+        }
+      }
+    },
+    "witness_rows": {
+      "worlds": 341,
+      "distinct_packets": 9,
+      "unambiguous": {
+        "last": 341,
+        "last_OK": 341,
+        "last_WAIT": 171,
+        "all_three": 171
+      },
+      "mean_payload_tokens": 8.038123167155426,
+      "counterexamples": {
+        "last_WAIT": {
+          "same_packet": [
+            [
+              "OK",
+              "A"
+            ]
+          ],
+          "histories": [
+            [
+              [
+                "OK",
+                "A"
+              ]
+            ],
+            [
+              [
+                "WAIT",
+                "A"
+              ],
+              [
+                "OK",
+                "A"
+              ]
+            ]
+          ],
+          "different_keys": [
+            null,
+            "A"
+          ]
+        },
+        "all_three": {
+          "same_packet": [
+            [
+              "OK",
+              "A"
+            ]
+          ],
+          "histories": [
+            [
+              [
+                "OK",
+                "A"
+              ]
+            ],
+            [
+              [
+                "WAIT",
+                "A"
+              ],
+              [
+                "OK",
+                "A"
+              ]
+            ]
+          ],
+          "different_keys": [
+            [
+              "A",
+              "A",
+              null
+            ],
+            [
+              "A",
+              "A",
+              "A"
+            ]
+          ]
+        }
+      }
+    },
+    "full": {
+      "worlds": 341,
+      "distinct_packets": 341,
+      "unambiguous": {
+        "last": 341,
+        "last_OK": 341,
+        "last_WAIT": 341,
+        "all_three": 341
+      },
+      "mean_payload_tokens": 19.35777126099707,
+      "counterexamples": {}
+    },
+    "last_per_status": {
+      "worlds": 341,
+      "distinct_packets": 13,
+      "unambiguous": {
+        "last": 341,
+        "last_OK": 341,
+        "last_WAIT": 341,
+        "all_three": 341
+      },
+      "mean_payload_tokens": 10.090909090909092,
+      "counterexamples": {}
+    }
   }
 }

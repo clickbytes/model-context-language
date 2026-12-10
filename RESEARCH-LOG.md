@@ -14,6 +14,14 @@ On the same ordered payload, retrieving the last entry and retrieving the last c
 
 R3 enumerates 341 histories of up to four events. The last two chronological rows determine both answers in 257 histories. Keeping the last row and the last qualifying row determines both answers in all 341 at 8.04 mean L1 tokens. The calculation counts possible source histories and includes concrete ambiguity witnesses. [Data, assumptions and reproduction command](results/dual-read-retention.pl.md)
 
+![S14 joint success by spelling and order, and S15 input tokens per two-answer job](docs/figures/dual-read-programs.png)
+
+S15 used 12 held-back fixtures, including reads of different fields from different rows. One two-query program and two separate calls both passed 12/12 on each profile. Bundling reduced mean application input per job from 109.83 to 66.50 tokens. S17 independently reduced the single qualifying read to 36.875 tokens on the same 16 historical packets, passing all 16 and eight fresh challenges per profile. [Measured matrices, source data and reproduction](results/dual-read-continuation.pl.md)
+
+![S16 clause order and S18 results crossing full or projected packets with words or a query legend](docs/figures/dual-read-transfer.png)
+
+S18 compared eight new histories using two spellings and either the whole packet or the last row plus the last qualifying row, when present. Both spellings passed 8/8 per profile on the selected rows. Each saved 14.625 mean application input tokens relative to its full-packet control. [Matched cases and transport accounting](results/dual-read-witness.json)
+
 ## Live permutations of syntax, fields and source order
 
 ![S4 compares full and projected inputs on two instructions. Each arm saw the same eight source histories and two questions.](docs/figures/s4-positional.png)

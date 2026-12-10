@@ -1,14 +1,16 @@
-"""Rebuild S8–S17 keys from delivered L1 and independently audit each physical attempt."""
+"""Rebuild S8–S18 keys from delivered L1 and independently audit each physical attempt."""
 
 import argparse
 from collections import Counter
 import json
+from pathlib import Path
 
 import compact_confirmation
 import dual_permutations
 import dual_reads
 import guarded_last
 import handoff
+from handoff_cost import text_size, usage
 import note_permutations
 import paired_read_programs
 import selector_clause_order
@@ -76,11 +78,15 @@ def key(study, assignment, payload):
             "qualified_first": [qualified, single],
         }[r["package"]]
     if study == 18:
-        index, fixture = next((i, c) for i, c in enumerate(witness_transfer.CASES) if c[0] == r["case"])
+        index, fixture = next(
+            (i, c) for i, c in enumerate(witness_transfer.CASES) if c[0] == r["case"]
+        )
         _, label, _, fields, _ = fixture
         layout = paired_read_programs.LAYOUTS[index % 6]
-        return [read(payload, layout.index(fields[0])),
-                read(payload, layout.index(fields[1]), (layout.index("status"), label))]
+        return [
+            read(payload, layout.index(fields[0])),
+            read(payload, layout.index(fields[1]), (layout.index("status"), label)),
+        ]
     if r["split"] == "historical":
         return read(payload, 1, (0, "CONFIRMED"))
     bank = {
@@ -121,6 +127,16 @@ def assignments(study, encoder):
 
 def verify_raw(capture, path, threads):
     raw = json.loads(path.read_bytes())
+    responses = [
+        e["item"]["text"]
+        for e in raw["events"]
+        if e["type"] == "item.completed" and e["item"].get("type") == "agent_message"
+    ]
+    token_events = [e["usage"] for e in raw["events"] if e["type"] == "turn.completed"]
+    if responses != [capture["answer"]] or token_events != [capture["usage"]]:
+        raise ValueError(
+            f"{path.stem}: terminal answer or usage differs from event stream"
+        )
     for name in (
         "id",
         "client",
@@ -152,6 +168,7 @@ def audit(through, with_raw, encoder):
     all_ids = set()
     threads = set()
     totals = {}
+    periods = {"preceding_s8_s9": [], "current_s10_onward": []}
     for study in range(8, through + 1):
         label = f"s{study}"
         base = assignments(study, encoder)
@@ -160,6 +177,9 @@ def audit(through, with_raw, encoder):
             path = dual_reads.path(label, profile)
             grid = {r["id"]: r for r in dual_reads.profiled(label, profile, base)}
             caps = handoff.read(path)
+            periods["preceding_s8_s9" if study < 10 else "current_s10_onward"].extend(
+                caps
+            )
             if len(caps) != len(grid) or {c["id"] for c in caps} != set(grid):
                 raise ValueError(
                     f"{label}/{profile}: incomplete or repeated assignments"
@@ -193,6 +213,13 @@ def audit(through, with_raw, encoder):
         totals[label] = dict(counter)
     return {
         "studies": totals,
+        "periods": {
+            name: {
+                "application_input": sum(text_size(encoder, c) for c in caps),
+                "transport_usage": usage(caps),
+            }
+            for name, caps in periods.items()
+        },
         "distinct_physical_ids": len(all_ids),
         "distinct_raw_threads": len(threads) if with_raw else None,
     }
@@ -203,14 +230,16 @@ if __name__ == "__main__":
 
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument("--through", type=int, choices=range(8, 19), default=18)
+    cli.add_argument("--output", type=Path, help="Write the audit as canonical JSON.")
     cli.add_argument(
         "--raw",
         action="store_true",
         help="Also match the original private client records.",
     )
     args = cli.parse_args()
-    print(
-        json.dumps(
-            audit(args.through, args.raw, tiktoken.get_encoding("o200k_base")), indent=2
-        )
+    serialized = json.dumps(
+        audit(args.through, args.raw, tiktoken.get_encoding("o200k_base")), indent=2
     )
+    if args.output:
+        args.output.write_text(serialized + "\n", encoding="utf-8", newline="\n")
+    print(serialized)

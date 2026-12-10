@@ -1,0 +1,179 @@
+{
+  "profiles": {
+    "luna6": {
+      "matrix": {
+        "words/full": {
+          "scores": {
+            "correct": 8
+          },
+          "scheduled": 8,
+          "application_input": 565,
+          "transport_usage": {
+            "calls": 8,
+            "missing_usage": 0,
+            "uncached": 32938,
+            "cached": 61696,
+            "output": 1278,
+            "seconds": 61.124
+          }
+        },
+        "words/witness": {
+          "scores": {
+            "correct": 8
+          },
+          "scheduled": 8,
+          "application_input": 448,
+          "transport_usage": {
+            "calls": 8,
+            "missing_usage": 0,
+            "uncached": 37226,
+            "cached": 58368,
+            "output": 1338,
+            "seconds": 66.771
+          }
+        },
+        "instructions/full": {
+          "scores": {
+            "correct": 7,
+            "wrong": 1
+          },
+          "scheduled": 8,
+          "application_input": 629,
+          "transport_usage": {
+            "calls": 8,
+            "missing_usage": 0,
+            "uncached": 51997,
+            "cached": 43776,
+            "output": 780,
+            "seconds": 59.215
+          }
+        },
+        "instructions/witness": {
+          "scores": {
+            "correct": 8
+          },
+          "scheduled": 8,
+          "application_input": 512,
+          "transport_usage": {
+            "calls": 8,
+            "missing_usage": 0,
+            "uncached": 37294,
+            "cached": 58368,
+            "output": 677,
+            "seconds": 54.331
+          }
+        }
+      },
+      "discordances": {
+        "words": {
+          "full_only_correct": [],
+          "witness_only_correct": []
+        },
+        "instructions": {
+          "full_only_correct": [],
+          "witness_only_correct": [
+            "booleans"
+          ]
+        }
+      },
+      "physical": {
+        "calls": 32,
+        "missing_usage": 0,
+        "uncached": 159455,
+        "cached": 222208,
+        "output": 4073,
+        "seconds": 241.441
+      }
+    },
+    "luna56": {
+      "matrix": {
+        "words/full": {
+          "scores": {
+            "correct": 7,
+            "wrong": 1
+          },
+          "scheduled": 8,
+          "application_input": 565,
+          "transport_usage": {
+            "calls": 8,
+            "missing_usage": 0,
+            "uncached": 33662,
+            "cached": 47104,
+            "output": 1140,
+            "seconds": 60.372
+          }
+        },
+        "words/witness": {
+          "scores": {
+            "correct": 8
+          },
+          "scheduled": 8,
+          "application_input": 448,
+          "transport_usage": {
+            "calls": 8,
+            "missing_usage": 0,
+            "uncached": 34616,
+            "cached": 47104,
+            "output": 1528,
+            "seconds": 68.373
+          }
+        },
+        "instructions/full": {
+          "scores": {
+            "correct": 8
+          },
+          "scheduled": 8,
+          "application_input": 629,
+          "transport_usage": {
+            "calls": 8,
+            "missing_usage": 0,
+            "uncached": 34801,
+            "cached": 47104,
+            "output": 858,
+            "seconds": 58.877
+          }
+        },
+        "instructions/witness": {
+          "scores": {
+            "correct": 8
+          },
+          "scheduled": 8,
+          "application_input": 512,
+          "transport_usage": {
+            "calls": 8,
+            "missing_usage": 0,
+            "uncached": 34678,
+            "cached": 47104,
+            "output": 870,
+            "seconds": 53.625
+          }
+        }
+      },
+      "discordances": {
+        "words": {
+          "full_only_correct": [],
+          "witness_only_correct": [
+            "empty"
+          ]
+        },
+        "instructions": {
+          "full_only_correct": [],
+          "witness_only_correct": []
+        }
+      },
+      "physical": {
+        "calls": 32,
+        "missing_usage": 0,
+        "uncached": 137757,
+        "cached": 188416,
+        "output": 4396,
+        "seconds": 241.248
+      }
+    }
+  },
+  "scheduled": 64,
+  "gate_by_style": {
+    "words": true,
+    "instructions": true
+  }
+}

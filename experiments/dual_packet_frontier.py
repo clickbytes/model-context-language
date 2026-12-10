@@ -41,26 +41,52 @@ def encode(value):
 
 def report(encoder):
     groups = defaultdict(lambda: defaultdict(list))
+    deferred = defaultdict(lambda: defaultdict(list))
+    deferred_reads = ("last", "last_OK", "last_WAIT", "all_three")
     for length in range(5):
         for rows in product(EVENTS, repeat=length):
             last = rows[-1][1] if rows else None
             qualified = next(
                 (v for status, v in reversed(rows) if status == "OK"), None
             )
-            for name, packet in packets(rows).items():
+            saved = packets(rows)
+            for name, packet in saved.items():
                 groups[name][encode(packet)].append(
                     (rows, (last, qualified, (last, qualified)))
                 )
+            latest_per_status = {status: i for i, (status, _) in enumerate(rows)}
+            waiting = next(
+                (v for status, v in reversed(rows) if status == "WAIT"), None
+            )
+            keys = (last, qualified, waiting)
+            variants = {
+                name: saved[name] for name in ("suffix_2", "witness_rows", "full")
+            }
+            variants["last_per_status"] = [
+                rows[i] for i in sorted(latest_per_status.values())
+            ]
+            for name, packet in variants.items():
+                deferred[name][encode(packet)].append((rows, (*keys, keys)))
+    return {
+        "max_length": 4,
+        "events": EVENTS,
+        "reads": READS,
+        "matrix": summarize(groups, READS, encoder),
+        "deferred_reads": deferred_reads,
+        "deferred_matrix": summarize(deferred, deferred_reads, encoder),
+    }
 
+
+def summarize(groups, reads, encoder):
     matrix = {}
     for name, classes in groups.items():
-        counts = dict.fromkeys(READS, 0)
+        counts = dict.fromkeys(reads, 0)
         examples = {}
         tokens = worlds = 0
         for wire, members in classes.items():
             worlds += len(members)
             tokens += len(members) * len(encoder.encode(wire))
-            for j, read in enumerate(READS):
+            for j, read in enumerate(reads):
                 first_rows, first_keys = members[0]
                 mismatch = next(
                     (
@@ -85,7 +111,7 @@ def report(encoder):
             "mean_payload_tokens": tokens / worlds,
             "counterexamples": examples,
         }
-    return {"max_length": 4, "events": EVENTS, "reads": READS, "matrix": matrix}
+    return matrix
 
 
 def plot(data, dest):

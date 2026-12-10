@@ -26,6 +26,19 @@ W wariancie „wszystkie wiersze OK” ostatnia wartość jest jednoznaczna w 16
 
 Koszt oznacza tokeny skompaktowanego JSON w L1 pod `o200k_base`. Do oceny wdrożenia potrzebny jest jeszcze pełny koszt L0, wybrania wierszy i ewentualnego dostępu do źródła. W tym zestawieniu liczba wywołań modelu wynosi zero. [Macierz z parami źródeł dającymi nierozróżnialne pakiety](dual-read-retention.json) · [Generator](../experiments/dual_packet_frontier.py) · [Szersza macierz obiektów, kotwic, relacji i wątków](../experiments/expanded-matrices.pl.md)
 
+## Gdy następne pytanie może się zmienić
+
+W dodatkowym przeliczeniu odbiorca może po wysyłce zapytać również o ostatnią wartość ze statusem `WAIT`. Obowiązują te same 341 historii, wartości i reguły liczenia.
+
+| Pakiet | Ostatni wpis | Ostatnie OK | Ostatnie WAIT | Wszystkie trzy | Średnie tokeny L1 |
+|---|---:|---:|---:|---:|---:|
+| Dwa ostatnie wiersze | 341 | 257 | 257 | 173 | 10,91 |
+| Ostatni wpis i ostatnie OK | 341 | 341 | 171 | 171 | 8,04 |
+| Ostatni wiersz każdego statusu, zachowana chronologia | 341 | 341 | 341 | 341 | 10,09 |
+| Pełna historia | 341 | 341 | 341 | 341 | 19,36 |
+
+Przy dwóch możliwych statusach koszt gotowości na dodatkowe pytanie wyniósł tu średnio 2,05 tokena L1 względem wariantu wyspecjalizowanego pod `OK`. W uporządkowanej historii po jednym ostatnim wierszu każdej klasy wystarcza do dowolnego pytania o ostatni wiersz tej klasy. Liczba potrzebnych wierszy zależy wówczas od liczby występujących statusów. Pytanie o przedostatni wpis lub o liczbę zmian wymagałoby dalszej informacji.
+
 ```sh
 uv run --no-project --with tiktoken==0.12.0 --with matplotlib==3.10.8 python experiments/dual_packet_frontier.py --figure docs/figures/dual-read-retention.png
 ```

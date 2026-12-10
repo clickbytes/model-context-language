@@ -1,0 +1,96 @@
+{
+  "studies": {
+    "s8": {
+      "physical": 120,
+      "client_exclusions": 4,
+      "terminal_correct": 120,
+      "strict_correct": 116
+    },
+    "s9": {
+      "physical": 432,
+      "client_exclusions": 7,
+      "terminal_correct": 429,
+      "strict_correct": 422
+    },
+    "s10": {
+      "physical": 48,
+      "client_exclusions": 0,
+      "terminal_correct": 47,
+      "strict_correct": 47
+    },
+    "s11": {
+      "physical": 144,
+      "client_exclusions": 0,
+      "terminal_correct": 142,
+      "strict_correct": 142
+    },
+    "s12": {
+      "physical": 96,
+      "client_exclusions": 0,
+      "terminal_correct": 96,
+      "strict_correct": 96
+    },
+    "s13": {
+      "physical": 112,
+      "client_exclusions": 0,
+      "terminal_correct": 110,
+      "strict_correct": 110
+    },
+    "s14": {
+      "physical": 480,
+      "client_exclusions": 0,
+      "terminal_correct": 473,
+      "strict_correct": 473
+    },
+    "s15": {
+      "physical": 72,
+      "client_exclusions": 0,
+      "terminal_correct": 72,
+      "strict_correct": 72
+    },
+    "s16": {
+      "physical": 112,
+      "client_exclusions": 0,
+      "terminal_correct": 112,
+      "strict_correct": 112
+    },
+    "s17": {
+      "physical": 64,
+      "client_exclusions": 0,
+      "terminal_correct": 64,
+      "strict_correct": 64
+    },
+    "s18": {
+      "physical": 64,
+      "client_exclusions": 0,
+      "terminal_correct": 62,
+      "strict_correct": 62
+    }
+  },
+  "periods": {
+    "preceding_s8_s9": {
+      "application_input": 35556,
+      "transport_usage": {
+        "calls": 552,
+        "missing_usage": 0,
+        "uncached": 2474577,
+        "cached": 3639936,
+        "output": 26618,
+        "seconds": 3208.477
+      }
+    },
+    "current_s10_onward": {
+      "application_input": 64406,
+      "transport_usage": {
+        "calls": 1192,
+        "missing_usage": 0,
+        "uncached": 5841682,
+        "cached": 7346816,
+        "output": 115488,
+        "seconds": 7945.521
+      }
+    }
+  },
+  "distinct_physical_ids": 1744,
+  "distinct_raw_threads": null
+}
