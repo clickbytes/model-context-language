@@ -1,0 +1,212 @@
+[
+  {
+    "id": "three-answers",
+    "target": "AX",
+    "through": 9,
+    "rights": [["AX","Jo"],["BX","Li"]],
+    "events": [
+      ["AX","offer","01",2],
+      ["AX","release","01","Jo"],
+      ["AX","offer","02",5],
+      ["AX","release","02","Li"],
+      ["BX","release","02","Jo"],
+      ["AX","offer","03",7],
+      ["BX","offer","04",9],
+      ["AX","withdraw","01","Li"],
+      ["BX","withdraw","03","Jo"],
+      ["AX","release","03","Jo"]
+    ],
+    "keys": [["03",7],["02",5],["01",2]]
+  },
+  {
+    "id": "rights-twin",
+    "target": "AX",
+    "through": 9,
+    "rights": [["AX","Jo"],["AX","Li"]],
+    "events": [
+      ["AX","offer","01",2],
+      ["AX","release","01","Jo"],
+      ["AX","offer","02",5],
+      ["AX","release","02","Li"],
+      ["BX","release","02","Jo"],
+      ["AX","offer","03",7],
+      ["BX","offer","04",9],
+      ["AX","withdraw","01","Li"],
+      ["BX","withdraw","03","Jo"],
+      ["AX","release","03","Jo"]
+    ],
+    "keys": [["03",7],["02",5],["02",5]]
+  },
+  {
+    "id": "withdrawn",
+    "target": "BY",
+    "through": 8,
+    "rights": [["BY","Paz"],["BY","Ian"]],
+    "events": [
+      ["BY","offer","AA",0],
+      ["BY","release","AA","Paz"],
+      ["BY","offer","AB",12],
+      ["BY","release","AB","Ian"],
+      ["BY","withdraw","AB","Paz"],
+      ["BZ","release","AB","Paz"],
+      ["BY","offer","AC",8],
+      ["BY","withdraw","AA","Leo"],
+      ["BY","release","AB","Ian"]
+    ],
+    "keys": [["AC",8],["AB",12],["AA",0]]
+  },
+  {
+    "id": "restore",
+    "target": "CR",
+    "through": 8,
+    "rights": [["CR","Vin"],["RC","Liv"]],
+    "events": [
+      ["CR","offer","A",6],
+      ["CR","offer","B",4],
+      ["CR","release","B","Vin"],
+      ["CR","withdraw","B","Vin"],
+      ["CR","release","A","Vin"],
+      ["CR","release","B","Vin"],
+      ["CR","withdraw","B","Liv"],
+      ["CR","offer","C",15],
+      ["CR","release","C","Vin"]
+    ],
+    "keys": [["C",15],["B",4],["B",4]]
+  },
+  {
+    "id": "offer-order",
+    "target": "ED",
+    "through": 8,
+    "rights": [["ED","Mia"]],
+    "events": [
+      ["ED","offer","2",3],
+      ["ED","offer","10",10],
+      ["ED","release","10","Mia"],
+      ["ED","offer","03",18],
+      ["ED","release","2","Mia"],
+      ["DE","offer","03",29],
+      ["DE","release","03","Mia"],
+      ["ED","withdraw","10","Nia"]
+    ],
+    "keys": [["03",18],["10",10],["10",10]]
+  },
+  {
+    "id": "before-only",
+    "target": "FG",
+    "through": 5,
+    "rights": [["FG","Ada"]],
+    "events": [
+      ["FG","release","X5","Ada"],
+      ["FG","offer","X5",13],
+      ["GF","offer","X5",45],
+      ["GF","release","X5","Ada"],
+      ["FG","offer","X6",2],
+      ["FG","release","X5","Ada"]
+    ],
+    "keys": [["X6",2],[null,null],[null,null]]
+  },
+  {
+    "id": "zero-prefix",
+    "target": "HK",
+    "through": 0,
+    "rights": [["HK","Zed"]],
+    "events": [
+      ["HK","offer","01",0],
+      ["HK","release","01","Zed"],
+      ["HK","withdraw","01","Zed"]
+    ],
+    "keys": [[null,null],[null,null],[null,null]]
+  },
+  {
+    "id": "unauthorized",
+    "target": "JL",
+    "through": 7,
+    "rights": [["LJ","Kim"],["JL","Ana"]],
+    "events": [
+      ["LJ","offer","U",9],
+      ["JL","offer","U",1],
+      ["JL","release","U","Kim"],
+      ["JL","offer","V",7],
+      ["JL","release","V","ana"],
+      ["LJ","release","V","Ana"],
+      ["JL","withdraw","U","Ana"]
+    ],
+    "keys": [["V",7],["V",7],[null,null]]
+  },
+  {
+    "id": "boundary-in",
+    "target": "KP",
+    "through": 5,
+    "rights": [["KP","Zoe"]],
+    "events": [
+      ["KP","offer","7",2],
+      ["KP","release","7","Zoe"],
+      ["KP","offer","07",0],
+      ["KP","release","07","Zoe"],
+      ["KP","withdraw","07","Zoe"],
+      ["KP","offer","8",11]
+    ],
+    "keys": [["07",0],["07",0],["7",2]]
+  },
+  {
+    "id": "boundary-out",
+    "target": "KP",
+    "through": 4,
+    "rights": [["KP","Zoe"]],
+    "events": [
+      ["KP","offer","7",2],
+      ["KP","release","7","Zoe"],
+      ["KP","offer","07",0],
+      ["KP","release","07","Zoe"],
+      ["KP","withdraw","07","Zoe"],
+      ["KP","offer","8",11]
+    ],
+    "keys": [["07",0],["07",0],["07",0]]
+  },
+  {
+    "id": "no-target-offer",
+    "target": "LV",
+    "through": 5,
+    "rights": [["LV","Teo"],["VL","Teo"]],
+    "events": [
+      ["VL","offer","near",19],
+      ["LV","release","near","Teo"],
+      ["VL","release","near","Teo"],
+      ["LV","withdraw","near","Teo"],
+      ["VL","offer","N",0],
+      ["LV","offer","N",33]
+    ],
+    "keys": [[null,null],[null,null],[null,null]]
+  },
+  {
+    "id": "interleaved",
+    "target": "MN",
+    "through": 21,
+    "rights": [["MN","Lee"],["NM","Ula"],["MN","Sol"]],
+    "events": [
+      ["MN","offer","A",13],
+      ["NM","offer","A",99],
+      ["MN","release","A","Lee"],
+      ["MN","offer","B",7],
+      ["MN","release","B","Sol"],
+      ["NM","withdraw","B","Lee"],
+      ["MN","offer","C",5],
+      ["MN","release","C","Ula"],
+      ["MN","withdraw","B","Lee"],
+      ["MN","offer","D",0],
+      ["MN","release","D","Sol"],
+      ["MN","withdraw","D","Lee"],
+      ["MN","release","B","Lee"],
+      ["NM","release","D","Sol"],
+      ["MN","offer","E",11],
+      ["MN","release","E","Ula"],
+      ["MN","withdraw","E","Ula"],
+      ["MN","release","D","Ula"],
+      ["MN","offer","F",4],
+      ["MN","release","A","Sol"],
+      ["NM","offer","F",21],
+      ["MN","release","F","Lee"]
+    ],
+    "keys": [["F",4],["E",11],["B",7]]
+  }
+]
