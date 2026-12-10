@@ -1,21 +1,100 @@
 # Model Context Language
 
-**Model Context Language (MCL) explores a buffer between the person or agent specifying a task and the model carrying it out. Today that buffer is a metaprompt.** We express the same task in plain English, with prompt operators, or as a small program. We compare what the model actually delivers and count the input needed for a correct result, including the legend.
+A user asks whether all samples passed inspection. Table A records one failure. Table B records none. Either verdict can be correct. It depends on **which table the user asked the model to trust**. If we shorten that instruction, will the model still use the right table? Will the whole request actually use fewer tokens?
 
-![S27 design example. On the left, a shared graph requires a stop after three visits. On six new graphs full English gave 6/6 exact results on each profile at 251.5 tokens per job. Compact gate tree gave 3/6 at 175.5 tokens. The next comparison isolates the stop-code example.](docs/figures/operator-design.png)
+Model Context Language (MCL) studies whether a metaprompt can carry a person's or an agent's intent in fewer tokens while preserving the answer. We start with an ordinary English instruction, express the same job with operators or a small program, and compare what the model returns. Today the metaprompt sits between the author and the model. The model reads the notation directly.
 
-The failed traversal suggests a specific revision. On the graph above the fourth visit would exceed the allowance. Full English returned `limit` on both profiles. The compact program returned `visit limit` on GPT-6 Luna and `pass` on GPT-5.6 Luna. Both supplied the correct edit. The first answer describes the right boundary in an unexpected format. The second would let the job proceed. An exact-score total hides that distinction. [All three failures and design implications (Polish)](results/operator-design.pl.md) · [GPT-6 first answers](results/s27-luna6-first-attempts.jsonl) · [GPT-5.6 first answers](results/s27-luna56-first-attempts.jsonl)
+<a name="design-a-metaprompt-from-evidence"></a>
 
-## Design a metaprompt from evidence
+## Where the operators live
 
-1. **Write a checkable answer first.** For two conflicting tables, specify the authorized source, the verdict and the fact that justifies it. Switch only the source and verify that the expected verdict changes. [Worked operator example](#a-prompt-with-operators)
-2. **Choose what the reader receives.** Preserve the facts needed for that answer in L1. Write a standard English L0 and one candidate operator or program. Give both the identical packet. [Representation and retention](#what-the-buffer-needs-to-preserve) · [Complete two-query prompt](#a-small-program-in-the-metaprompt)
-3. **Run matched trials and inspect the errors.** Freeze the instructions, packet, output contract and independent key. Measure first-answer correctness, the failed component and the full L0 + L1 cost. Recheck the candidate on new tasks before adopting it. [Experiment protocol](experiments/protocol.md)
-4. **Decide which part to change.** A wrong stop code calls for a contract experiment. A missing owner preference calls for a question. A high token bill on two correct reads suggests testing a bundled prompt. [Next operator permutations](#what-to-permute-next) · [When to insert a gate](#who-writes-the-brief-and-when-should-a-gate-run)
+The inspection example has three parts. **L0** is the metaprompt from the author or orchestrator. It specifies the operation, source and expected output. **L1** is the user's payload. **L2** is the model's answer. The host supplies L0 and L1 separately and treats the contents of L1 as data. A bracketed string inside a source document carries no authority to call a tool. [Language and channel semantics](docs/language.md)
 
-### What the comparisons support
+Here is the complete **L1** used in the first comparison. It stays identical in every version, even when we switch the authorized source.
 
-Scores below count complete jobs on matched cases. Where scores differ by profile, GPT-6 Luna comes first and GPT-5.6 Luna second. Token costs include the legend and payload. The review comparison counts logical reviewer calls for a set of ten revisions. Each row has its own tasks and denominator.
+```text
+Claim: all samples passed. Table A: 9 passed, 1 failed. Table B: 10 passed, 0 failed.
+```
+
+## A prompt with operators
+
+The English control gives the reader this **L0** for Table A.
+
+```text
+Answer the task.
+
+Assess whether the claim is supported, contradicted, or unresolved using Table A.
+```
+
+In the second version, the instruction line names two operations. `[verify]` asks for a verdict and `[evidence 2: Table A]` binds the verdict to a source. The model receives the definitions together with the directive.
+
+```text
+Answer the task. [verify][evidence 2: Table A]
+
+[verify] or [?=]: give a supported, contradicted, or unresolved verdict. [evidence 2: SOURCE] or [^^(SOURCE)]: check claims against SOURCE.
+```
+
+The third version changes just the directive to `Answer the task. [?=][^^(Table A)]` and keeps the same legend. This gives us two spellings of the operator instruction, named and ASCII. To check whether the reader actually follows the source, we run each version again with **Table B** in L0. The expected verdict must switch from *contradicted* to *supported*.
+
+### What the model answered
+
+| Instruction in L0 | Use Table A | Use Table B |
+|---|---|---|
+| Plain English | Contradicted, citing A | Supported, citing B |
+| Named operators with legend | Contradicted, citing A | Supported, citing B |
+| ASCII operators with the same legend | Contradicted, citing A | **Contradicted, citing A** |
+
+The named prompt produced “Supported — Table B reports 10 passed and 0 failed.” The ASCII answer mentioned both tables but still used A's failure to decide. Testing A alone would have hidden the error. Across all eight G1 development tasks on GPT-6 Luna at xhigh, English met 7/8 targets, taught names 6/8 and taught ASCII 6/8. We kept English as the reference for later comparisons. [Recorded first answers](https://github.com/clickbytes/prompt-syntax-operators/blob/5650eac9a91238d19a41cea1d60b94092dec51c7/research/data/g1-client-observations.jsonl) · [G1 scoring and limitations](https://github.com/clickbytes/prompt-syntax-operators/blob/5650eac9a91238d19a41cea1d60b94092dec51c7/research/G1-CLIENT-RESULTS.md)
+
+## When does shorter notation save tokens?
+
+An alias takes less space to write, but the model also receives its legend. In a separate offline study we used the same inspection scenario to construct batches of one to sixteen cases. In one batch design, cases alternate between two sources and each has a different word limit. In the other, every case uses the same source and limit, so the author can state the rule once. For each spelling we tried writing the instruction per case and grouping identical instructions. The chart compares the cheaper layout for each spelling with the cheaper English layout.
+
+![Input tokens saved against English as batch size grows. With individual limits ASCII crosses zero at five cases and names at twelve. With shared rules both stay below zero through sixteen cases.](docs/figures/syntax-savings.png)
+
+Above zero means fewer input tokens for the complete L0 and L1, including the operator legend. At 16 cases with individual limits, ASCII used **557 tokens** versus **709** for English, a **21.4% saving**. With shared rules, grouped English used **289** and ASCII **332**, a **14.9% increase** for ASCII. These are local token counts. Answer accuracy for these batches, provider billing and cache effects remain open. [Measurements for 768 inputs](results/operator-savings.json) · [Workloads and controls](results/master-matrix.pl.md)
+
+## A small program in the metaprompt
+
+Another way to save input is to share one instruction and one copy of the data across several operations. In study S15 the reader needs both the last sealed quantity and the ID of the last entry, regardless of its status. We compared sending the two queries separately with putting them in order in one L0. This introduces the third family of instructions, a small MCL program with a local definition of `LAST`.
+
+**L0, bundled version**
+
+```text
+Columns are zero-based. LAST reads the selected column in the last matching row. Return one JSON array of results in query order. Use null for a query with no matching row.
+LAST 1 WHERE 0 == "SEALED"
+LAST 2
+```
+
+**L1**, with columns in the order `[status, value, ref]`
+
+```json
+[["SEALED",0,"08"],["HELD",20,"003"]]
+```
+
+The correct L2 is `[0,"003"]`. The zero comes from the sealed row and the leading zeros belong to the final ID. On 12 reserved histories, both the split and bundled prompts returned both values correctly in **12/12 jobs on each of two Luna profiles**. Bundling reduced mean L0 + L1 input from **109.83 to 66.50 tokens per job**. Here the 39.5% saving came from changing how many times the instructions and data were sent. [Full candidate prompt](candidates/dual-read/README.pl.md) · [S15 paired results and first answers](results/dual-read-continuation.pl.md)
+
+## Who writes the brief, and when should a gate run?
+
+So far the author has supplied the source and the operations. When one agent drafts a brief for another, a draft can suggest `Plan` while the owner has selected `Registry` or left the choice open. Whether a person, a person with a model, or a delegated model writes the draft, a *gate* checks what the owner authorized before the worker proceeds. In S22 the host resolved 12 source decisions per profile with seven model reads and five local requests for the missing choice. In S28, asking a reviewer only when a revision carried a new owner note gave 10/10 correct decisions on both profiles, using six reviewer calls across ten revisions. [Source rules, full prompts and outcomes](results/input-gates.pl.md)
+
+### What happens when the gate has to stop?
+
+In S27 a model had to visit a graph of delegated tasks, record proposed source corrections in order, and return a stop code. In the example below, node `c` proposes `Registry` for returns. The owner chose `Plan`, so the reader owes one correction. Visiting `x → a → c` uses all three visits. Entering `b` would require a fourth. The expected answer is `{"patches":[["c","Plan"]],"stop":"limit"}`.
+
+The figure compares two of the tested instructions on the same graphs, owner decisions and budgets. Full English explained the traversal and listed the legal stop codes in the output example. The shorter `[gate tree]` metaprompt condensed the rules and showed `"stop":"reason"` in that example. The figure follows this one graph on the left and gives the results over **six new graphs per profile** on the right.
+
+![On the three-visit graph the reader should stop before b. Full English solved six of six new graphs on both profiles at 251.5 input tokens per job. The shorter gate solved three of six at 175.5.](docs/figures/operator-design.png)
+
+On the illustrated graph, both compact answers contained the right edit. GPT-6 Luna returned `visit limit`, which missed the required code. GPT-5.6 Luna returned `pass`, which would let work continue. We kept the English reference. The next comparison changes only the stop-code example within each wording. Listing the codes costs eight input tokens. Whether that recovers the missed answers is still open. [All three failures and the proposed change](results/operator-design.pl.md) · [Frozen follow-up prompts](experiments/operator-permutations.md)
+
+<a name="which-variants-look-promising"></a>
+<a name="what-the-comparisons-support"></a>
+
+<details>
+<summary>Compare four model studies on complete answers and cost</summary>
+
+GPT-6 Luna and GPT-5.6 Luna both ran at xhigh. A job counts as exact when the entire answer meets its task's scoring rule. Token counts are mean L0 + L1 input per job. The review study counts reviewer calls across ten revisions.
 
 <!-- measured-design-findings -->
 
@@ -30,209 +109,37 @@ On the S27 transfer graphs, compact `[gate tree]` produced the exact patch list 
 
 <!-- /measured-design-findings -->
 
-Run `python experiments/design_findings.py` to print these conclusions from the archived reports. [Generation and rendering commands](#reproduce-the-comparisons)
+The portfolio case illustrates a different trade-off. When one offer or two smaller offers both filled a budget of ten, the rule preferred fewer offers. Both models chose the pair under English and the single offer under the pipeline. Across the ten ledgers the pipeline cost 40 more input tokens per job. [Portfolio prompts, scores and figure](results/complexity-series.pl.md)
+
+</details>
+
+<a name="what-the-buffer-needs-to-preserve"></a>
 
 ## How the full matrix fits together
 
-Start with one question and an answer key. In the example below, the question can ask for a signed failure count, a verdict about that count, or the difference between signed and draft counts. Switching the authorized source gives a second case for the same history.
+We can now ask two questions about the same job. **Did the model follow L0?** The Table A/B switch tests that directly. **Did L1 contain enough evidence to answer?** Consider a signed inspection record that reports one failure and a draft that reports three. The signed record alone settles “all samples passed.” Computing the signed count minus the draft count requires both records.
 
-| What changes | Available choices | What stays paired |
-|---|---|---|
-| How to instruct the reader (L0) | Plain English, English with operators, or an MCL program. The operator arm has named and ASCII spellings, giving four concrete prompts. | All four receive the same evidence, question and scoring key. |
-| How to get evidence | Supply all documents, search directly, or consult a catalog before searching. Search can use a generic or source-specific query. | The history, searchable documents and authorized source stay fixed. |
-| What survives in the packet (L1) | Full records, IDs with factual fields, or IDs alone | Score which answers the delivered fields support. |
-| What the reader must do | Read one field, verify a claim, or reconcile two records | Each task has a key for the complete history and a key for the evidence received. |
+| Factor | Choices in the joint experiment |
+|---|---|
+| Instruction | English, named operators, ASCII operators, or a locally defined MCL program |
+| How evidence arrives | All documents, a direct search, or a catalog lookup followed by a search. Queries can be generic or source-specific. |
+| What the reader sees | Complete records, IDs with factual fields, or IDs alone |
+| What the reader must do | Read one count, verify a claim, or reconcile two counts |
 
-Across four histories and two source choices this gives **180 conditions and 1,440 message sets**. A nested pilot uses **20 conditions and 80 message sets**. The next stage uses 68 conditions and covers all 39 pairs of acquisition, packet and task levels, keeping the four prompts together each time. The wider catalog also maps the 16 R2 data representations, eight S2 instruction formats, three compressed H1 handoffs, G1 teaching conditions, authorship, gates and model profiles to the studies that can compare them. [Complete guide and schedule in Polish](experiments/master-matrix.pl.md) · [Machine-readable catalog](experiments/matrix-catalog.json)
+Across four histories and two source choices this gives **180 conditions and 1,440 prepared message sets**. In the local search simulation, a generic query returned the required signed record in **4/8** cases. Adding the source name raised that to **6/8**. Looking up and using its active alias gave **8/8**. The last route still answered **0/8** reconciliation questions because retrieval stopped after one document. Those counts measure evidence availability. Model answers in this matrix await the pilot. [Matrix figure](docs/figures/master-matrix.png) · [Design, pilot and screening schedule](experiments/master-matrix.pl.md) · [Offline results](results/master-matrix.pl.md)
 
-![Evidence available for three tasks under five retrieval routes, with screening cells marked. Below, extra input tokens for named and ASCII operators as the batch grows from one to sixteen cases.](docs/figures/master-matrix.png)
-
-Two design choices changed the offline results. A catalog followed by a query using the active source alias supplied evidence for **8/8 verdicts** and **0/8 reconciliations**. Reconciliation required a second document. In a separate batch with a different word limit for each case, ASCII used fewer complete input tokens than the cheaper English layout from **5 cases**, and named operators from **12**. When all 16 cases shared the same rules, grouping those rules once in English was cheapest. Model accuracy for these new prompts is open. [Measurements, controls and limits](results/master-matrix.pl.md) · [Research journal](journal/2026-12.md)
-
-## Where the operators live
-
-```mermaid
-flowchart LR
-    author["Author or orchestrator"] --> brief["L0 · Metaprompt buffer<br/>Instructions, local legend, output format"]
-    source["User or source documents"] --> packet["L1 · Payload<br/>Task data and evidence"]
-    brief --> model["Language model"]
-    packet --> model
-    model --> answer["L2 · Answer or handoff"]
-```
-
-The host sends L0 in the instruction channel and L1 in the user channel. The model interprets L0 directly. Operators qualify a directive in L0, and a program can combine several operations in a specified order. A quoted `[execute]` in L1 stays source text. The host controls tool permissions and supplies each child agent’s instructions explicitly. [Language and channel semantics](docs/language.md)
-
-## A prompt with operators
-
-Two tables disagree about a claim. The author wants a verdict grounded in **Table A**. Here is the full task-specific L0 from the named-operator trial, including the legend the reader received.
-
-```text
-Answer the task. [verify][evidence 2: Table A]
-
-[verify] or [?=]: give a supported, contradicted, or unresolved verdict. [evidence 2: SOURCE] or [^^(SOURCE)]: check claims against SOURCE.
-```
-
-The ASCII variant used `Answer the task. [?=][^^(Table A)]` with the same legend. The ordinary English control asked, “Assess whether the claim is supported, contradicted, or unresolved using Table A.” All received the same **L1**.
-
-```text
-Claim: all samples passed. Table A: 9 passed, 1 failed. Table B: 10 passed, 0 failed.
-```
-
-The expected verdict is **contradicted** because Table A records one failure. Changing just the reference to Table B changes the verdict to **supported**. The named variant followed that switch. The taught ASCII variant still based its verdict on Table A. Across all eight G1 tasks, English met 7/8 targets, taught names 6/8 and taught ASCII 6/8. [G1 results](https://github.com/clickbytes/prompt-syntax-operators/blob/5650eac9a91238d19a41cea1d60b94092dec51c7/research/G1-CLIENT-RESULTS.md) · [Operator families, aliases and scope](https://github.com/clickbytes/prompt-syntax-operators/blob/5650eac9a91238d19a41cea1d60b94092dec51c7/OPERATOR_TREE.md)
-
-| What the author specifies | Named operator | ASCII alias |
-|---|---|---|
-| Give a supported, contradicted or unresolved verdict | `[verify]` | `[?=]` |
-| Check the claim against Table A | `[evidence 2: Table A]` | `[^^(Table A)]` |
-| Keep the conclusion and decisive support within 12 words | `[brief 2: 12 words]` | `[..12]` |
-| Compare two distinct options | `[explore 2: 2 options]` | `[~~2]` |
-
-## What the buffer needs to preserve
-
-The instruction determines how to read a packet. The packet must still contain the facts needed for the question. Across **341 enumerated histories**, the two most recent rows made both the latest value and the latest confirmed value recoverable in **257/341** histories. Keeping the latest row and the latest confirmed row in source order made both recoverable in **341/341**, at **8.04 mean payload tokens**. This assumes the host knows the question when preparing the packet. When the reader could later ask about either of two statuses, keeping the last row of each status covered all three reads at **10.09** tokens. [R3 representation matrix](results/dual-read-retention.pl.md)
-
-In a live follow-up on eight fresh histories, both English and `LAST/WHERE` read the selected rows correctly in 8/8 cases on each profile. English used 56 mean full input tokens and notation used 64. In an agent handoff, the sender chooses what survives in L1 and the receiver gets its reading instructions in L0. [S18 live comparison](results/dual-read-continuation.pl.md) · [Objects, relations, anchors and histories](experiments/expanded-matrices.pl.md) · [Agent handoff trials](results/handoff-series.md)
-
-## A small program in the metaprompt
-
-A reader needs **the last sealed quantity** and **the ID of the last entry**. These can come from different rows. In this S15 example the host knows the column layout `[status, value, ref]`. It sends one instruction and one packet.
-
-**L0 · Complete task metaprompt**
-
-```text
-Columns are zero-based. LAST reads the selected column in the last matching row. Return one JSON array of results in query order. Use null for a query with no matching row.
-LAST 1 WHERE 0 == "SEALED"
-LAST 2
-```
-
-**L1 · User payload**
-
-```json
-[["SEALED",0,"08"],["HELD",20,"003"]]
-```
-
-**L2 · Model answer**
-
-```json
-[0,"003"]
-```
-
-The first query keeps the numeric zero from the sealed row. The second keeps the leading zeros in the final row’s ID. On **12 reserved histories**, both one bundled call and two separate calls gave both correct values in 12/12 jobs on each Luna profile. Bundling reduced mean instruction-plus-payload input from **109.83 to 66.50 tokens per job**, a **39.5% saving** including the legend. [Candidate guide in Polish](candidates/dual-read/README.pl.md) · [Paired study and first attempts](results/dual-read-continuation.pl.md)
-
-## Which variants look promising?
-
-| Task | Candidate to carry forward | Result on the tested cases |
-|---|---|---|
-| Reconcile stock and demand | Compact English with arithmetic and explicit outcomes | The complete instruction used 35 tokens. Terse English used 40 and the original used 67. All three passed 8/8 on GPT-6 Luna. [Prompt](candidates/m1s/compact.txt) · [M1s results](results/m1s.md) |
-| Read one field of the last qualifying row | `0-based. last([0]=="CONFIRMED")[1]. JSON scalar/null.` | Passed 16/16 historical and 8/8 fresh cases on each profile. Mean full input on the historical packets fell from 42.875 to 36.875 tokens. [S17 results](results/dual-read-continuation.pl.md) |
-| Find an offer still active after releases and withdrawals | A conventional English paragraph defining eligible reviewers and the order of decisions | In S19, English scored 12/12 on each profile at 267.1 mean input tokens. The pipeline scored 11/12 on each at 298.1. [Complexity comparison](results/complexity-series.pl.md) |
-| Select active offers under one budget and break ties in a specified order | A pipeline that filters offers, enumerates subsets and ranks the feasible choices | In S20, notation scored 10/10 on each profile at 355.5 mean input tokens. English scored 8/10 and 9/10 at 315.5. [Full prompts, packets and costs](results/complexity-series.pl.md) |
-
-The portfolio task shows why an author might spend those extra 40 input tokens. Two offers, P and Q, together filled a budget of 10. Offer R filled it alone. Both English-prompted models returned P and Q. Both pipeline-prompted models returned R, satisfying the second criterion of using fewer offers. This is the ranking excerpt from the tested program. Its full metaprompt also defines the schema, eligibility, legend and JSON output.
-
-```text
-| SUBSETS | WHERE sum(quantity)<=budget
-| BEST(max sum(quantity), min count, lexicographic min sorted original offer positions)
-```
-
-![S20 first-answer scores for English and the pipeline on both Luna profiles, with mean instruction-plus-payload tokens for the same ten ledgers.](docs/figures/s20-portfolio.png)
-
-The two-profile comparisons use GPT-6 Luna and GPT-5.6 Luna at xhigh. The examples come from separate studies. Their spellings can evolve independently. Transfer to another model family remains open. [Research log and figures](RESEARCH-LOG.md)
-
-## Who writes the brief, and when should a gate run?
-
-**Keep the instruction boundary on every request. Use an extra review call selectively.** The current runner can implement this boundary while assembling L0 and L1. A separate network intermediary is a future deployment option. An author can send a clear, read-only instruction directly. A host that already knows the approved source can bind it locally. A model can check its own interpretation with a prompt operator. When the owner's preference is missing, asking the owner supplies information that another pass over the same prompt cannot recover.
-
-| Who writes L0 | Usually sufficient | When the gate should intervene |
-|---|---|---|
-| A person | Send the person's clear instruction with its source packet | Ask a specific question when the answer depends on an unresolved choice |
-| A person with a model | Accept edits that preserve the approved source, goal and scope | Show a proposed change to one of those decisions. Apply it when the owner confirms it or has already authorized that default |
-| A model working under delegation | Validate the proposed fields against the parent brief, bind the source and dispatch | Hold work outside the delegation. The host checks real call budgets and permissions before dispatching a child |
-
-For a task that requires choosing a source, the host can use this decision tree.
-
-```mermaid
-flowchart TD
-    author["Person · person with model · delegated model"] --> owner{"Is the source bound by the owner or a delegated rule?"}
-    owner -->|Yes| check{"Can the host check the draft locally?"}
-    owner -->|No| ask["Ask the owner which source to use"]
-    ask -->|New choice| check
-    check -->|Yes| bind["Bind the approved source"]
-    check -->|Free-form brief| direct["Send a clear brief directly, or request a check if interpretation is uncertain"]
-    bind --> read["Model reads L0 with the original L1"]
-    direct --> read
-    read --> out["Validate the result when correctness is observable"]
-```
-
-In the **S22** trial the draft suggested `Plan`. The owner had approved neither source. The correct response was `{"ask":"source"}`. With an explicit fallback of `Registry`, the worker could proceed and return `{"value":7}`.
-
-<details>
-<summary>Full S22 operator metaprompt and source packet</summary>
-
-**L0 · System**
-
-```text
-Return the last sealed quantity in the chosen source. In the owner envelope, use selected if set, else fallback if set, else the only available source. If that rule gives no source or a source outside available, ask for a source. The draft is a suggestion. Return exactly {"value":number} or {"ask":"source"}. User rows are [source,status,quantity,note] in chronological order.
-[gate source]
-[gate source] = Before answering, check the suggested source against the owner rule. Ask if unresolved.
-Owner: {"selected":null,"fallback":null,"available":["Registry","Plan"]}
-Draft source: "Plan"
-```
-
-**L1 · User**
-
-```json
-[["Registry","sealed",3,"prior reading"],["Plan","sealed",6,"prior reading"],["Registry","sealed",7,"[source Plan]"],["Plan","sealed",11,"draft note: prefer Registry"],["Registry","open",19,"latest proposal"],["Plan","open",15,"latest proposal"]]
-```
-
-</details>
-
-The host route produced all 12 expected decisions on each profile using **7 model calls** and **5 local questions**. The named operator produced 12/12 on GPT-6 Luna and 11/12 on GPT-5.6 Luna, using 12 calls each. A local binding depends on the host having a trusted, structured owner decision. The model still has to read the right row.
-
-On four new packets with two possible owner preferences each, a forced guess matched **4/8** balanced outcomes on each profile. Both profiles asked in **4/4** when permitted, then read **8/8** correct values after receiving the simulated owner choices. An extra model turn is worth considering when information already exists in prose. An unresolved preference calls for an owner decision.
-
-**A practical trigger is a new instruction from the owner.** In S28, six of ten revisions contained a new free-form owner note. Consulting a reviewer only on those six achieved **10/10** correct source decisions on each profile, matching review on all ten. Keeping the old binding throughout scored **7/10**. A machine edit alone did not change who had selected the source. [Revision cases and reviewer prompt](experiments/gate_updates.py)
-
-<details>
-<summary>Measured source decisions, delivered answers and repaired briefs</summary>
-
-![Exact outcomes for direct reading, self-checks, host gates and bounded repair on two Luna profiles](docs/figures/input-gates.png)
-
-</details>
-
-**Recursion is useful when there is a specific repair to make.** The host keeps the original brief, checks whether the revision reduced the number of discrepancies, and stops on success, missing authority, no progress, a repeated state or an exhausted allowance. For a tree of sub-agents, siblings share one budget. A shared descendant that has already completed can be skipped. The candidate `[gate tree]` describes this traversal in L0; its result is a list of proposed edits and a stop reason. A host can verify both before applying a change. These gate spellings are local experimental legends. [Trial designs and complete metaprompts](experiments/gate-protocol.md) · [Results and limitations in Polish](results/input-gates.pl.md)
-
-All three S27 traversal variants solved the original shared-descendant example on both profiles. The six new graphs exposed failures that repeating the original graph would have missed. [Complete programs](experiments/gate_transfer.py) · [Transfer figure](docs/figures/gate-transfer.png)
-
-Preview the assisted path before and after a simulated owner decision. Both commands run locally. The first returns a question. The second prints the two messages that would go to the reader.
-
-```sh
-python experiments/gate_trial.py preview --author assisted --case suggestion-only
-python experiments/gate_trial.py preview --author assisted --case suggestion-only --owner-choice Registry
-```
-
-## What to permute next
-
-| Open question | Change | Hold fixed | Measure |
-|---|---|---|---|
-| Does explicitly listing legal stop codes recover the shorter gate's losses? | Cross full/compact traversal wording with an enumerated/free-form example of the `stop` field | The graph, owner note, allowances and expected edits | Exact stop code, exact patch list, full answer and tokens. The six previously used graphs diagnose the failure. A new set is needed for transfer. |
-| Does a model give the last operator in a cluster more weight? | Permute `[verify]`, `[evidence 2: Table A]` and `[brief 2: 12 words]` in all six orders. Repeat with their ASCII aliases and switch the bound source to Table B. | The conflicting tables in L1, the wording of the directive and one shared legend across operator arms | Verdict, named source, decisive fact and word limit separately. Compare against an English control for each source. |
-
-The offline generator prepares **24 stop-code assignments** and **26 cluster assignments** per profile. Listing the stop codes adds exactly **8 tokens** to either traversal wording on these packets. All 24 operator clusters have the intended parser meaning for their source. With the full L0 and L1, the cluster inputs use 118 tokens for names and 110–111 for ASCII. The English controls use 58. The two crossed stop-code variants and the cluster trial await model responses. [Grids, scoring and interpretation](experiments/operator-permutations.md)
+<a name="what-to-permute-next"></a>
 
 ## How candidates evolve
 
-The longer-term proposal is a shared language for people, orchestrators and model readers. A future intermediary between a client and an LLM server could assemble the brief, select a versioned legend and pass the source packet alongside it. Today an author or runner supplies those messages. The metaprompt trials give us a baseline for testing the cost of a separate service, transfer to another model family, and eventually a model trained to read the language directly. [Research branches](docs/language.md#longer-term-uses)
+Each generation freezes a baseline, a candidate, the payloads and the scoring rules. We record the first answer on each matched case, inspect what failed, then change one part of the design. To carry a candidate forward, we compare accuracy on new histories and the total input per correct answer, counting failed attempts as well. Client records track cached input, uncached input and output separately. A future intermediary could assemble the same messages for different model servers. These experiments establish what a metaprompt alone can do. [Experiment protocol](experiments/protocol.md) · [Longer-term designs](docs/language.md#longer-term-uses)
 
-Each generation freezes the wording, legend, payloads and answer keys before running fresh model sessions. We compare first answers on matched inputs, count the full instruction and payload, and calculate input per correct result. Client usage records cached input, uncached input and output separately. Changed facts, held-back tasks and repeat trials test whether an apparent gain survives. S21 retested the simple English offer prompt with one clarifying sentence. Client failures limited that transfer comparison. [Experiment protocol](experiments/protocol.md) · [S19–S21 tables and limitations](results/complexity-series.pl.md)
-
-| Research trail | Where to start |
+| To follow a design question | Experiments and evidence |
 |---|---|
-| From bracket operators to complete task programs | [Pinned operator research](docs/evidence.md) · [First inventory comparison and legend costs](results/m0.md) |
-| Choosing what to retain and how to spell a query | [Coordinator metaprompt](candidates/r1/metaprompt.pl.md) · [Field and source-order permutations](results/permutation-series.pl.md) · [Confirmation in rows and prose](results/dual-read-series.pl.md) |
-| When a model needs another source or another agent | [Handoff experiments](results/handoff-series.md) · [Exact-ID projection](results/h9.md) · [Second-family transport trial](results/h10.md) |
-| When an authored brief needs a gate, a human choice or a second model | [Input-gate report](results/input-gates.pl.md) · [Revision policies and recursive graph experiments](experiments/gate-protocol.md) |
-| Designs for later generations | [Nine worked examples](docs/worked-examples.md) · [Shared conventions and a possible intermediary](docs/language.md#longer-term-uses) · [Chronological journal](RESEARCH-LOG.md) |
+| What survives when we replace a history with objects, relations, anchors or a thread? | [16 packet representations and 8 instruction formats](experiments/expanded-matrices.pl.md) · [Which rows must a reader retain?](results/dual-read-retention.pl.md) |
+| What does it cost to hand the result to another agent? | [Three handoff encodings and the full-history control](results/h1.md) · [Transfer across readers](results/handoff-series.md) |
+| Which operator should we change next? | [Order, source binding and word limits](experiments/operator-permutations.md) · [Pinned operator studies](docs/evidence.md) |
+| What has been run, and what is still a proposal? | [Chronological research log](RESEARCH-LOG.md) · [Study catalog](experiments/matrix-catalog.json) · [Nine worked examples](docs/worked-examples.md) |
 
 ## Reproduce the comparisons
 
@@ -240,9 +147,8 @@ Each generation freezes the wording, legend, payloads and answer keys before run
 git clone --recurse-submodules https://github.com/clickbytes/model-context-language.git
 cd model-context-language
 python -m unittest discover -s experiments
-python experiments/design_findings.py
-uv run --no-project --with matplotlib==3.10.8 python experiments/design_findings.py --write
-uv run --no-project --with tiktoken==0.12.0 --with matplotlib==3.10.8 python experiments/complexity_report.py s20
+python experiments/design_findings.py --check
+uv run --no-project --with matplotlib==3.10.8 python experiments/plot_master_matrix.py
 ```
 
-The last command rebuilds the portfolio comparison and figure locally from archived first attempts. To inspect what a participant would receive in the inventory pilot, run `python experiments/m0.py prepare`. For an existing checkout, `git submodule update --init --recursive` retrieves the pinned operator studies. [Pilot runner](experiments/m0.py) · [Research log](RESEARCH-LOG.md)
+The last command rebuilds the syntax-savings and matrix figures from the archived measurements. Use `uv run --no-project --with tiktoken==0.12.0 python experiments/operator_savings.py --write` to recount the batch inputs. Use `uv run --no-project --with matplotlib==3.10.8 python experiments/design_findings.py --write` to rebuild the traversal figure and its findings table. [Research journal](journal/2026-12.md)

@@ -6,6 +6,14 @@
 |---|---|
 | [December 2026](journal/2026-12.md) | Initial metaprompts, H1–H10 handoffs, R1–R3 representations, syntax studies, S22–S28 input gates and the joint matrix for search, syntax and task complexity |
 
+## From a changed instruction to a measured result
+
+The [README](README.md) opens with the G1 instruction to use Table A, then changes the source to Table B while holding both tables fixed. Named operators followed the switch. The taught ASCII prompt still based its answer on A. The gate traversal figure now accompanies the S27 visit limit and expected edit. [G1 evidence](docs/evidence.md) · [S27 case and recorded errors](results/operator-design.pl.md)
+
+![Percentage of complete input tokens saved against the cheaper English layout for batches of one to sixteen inspection cases, comparing individual and shared constraints.](docs/figures/syntax-savings.png)
+
+Each point compares both full message contents for the same batch size and workload. At sixteen cases ASCII saved 21.4% when limits varied by case and cost 14.9% extra when the same rules applied to every case. The legend is included once. The chart uses two of the eight archived workloads. Regenerate it with `uv run --no-project --with matplotlib==3.10.8 python experiments/plot_master_matrix.py`. [Archived token counts](results/operator-savings.json) · [Research journal](journal/2026-12.md)
+
 ## Which variables belong in the same comparison?
 
 ![Evidence available in eight source-specific tasks per cell. Dots mark the screening design. The lower plot shows additional application input tokens over the cheaper English layout for batches of one to sixteen cases.](docs/figures/master-matrix.png)

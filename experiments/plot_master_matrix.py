@@ -5,9 +5,64 @@ from pathlib import Path
 
 import matplotlib.pyplot as plt
 from matplotlib.colors import LinearSegmentedColormap
+from matplotlib.ticker import PercentFormatter
 import numpy as np
 
 ROOT = Path(__file__).resolve().parents[1]
+
+
+def cheapest_layout(layouts, style):
+    return np.min([row["full_input_tokens"][style] for row in layouts.values()], axis=0)
+
+
+def render_savings(economics):
+    sizes = economics["sizes"]
+    fig, axes = plt.subplots(1, 2, figsize=(10, 4), sharey=True, layout="constrained")
+    for ax, (workload, title) in zip(
+        axes,
+        (
+            ("individual-caps", "Each case has its own word limit"),
+            ("verify-evidence-brief", "All cases share a source and limit"),
+        ),
+    ):
+        layouts = economics["workloads"][workload]["layouts"]
+        english = cheapest_layout(layouts, "english")
+        ax.axhline(0, color="#51646b", lw=1.1, label="English baseline")
+        for style, label, color, line, marker in (
+            ("ascii", "ASCII", "#087970", "-", "o"),
+            ("named", "Named", "#97451f", "--", "s"),
+        ):
+            gain = 100 * (english - cheapest_layout(layouts, style)) / english
+            ax.plot(
+                sizes, gain, line, lw=2, marker=marker, ms=3, color=color, label=label
+            )
+            # The two shared-rule endpoints are close. Keep their labels on opposite sides.
+            shift = (
+                (5 if style == "ascii" else -6)
+                if workload == "verify-evidence-brief"
+                else 0
+            )
+            ax.annotate(
+                f"{gain[-1]:+.1f}%",
+                (sizes[-1], gain[-1]),
+                xytext=(4, shift),
+                textcoords="offset points",
+                va="center",
+                fontsize=9,
+                weight="bold",
+                color=color,
+            )
+        ax.set_title(title, fontsize=12, weight="bold", loc="left")
+        ax.set(xlim=(0.7, 19.7), ylim=(-72, 32), xlabel="Cases in one request")
+        ax.set_xticks([1, 5, 8, 12, 16])
+        ax.set_yticks([-60, -40, -20, 0, 20])
+        ax.yaxis.set_major_formatter(PercentFormatter(100, decimals=0))
+        ax.grid(axis="y", alpha=0.16)
+        ax.spines[["top", "right"]].set_visible(False)
+    axes[0].set_ylabel("Input tokens saved vs. English")
+    axes[0].legend(loc="lower right", frameon=False, fontsize=9)
+    fig.savefig(ROOT / "docs/figures/syntax-savings.png", dpi=160)
+    plt.close(fig)
 
 
 def render():
@@ -73,16 +128,11 @@ def render():
     ):
         layouts = economics["workloads"][workload]["layouts"]
 
-        def cheapest(style):
-            return np.min(
-                [v["full_input_tokens"][style] for v in layouts.values()], axis=0
-            )
-
-        control = cheapest("english")
+        control = cheapest_layout(layouts, "english")
         for style, color in (("ascii", teal), ("named", amber)):
             bottom.plot(
                 sizes,
-                cheapest(style) - control,
+                cheapest_layout(layouts, style) - control,
                 typ,
                 lw=2.2,
                 color=color,
@@ -104,6 +154,7 @@ def render():
         ax.spines[["top", "right", "left", "bottom"]].set_visible(False)
     fig.savefig(ROOT / "docs/figures/master-matrix.png", dpi=150)
     plt.close(fig)
+    render_savings(economics)
 
 
 if __name__ == "__main__":
