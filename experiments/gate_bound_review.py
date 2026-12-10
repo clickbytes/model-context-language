@@ -15,8 +15,13 @@ def grid(profile):
         state, source = chain.decode(authors.get("s23-author-" + name))
         if state == "ok":
             system = chain.REVIEWER + "\nOwner envelope: " + compact(envelope(case))
-            rows.append(dict(id="s23-bound-review-" + name, case=name,
-                             messages=messages(system, compact({"proposed": source}))))
+            rows.append(
+                dict(
+                    id="s23-bound-review-" + name,
+                    case=name,
+                    messages=messages(system, compact({"proposed": source})),
+                )
+            )
     return rows
 
 

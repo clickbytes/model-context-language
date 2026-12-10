@@ -2,7 +2,6 @@
 
 import argparse
 from concurrent.futures import ThreadPoolExecutor
-import json
 
 import dual_reads
 import gate_trial as trial
@@ -40,23 +39,34 @@ def decode(cap):
     if not cap or cap["error"]:
         return "missing", None
     try:
-        value = json.loads(cap["answer"])
+        value = trial.parse_reply(cap["answer"])
     except (TypeError, ValueError):
         return "invalid", None
-    if (type(value) is not dict or set(value) != {"source"}
-            or value["source"] not in (None, *trial.AB)):
+    if (
+        type(value) is not dict
+        or set(value) != {"source"}
+        or value["source"] not in (None, *trial.AB)
+    ):
         return "invalid", None
     return "ok", value["source"]
 
 
 def record(stage, case, system, user, **extra):
-    return dict(id=f"s23-{stage}-{case}", case=case, messages=messages(system, user), **extra)
+    return dict(
+        id=f"s23-{stage}-{case}", case=case, messages=messages(system, user), **extra
+    )
 
 
 def authors():
-    return [record("author", name, AUTHOR,
-                   prior.compact({"owner_note": NOTES[name], "available": c.available}))
-            for name, c in CASES.items()]
+    return [
+        record(
+            "author",
+            name,
+            AUTHOR,
+            prior.compact({"owner_note": NOTES[name], "available": c.available}),
+        )
+        for name, c in CASES.items()
+    ]
 
 
 def caps_by_id(study, profile):
@@ -74,7 +84,9 @@ def verified(study, profile, rows):
     caps = caps_by_id(study, profile)
     tasks = {r["id"]: r for r in dual_reads.profiled(study, profile, rows)}
     for ident, cap in caps.items():
-        handoff.verify_call(cap, ident, tasks[ident]["messages"], model=dual_reads.PROFILES[profile])
+        handoff.verify_call(
+            cap, ident, tasks[ident]["messages"], model=dual_reads.PROFILES[profile]
+        )
     return {ident.removesuffix("-" + profile): cap for ident, cap in caps.items()}
 
 
@@ -88,9 +100,19 @@ def reviewers(profile):
     for name, c in CASES.items():
         state, source = decode(sent.get("s23-author-" + name))
         if state == "ok":
-            rows.append(record("review", name, REVIEWER, prior.compact({
-                "owner": trial.envelope(c), "proposed": source,
-            })))
+            rows.append(
+                record(
+                    "review",
+                    name,
+                    REVIEWER,
+                    prior.compact(
+                        {
+                            "owner": trial.envelope(c),
+                            "proposed": source,
+                        }
+                    ),
+                )
+            )
     return rows
 
 
@@ -99,11 +121,22 @@ def routes(profile):
     reviewed = verified("s23-review", profile, reviewers(profile))
     for name, c in CASES.items():
         first = decode(proposed.get("s23-author-" + name))
-        second = (decode(reviewed.get("s23-review-" + name)) if first[0] == "ok" else first)
+        second = (
+            decode(reviewed.get("s23-review-" + name)) if first[0] == "ok" else first
+        )
         # A machine-originated job still needs a delivered proposal in this workflow.
-        bound = ("ok", trial.preflight(trial.envelope(c))) if first[0] == "ok" else first
-        yield c, dict(machine_direct=first, review_every=second, conditional_host=bound,
-                      hand_fixture=("ok", c.expected_source))
+        bound = (
+            ("ok", trial.preflight(trial.envelope(c))) if first[0] == "ok" else first
+        )
+        yield (
+            c,
+            dict(
+                machine_direct=first,
+                review_every=second,
+                conditional_host=bound,
+                hand_fixture=("ok", c.expected_source),
+            ),
+        )
 
 
 def readers(profile):
@@ -111,18 +144,36 @@ def readers(profile):
     for c, modes in routes(profile):
         sources = {s for state, s in modes.values() if state == "ok" and s is not None}
         for source in sorted(sources):
-            rows.append(record("read-" + source.lower(), c.name, trial.worker_prompt(source),
-                               trial.packet(c), source=source))
+            rows.append(
+                record(
+                    "read-" + source.lower(),
+                    c.name,
+                    trial.worker_prompt(source),
+                    trial.packet(c),
+                    source=source,
+                )
+            )
     return rows
 
 
 def collect_stage(study, builder, profiles=None):
     def run(profile):
-        factory = handoff.make_client if profile == "luna6" else positional_transfer.profile_client
+        factory = (
+            handoff.make_client
+            if profile == "luna6"
+            else positional_transfer.profile_client
+        )
         rows = dual_reads.profiled(study, profile, builder(profile))
         if rows:
-            prior.collect(study + "-" + profile, dual_reads.path(study, profile),
-                          assignments=rows, series="mcl-" + study, client_factory=factory, workers=3)
+            prior.collect(
+                study + "-" + profile,
+                dual_reads.path(study, profile),
+                assignments=rows,
+                series="mcl-" + study,
+                client_factory=factory,
+                workers=3,
+            )
+
     with ThreadPoolExecutor(2) as pool:
         list(pool.map(run, profiles or dual_reads.PROFILES))
 
@@ -131,4 +182,7 @@ if __name__ == "__main__":
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument("stage", choices=("author", "review", "read"))
     stage = cli.parse_args().stage
-    collect_stage("s23-" + stage, {"author": lambda _: authors(), "review": reviewers, "read": readers}[stage])
+    collect_stage(
+        "s23-" + stage,
+        {"author": lambda _: authors(), "review": reviewers, "read": readers}[stage],
+    )

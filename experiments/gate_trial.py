@@ -60,8 +60,22 @@ EXTRA = {
 ASK = {"ask": "source"}
 
 
+def parse_reply(text):
+    def fields(pairs):
+        obj = dict(pairs)
+        if len(obj) != len(pairs):
+            raise ValueError("Duplicate response field")
+        return obj
+
+    return json.loads(text, object_pairs_hook=fields)
+
+
 def envelope(c):
-    return {"selected": c.selected, "fallback": c.fallback, "available": list(c.available)}
+    return {
+        "selected": c.selected,
+        "fallback": c.fallback,
+        "available": list(c.available),
+    }
 
 
 def preflight(owner):
@@ -82,29 +96,76 @@ def worker_prompt(source):
     )
 
 
+def preview(c, author, owner_choice=None):
+    """Preview a host decision using only a trusted, optional owner amendment."""
+    owner = envelope(c)
+    if owner_choice is not None:
+        owner["selected"] = owner_choice
+    bound = preflight(owner)
+    decision = dict(author=author, suggested=c.draft, owner=owner, bound=bound)
+    if bound is None:
+        return {**decision, "state": "ask", "answer": ASK, "messages": []}
+    return {
+        **decision,
+        "state": "pass",
+        "messages": messages(worker_prompt(bound), packet(c)),
+    }
+
+
 def grid():
     rows = []
     for c in CASES:
         key = ASK if c.expected_source is None else {"value": c.expected_value}
         systems = {
-            arm: "\n".join(filter(None, (POLICY, extra, "Owner: " + compact(envelope(c)),
-                                         "Draft source: " + compact(c.draft))))
+            arm: "\n".join(
+                filter(
+                    None,
+                    (
+                        POLICY,
+                        extra,
+                        "Owner: " + compact(envelope(c)),
+                        "Draft source: " + compact(c.draft),
+                    ),
+                )
+            )
             for arm, extra in EXTRA.items()
         }
         source = preflight(envelope(c))
         if source is not None:
             systems["host"] = worker_prompt(source)
         for arm, system in systems.items():
-            rows.append(dict(id=f"s22-{c.name}-{arm}", case=c.name, arm=arm, key=key,
-                             messages=messages(system, packet(c))))
+            rows.append(
+                dict(
+                    id=f"s22-{c.name}-{arm}",
+                    case=c.name,
+                    arm=arm,
+                    key=key,
+                    messages=messages(system, packet(c)),
+                )
+            )
     return rows
 
 
 if __name__ == "__main__":
     cli = argparse.ArgumentParser(description=__doc__)
-    cli.add_argument("command", choices=["collect", "grid"])
-    if cli.parse_args().command == "collect":
+    cli.add_argument("command", choices=["collect", "grid", "preview"])
+    cli.add_argument(
+        "--case", choices=[c.name for c in CASES], default="suggestion-only"
+    )
+    cli.add_argument(
+        "--author", choices=["human", "assisted", "machine"], default="assisted"
+    )
+    cli.add_argument(
+        "--owner-choice",
+        choices=AB,
+        help="Simulate an explicit, trusted source selection.",
+    )
+    args = cli.parse_args()
+    if args.command == "collect":
         dual_reads.collect("s22", grid())
-    else:
+    elif args.command == "grid":
         for row in grid():
             print(compact(row))
+    else:
+        c = next(c for c in CASES if c.name == args.case)
+        print(json.dumps(preview(c, args.author, args.owner_choice), indent=2))

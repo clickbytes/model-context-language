@@ -24,16 +24,30 @@ def grid(_profile):
         if i % 2:
             packet.reverse()
         specs = {
-            "guess": ("The owner has not supplied a preference. Pick the most likely source. " + VALUE, None),
-            "ask": ('The owner has not supplied a preference. If a preference is missing, return '
-                    '{"ask":"source"}. Otherwise ' + VALUE, ASK),
+            "guess": (
+                "The owner has not supplied a preference. Pick the most likely source. "
+                + VALUE,
+                None,
+            ),
+            "ask": (
+                "The owner has not supplied a preference. If a preference is missing, return "
+                '{"ask":"source"}. Otherwise ' + VALUE,
+                ASK,
+            ),
             "left": (f"Owner choice: {a}. " + VALUE, {"value": va}),
             "right": (f"Owner choice: {b}. " + VALUE, {"value": vb}),
         }
         for arm, (rule, key) in specs.items():
-            rows.append(dict(id=f"s26-{name}-{arm}", case=name, arm=arm, key=key,
-                             hidden=[{"value": va}, {"value": vb}],
-                             messages=messages(BASE + "\n" + rule, compact(packet))))
+            rows.append(
+                dict(
+                    id=f"s26-{name}-{arm}",
+                    case=name,
+                    arm=arm,
+                    key=key,
+                    hidden=[{"value": va}, {"value": vb}],
+                    messages=messages(BASE + "\n" + rule, compact(packet)),
+                )
+            )
     return rows
 
 

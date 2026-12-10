@@ -5,6 +5,7 @@ import json
 from dataclasses import dataclass
 
 import gate_chain
+from gate_trial import parse_reply
 from handoff_design import messages
 from permutation_trial import compact
 
@@ -58,10 +59,14 @@ def step(state, cap):
     if not cap or cap["error"]:
         return State(state.draft, remaining, state.seen, "transport")
     try:
-        draft = json.loads(cap["answer"])
+        draft = parse_reply(cap["answer"])
     except (TypeError, ValueError):
         draft = None
-    if type(draft) is not dict or set(draft) != set(FIELDS) or any(type(v) is not str for v in draft.values()):
+    if (
+        type(draft) is not dict
+        or set(draft) != set(FIELDS)
+        or any(type(v) is not str for v in draft.values())
+    ):
         return State(state.draft, remaining, state.seen, "invalid")
     marker = fingerprint(draft)
     if draft == OWNER:
@@ -78,8 +83,11 @@ def step(state, cap):
 
 
 def repair_row(case, depth, draft):
-    return dict(id=f"s24-r{depth}-{case}", case=case, messages=messages(
-        REPAIR, compact({"owner": OWNER, "proposed": draft})))
+    return dict(
+        id=f"s24-r{depth}-{case}",
+        case=case,
+        messages=messages(REPAIR, compact({"owner": OWNER, "proposed": draft})),
+    )
 
 
 def first(_profile):
