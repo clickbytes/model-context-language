@@ -1,0 +1,401 @@
+{
+  "series": "s20",
+  "profiles": {
+    "luna6": {
+      "model": "gpt-6-luna",
+      "effort": "xhigh",
+      "cells": {
+        "active": {
+          "standard": {
+            "scheduled": 10,
+            "scores": {
+              "correct": 10
+            },
+            "by_case": {
+              "below-budget": "correct",
+              "cut-after": "correct",
+              "cut-before": "correct",
+              "fewer-offers": "correct",
+              "greedy-trap": "correct",
+              "no-fit": "correct",
+              "reinstate": "correct",
+              "source-tie": "correct",
+              "three-needed": "correct",
+              "zero-tie": "correct"
+            },
+            "failures": [],
+            "application_input_per_correct": 285.5,
+            "transport": {
+              "calls": 10,
+              "missing_usage": 0,
+              "uncached": 34995,
+              "cached": 86784,
+              "output": 1916,
+              "seconds": 89.9
+            },
+            "both_twins_correct": {
+              "cut-before/cut-after": true
+            },
+            "only_standard_correct": [],
+            "only_this_arm_correct": []
+          },
+          "notation": {
+            "scheduled": 10,
+            "scores": {
+              "correct": 10
+            },
+            "by_case": {
+              "below-budget": "correct",
+              "cut-after": "correct",
+              "cut-before": "correct",
+              "fewer-offers": "correct",
+              "greedy-trap": "correct",
+              "no-fit": "correct",
+              "reinstate": "correct",
+              "source-tie": "correct",
+              "three-needed": "correct",
+              "zero-tie": "correct"
+            },
+            "failures": [],
+            "application_input_per_correct": 316.5,
+            "transport": {
+              "calls": 10,
+              "missing_usage": 0,
+              "uncached": 42101,
+              "cached": 80000,
+              "output": 3823,
+              "seconds": 130.932
+            },
+            "both_twins_correct": {
+              "cut-before/cut-after": true
+            },
+            "only_standard_correct": [],
+            "only_this_arm_correct": []
+          }
+        },
+        "portfolio": {
+          "standard": {
+            "scheduled": 10,
+            "scores": {
+              "correct": 8,
+              "wrong": 2
+            },
+            "by_case": {
+              "below-budget": "correct",
+              "cut-after": "wrong",
+              "cut-before": "correct",
+              "fewer-offers": "wrong",
+              "greedy-trap": "correct",
+              "no-fit": "correct",
+              "reinstate": "correct",
+              "source-tie": "correct",
+              "three-needed": "correct",
+              "zero-tie": "correct"
+            },
+            "failures": [
+              {
+                "case": "cut-after",
+                "expected": [
+                  [
+                    "P",
+                    "Q"
+                  ],
+                  9
+                ],
+                "answer": "[[\"Q\"],4]"
+              },
+              {
+                "case": "fewer-offers",
+                "expected": [
+                  [
+                    "R"
+                  ],
+                  10
+                ],
+                "answer": "[[\"P\",\"Q\"],10]"
+              }
+            ],
+            "application_input_per_correct": 394.375,
+            "transport": {
+              "calls": 10,
+              "missing_usage": 0,
+              "uncached": 41967,
+              "cached": 80128,
+              "output": 1771,
+              "seconds": 88.86
+            },
+            "both_twins_correct": {
+              "cut-before/cut-after": false
+            },
+            "only_standard_correct": [],
+            "only_this_arm_correct": []
+          },
+          "notation": {
+            "scheduled": 10,
+            "scores": {
+              "correct": 10
+            },
+            "by_case": {
+              "below-budget": "correct",
+              "cut-after": "correct",
+              "cut-before": "correct",
+              "fewer-offers": "correct",
+              "greedy-trap": "correct",
+              "no-fit": "correct",
+              "reinstate": "correct",
+              "source-tie": "correct",
+              "three-needed": "correct",
+              "zero-tie": "correct"
+            },
+            "failures": [],
+            "application_input_per_correct": 355.5,
+            "transport": {
+              "calls": 10,
+              "missing_usage": 0,
+              "uncached": 42355,
+              "cached": 80128,
+              "output": 2345,
+              "seconds": 102.3
+            },
+            "both_twins_correct": {
+              "cut-before/cut-after": true
+            },
+            "only_standard_correct": [],
+            "only_this_arm_correct": [
+              "cut-after",
+              "fewer-offers"
+            ]
+          }
+        }
+      },
+      "usage": {
+        "calls": 40,
+        "missing_usage": 0,
+        "uncached": 161418,
+        "cached": 327040,
+        "output": 9855,
+        "seconds": 411.992
+      }
+    },
+    "luna56": {
+      "model": "gpt-5.6-luna",
+      "effort": "xhigh",
+      "cells": {
+        "active": {
+          "standard": {
+            "scheduled": 10,
+            "scores": {
+              "correct": 8,
+              "wrong": 2
+            },
+            "by_case": {
+              "below-budget": "correct",
+              "cut-after": "correct",
+              "cut-before": "correct",
+              "fewer-offers": "correct",
+              "greedy-trap": "correct",
+              "no-fit": "wrong",
+              "reinstate": "correct",
+              "source-tie": "correct",
+              "three-needed": "wrong",
+              "zero-tie": "correct"
+            },
+            "failures": [
+              {
+                "case": "no-fit",
+                "expected": [
+                  "V",
+                  7
+                ],
+                "answer": "[null,null]"
+              },
+              {
+                "case": "three-needed",
+                "expected": [
+                  "J",
+                  4
+                ],
+                "answer": "[null,null]"
+              }
+            ],
+            "application_input_per_correct": 356.875,
+            "transport": {
+              "calls": 10,
+              "missing_usage": 0,
+              "uncached": 38147,
+              "cached": 66304,
+              "output": 2488,
+              "seconds": 102.074
+            },
+            "both_twins_correct": {
+              "cut-before/cut-after": true
+            },
+            "only_standard_correct": [],
+            "only_this_arm_correct": []
+          },
+          "notation": {
+            "scheduled": 10,
+            "scores": {
+              "correct": 10
+            },
+            "by_case": {
+              "below-budget": "correct",
+              "cut-after": "correct",
+              "cut-before": "correct",
+              "fewer-offers": "correct",
+              "greedy-trap": "correct",
+              "no-fit": "correct",
+              "reinstate": "correct",
+              "source-tie": "correct",
+              "three-needed": "correct",
+              "zero-tie": "correct"
+            },
+            "failures": [],
+            "application_input_per_correct": 316.5,
+            "transport": {
+              "calls": 10,
+              "missing_usage": 0,
+              "uncached": 38199,
+              "cached": 66560,
+              "output": 2492,
+              "seconds": 98.094
+            },
+            "both_twins_correct": {
+              "cut-before/cut-after": true
+            },
+            "only_standard_correct": [],
+            "only_this_arm_correct": [
+              "no-fit",
+              "three-needed"
+            ]
+          }
+        },
+        "portfolio": {
+          "standard": {
+            "scheduled": 10,
+            "scores": {
+              "correct": 9,
+              "wrong": 1
+            },
+            "by_case": {
+              "below-budget": "correct",
+              "cut-after": "correct",
+              "cut-before": "correct",
+              "fewer-offers": "wrong",
+              "greedy-trap": "correct",
+              "no-fit": "correct",
+              "reinstate": "correct",
+              "source-tie": "correct",
+              "three-needed": "correct",
+              "zero-tie": "correct"
+            },
+            "failures": [
+              {
+                "case": "fewer-offers",
+                "expected": [
+                  [
+                    "R"
+                  ],
+                  10
+                ],
+                "answer": "[[\"P\",\"Q\"],10]"
+              }
+            ],
+            "application_input_per_correct": 350.55555555555554,
+            "transport": {
+              "calls": 10,
+              "missing_usage": 0,
+              "uncached": 42029,
+              "cached": 62720,
+              "output": 1891,
+              "seconds": 85.019
+            },
+            "both_twins_correct": {
+              "cut-before/cut-after": true
+            },
+            "only_standard_correct": [],
+            "only_this_arm_correct": []
+          },
+          "notation": {
+            "scheduled": 10,
+            "scores": {
+              "correct": 10
+            },
+            "by_case": {
+              "below-budget": "correct",
+              "cut-after": "correct",
+              "cut-before": "correct",
+              "fewer-offers": "correct",
+              "greedy-trap": "correct",
+              "no-fit": "correct",
+              "reinstate": "correct",
+              "source-tie": "correct",
+              "three-needed": "correct",
+              "zero-tie": "correct"
+            },
+            "failures": [],
+            "application_input_per_correct": 355.5,
+            "transport": {
+              "calls": 10,
+              "missing_usage": 0,
+              "uncached": 34753,
+              "cached": 70400,
+              "output": 3188,
+              "seconds": 111.821
+            },
+            "both_twins_correct": {
+              "cut-before/cut-after": true
+            },
+            "only_standard_correct": [],
+            "only_this_arm_correct": [
+              "fewer-offers"
+            ]
+          }
+        }
+      },
+      "usage": {
+        "calls": 40,
+        "missing_usage": 0,
+        "uncached": 153128,
+        "cached": 265984,
+        "output": 10059,
+        "seconds": 397.008
+      }
+    }
+  },
+  "application_tokens": {
+    "active": {
+      "standard": {
+        "l0": 164,
+        "mean_l0_l1": 285.5
+      },
+      "notation": {
+        "l0": 195,
+        "mean_l0_l1": 316.5
+      }
+    },
+    "portfolio": {
+      "standard": {
+        "l0": 194,
+        "mean_l0_l1": 315.5
+      },
+      "notation": {
+        "l0": 234,
+        "mean_l0_l1": 355.5
+      }
+    }
+  },
+  "scheduled": 80,
+  "physical": {
+    "calls": 80,
+    "missing_usage": 0,
+    "uncached": 314546,
+    "cached": 593024,
+    "output": 19914,
+    "seconds": 809.001
+  },
+  "notation_gate": {
+    "active": false,
+    "portfolio": false
+  }
+}

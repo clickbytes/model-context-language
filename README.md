@@ -20,6 +20,8 @@ The next generation combines both queries in one metaprompt. It used 39.5% fewer
 
 ## A program the model can read
 
+The complexity series compares ordinary English, stepped English and notation on matched histories. Standard English passed every active-offer read in S19 on both profiles. Notation passed every budget-constrained portfolio in S20 at an additional 40 input tokens per job. [Tables, tested prompts and reproducible first attempts](results/complexity-series.pl.md)
+
 The first candidate tells the model how to reconcile inventory for a requested lot. Harbor reports stock, Quay reports demand. Revisions must agree before the quantities can be subtracted. These lines are sent in the instruction channel with their decoding legend:
 
 ```text

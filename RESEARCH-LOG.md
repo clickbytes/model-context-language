@@ -6,6 +6,16 @@
 |---|---|
 | [December 2026](journal/2026-12.md) | Initial metaprompts, H1–H10 handoffs, R1–R3 representations and syntax studies across two Luna profiles |
 
+## How query complexity changes the comparison with standard English
+
+![Exact first-answer accuracy by profile and complete input tokens for three levels and three prompt styles](docs/figures/s19-complexity.png)
+
+In S19, conventional English, stepped English and notation were sent the same twelve ledger histories at each level. The ordinary paragraph passed 12/12 active-offer reads on each profile. The pipeline passed 11/12 on each. All three styles missed the same long temporal join on both profiles. [Comparison, complete prompts and first attempts](results/complexity-series.pl.md)
+
+![S20 measures active-offer selection and constrained portfolios on the same ten inputs per cell](docs/figures/s20-portfolio.png)
+
+When the reader also had to choose an optimal subset under a budget, notation passed 10/10 per profile. Standard English passed 8/10 and 9/10. Each portfolio prompt in notation cost 40 more application tokens than its English counterpart. [Matched-case scoring, usage and cost per correct answer](results/s20-portfolio.json)
+
 ## Last recorded and last confirmed
 
 On the same ordered payload, retrieving the last entry and retrieving the last confirmation can require different rows. S8–S13 test typed status columns, free-text commitments, stable host filtering and two equally short instruction designs. An indexed predicate passed each profile's 16 historical and eight new cases. [Results with three figures](results/dual-read-series.pl.md) · [Exact prompts](candidates/dual-read/README.pl.md)
