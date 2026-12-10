@@ -1,0 +1,204 @@
+[
+  {
+    "id": "greedy-trap",
+    "target": "K",
+    "through": 9,
+    "budget": 10,
+    "rights": [["K","Ira"],["X","Paz"]],
+    "events": [
+      ["K","offer","A",6],
+      ["K","offer","B",5],
+      ["K","release","B","Ira"],
+      ["K","offer","C",5],
+      ["K","release","C","Ira"],
+      ["K","release","A","Ira"],
+      ["K","offer","D",10],
+      ["K","release","D","Paz"],
+      ["X","release","D","Ira"]
+    ],
+    "active": ["C",5],
+    "portfolio": [["B","C"],10]
+  },
+  {
+    "id": "fewer-offers",
+    "target": "K",
+    "through": 8,
+    "budget": 10,
+    "rights": [["K","Ira"],["X","Paz"]],
+    "events": [
+      ["K","offer","P",4],
+      ["K","release","P","Ira"],
+      ["K","offer","Q",6],
+      ["K","offer","R",10],
+      ["K","release","R","Ira"],
+      ["K","release","Q","Ira"],
+      ["K","offer","S",4],
+      ["K","release","S","Ira"]
+    ],
+    "active": ["S",4],
+    "portfolio": [["R"],10]
+  },
+  {
+    "id": "source-tie",
+    "target": "K",
+    "through": 8,
+    "budget": 10,
+    "rights": [["K","Ira"],["X","Paz"]],
+    "events": [
+      ["K","offer","Z",6],
+      ["K","offer","A",6],
+      ["K","offer","M",4],
+      ["K","offer","N",4],
+      ["K","release","N","Ira"],
+      ["K","release","A","Ira"],
+      ["K","release","Z","Ira"],
+      ["K","release","M","Ira"]
+    ],
+    "active": ["N",4],
+    "portfolio": [["Z","M"],10]
+  },
+  {
+    "id": "no-fit",
+    "target": "K",
+    "through": 8,
+    "budget": 4,
+    "rights": [["K","Ira"],["X","Paz"]],
+    "events": [
+      ["K","offer","U",6],
+      ["K","offer","V",7],
+      ["K","offer","W",2],
+      ["K","release","W","Ira"],
+      ["K","release","V","Ira"],
+      ["K","release","U","Ira"],
+      ["K","withdraw","W","Ira"],
+      ["K","release","W","Paz"]
+    ],
+    "active": ["V",7],
+    "portfolio": [[],0]
+  },
+  {
+    "id": "reinstate",
+    "target": "K",
+    "through": 13,
+    "budget": 12,
+    "rights": [["K","Ira"],["X","Paz"]],
+    "events": [
+      ["K","offer","A1",7],
+      ["K","release","A1","Ira"],
+      ["K","offer","B2",5],
+      ["K","release","B2","Ira"],
+      ["K","withdraw","B2","Ira"],
+      ["K","offer","C3",6],
+      ["K","release","C3","Ira"],
+      ["K","offer","D4",6],
+      ["K","release","D4","Ira"],
+      ["K","withdraw","C3","Ira"],
+      ["K","release","B2","Ira"],
+      ["K","offer","E5",12],
+      ["K","release","E5","Paz"],
+      ["K","release","E5","Ira"]
+    ],
+    "active": ["D4",6],
+    "portfolio": [["A1","B2"],12]
+  },
+  {
+    "id": "cut-before",
+    "target": "K",
+    "through": 6,
+    "budget": 9,
+    "rights": [["K","Ira"],["X","Paz"]],
+    "events": [
+      ["K","offer","09",9],
+      ["K","release","09","Ira"],
+      ["K","offer","P",5],
+      ["K","offer","Q",4],
+      ["K","release","Q","Ira"],
+      ["K","release","P","Ira"],
+      ["K","withdraw","09","Ira"],
+      ["K","withdraw","P","Ira"]
+    ],
+    "active": ["Q",4],
+    "portfolio": [["09"],9]
+  },
+  {
+    "id": "cut-after",
+    "target": "K",
+    "through": 7,
+    "budget": 9,
+    "rights": [["K","Ira"],["X","Paz"]],
+    "events": [
+      ["K","offer","09",9],
+      ["K","release","09","Ira"],
+      ["K","offer","P",5],
+      ["K","offer","Q",4],
+      ["K","release","Q","Ira"],
+      ["K","release","P","Ira"],
+      ["K","withdraw","09","Ira"],
+      ["K","withdraw","P","Ira"]
+    ],
+    "active": ["Q",4],
+    "portfolio": [["P","Q"],9]
+  },
+  {
+    "id": "zero-tie",
+    "target": "K",
+    "through": 8,
+    "budget": 5,
+    "rights": [["K","Ira"],["X","Paz"]],
+    "events": [
+      ["K","offer","0",0],
+      ["K","release","0","Ira"],
+      ["K","offer","X",8],
+      ["K","offer","02",5],
+      ["K","offer","01",5],
+      ["K","release","01","Ira"],
+      ["K","release","02","Ira"],
+      ["K","release","X","Paz"]
+    ],
+    "active": ["01",5],
+    "portfolio": [["02"],5]
+  },
+  {
+    "id": "three-needed",
+    "target": "K",
+    "through": 10,
+    "budget": 17,
+    "rights": [["K","Ira"],["X","Paz"]],
+    "events": [
+      ["K","offer","G",9],
+      ["K","offer","H",7],
+      ["K","release","H","Ira"],
+      ["K","offer","I",6],
+      ["K","release","I","Ira"],
+      ["K","offer","J",4],
+      ["K","offer","K",5],
+      ["K","release","J","Ira"],
+      ["K","release","G","Ira"],
+      ["K","release","K","Paz"]
+    ],
+    "active": ["J",4],
+    "portfolio": [["H","I","J"],17]
+  },
+  {
+    "id": "below-budget",
+    "target": "K",
+    "through": 11,
+    "budget": 13,
+    "rights": [["K","Ira"],["X","Paz"]],
+    "events": [
+      ["K","offer","V8",8],
+      ["K","offer","L3",3],
+      ["K","release","V8","Ira"],
+      ["K","release","L3","Ira"],
+      ["K","offer","L2",3],
+      ["K","release","L2","Ira"],
+      ["K","offer","X6",6],
+      ["K","release","X6","Ira"],
+      ["K","withdraw","X6","Ira"],
+      ["X","offer","T2",2],
+      ["X","release","T2","Paz"]
+    ],
+    "active": ["L2",3],
+    "portfolio": [["V8","L3"],11]
+  }
+]

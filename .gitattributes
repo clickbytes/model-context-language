@@ -8,3 +8,5 @@ results/s9-*.jsonl text eol=lf
 results/s1[0-9]-*.jsonl text eol=lf
 results/dual-read*.json text eol=lf
 results/s19-complexity.json text eol=lf
+results/s20-*.jsonl text eol=lf
+results/s20-portfolio.json text eol=lf
