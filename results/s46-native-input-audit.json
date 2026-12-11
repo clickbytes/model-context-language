@@ -1,0 +1,14 @@
+{
+  "qwen35": {
+    "profile": "qwen35",
+    "checkpoint_sha256": "c586af9b16141cdcd9949f79db9f2543aa22d56f79bef20d94177cfda64d256f",
+    "checked": 128,
+    "input_tokens": 13408
+  },
+  "gemma4": {
+    "profile": "gemma4",
+    "checkpoint_sha256": "6c950d754366dd8b372fd17a40497ba5f130a46d833b4c5bccc9f6bb6382ce1e",
+    "checked": 128,
+    "input_tokens": 12968
+  }
+}

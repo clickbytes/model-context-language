@@ -19,7 +19,7 @@ Kodek zamienia dokładny identyfikator na indeks przechowywanego wiersza. Indeks
 
 ## Zakres
 
-S45 zrealizowało 160/160 zaplanowanych wywołań pierwszej próby. To dwadzieścia ręcznie skonstruowanych, dwudziestorekordowych sytuacji tylko na jednym punkcie kontrolnym każdego modelu. Warianty współdzieliły identyczne dane i regułę zadania. Każda para różniła się wyłącznie kolejnością wierszy. Mierzyliśmy modele lokalne zachłannie, bez ponowień, z limitem 64 tokenów wyjściowych. Odsetki dotyczą tych ustalonych przypadków, nie losowej próby z pięciu branż. Replikacja na niewidzianych zadaniach i modelach nadal jest potrzebna.
+S45 zrealizowało 160/160 zaplanowanych wywołań pierwszej próby. To dwadzieścia ręcznie skonstruowanych sytuacji, z czterema rekordami w każdej tylko na jednym punkcie kontrolnym każdego modelu. Warianty współdzieliły identyczne dane i regułę zadania. Każda para różniła się wyłącznie kolejnością wierszy. Mierzyliśmy modele lokalne zachłannie, bez ponowień, z limitem 64 tokenów wyjściowych. Odsetki dotyczą tych ustalonych przypadków, nie losowej próby z pięciu branż. Replikacja na niewidzianych zadaniach i modelach nadal jest potrzebna.
 
 ## Odtworzenie
 

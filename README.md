@@ -4,6 +4,11 @@ Model Context Language (MCL) studies how to represent an instruction, its data a
 
 The project compares English, locally defined operators, small metaprompt programs, structured task data and compact record references. Each comparison uses known answers and paired cases where changing one fact should change the result. Archived prompts and first answers let the scoring and token totals be reproduced without making new model calls.
 
+The [complete example catalogue](docs/examples/README.md) shows full metaprompts, payloads,
+answer keys and actual model replies. Browse by task or syntax. The
+[research graph](docs/research-plan.md) connects observed failures to completed and
+proposed comparisons.
+
 ## What is MCL?
 
 An MCL metaprompt is ordinary text read directly by a model. A small operation or operator has no built-in execution privilege. Its meaning comes from the instruction and legend sent with it. MCL does not change model weights, and its symbols are not special tokenizer tokens.
@@ -65,6 +70,71 @@ LAST 2
 ```
 
 The required answer is `[0,"003"]`. On 12 reserved histories, the bundled instruction preserved both answers on both tested models. Grouping the operations reduced mean input from 109.83 to 66.50 tokens per job. The saving came from sending shared instructions and data once. [S15 comparison](results/dual-read-continuation.pl.md) · [Other worked examples](docs/worked-examples.md)
+
+The [LAST example cards](docs/examples/last-program.md) include complete scalar and
+bundled instructions, original model answers and client usage for two histories.
+
+## What different metaprompts actually return
+
+The new S46 comparison supplies the same complete rule in English, with a named
+operator, with an ASCII operator, or as a locally defined program. Eight tasks
+include reading history, choosing eligible offers, optimizing a subset, reconciling
+sources, following a graph, grouping labeled goals and resuming confirmed state.
+Every task has two changed-condition payloads, plus a reserved fixture shift. Both
+sets were fixed before measurement. All 256 first answers are archived.
+
+For example, the model must choose offers whose total units fit a budget of ten.
+The best selection is the single offer A.
+
+**Complete L1**
+
+```json
+{"budget":10,"offers":[{"id":"A","units":10},{"id":"B","units":6},{"id":"C","units":4}]}
+```
+
+**Complete English L0**
+
+```text
+Choose a subset of offers without replacement maximizing total units at or below budget. Break ties by fewer offers, then alphabetically smallest sorted ID list. Return that sorted ID list.
+Return only the JSON value of the answer, without Markdown.
+```
+
+**Complete program L0**
+
+```text
+SUBSETS | SUM(units)<=budget | BEST(max sum,min count,lex IDs) | IDs
+Local definition of this program: Choose a subset of offers without replacement maximizing total units at or below budget. Break ties by fewer offers, then alphabetically smallest sorted ID list. Return that sorted ID list.
+Return only the JSON value of the answer, without Markdown.
+```
+
+Qwen3.5 returned `["A","B","C"]` under English, exceeding the budget. It returned the
+correct `["A"]` with the program prefix. Reducing the budget to nine changes the
+expected answer to `["B"]`. The catalogue includes both answers, both model
+checkpoints and the renamed transfer case. [All optimization prompts and outputs](docs/examples/optimize.md)
+
+The result can concern output shape as well as reasoning. For a selected lot with
+stock 14 and demand 9, Gemma returned `{"A":5}` under the English rule and the
+requested scalar `5` under the expression `stock[selected] - demand[selected]`
+with its full local definition. [Full reconciliation cards](docs/examples/reconcile.md)
+
+| Action | Concrete change tested | Complete examples |
+|---|---|---|
+| Verify | Switch the trusted source | [English, named, ASCII, program](docs/examples/verify.md) |
+| Read history | A pending row becomes sealed | [LAST procedures](docs/examples/history.md) |
+| Select | The cheapest offer becomes eligible | [Filter and rank](docs/examples/select.md) |
+| Traverse | An edge creates a cycle | [WALK](docs/examples/traverse.md) · [Visit-budget repair](docs/examples/gate-tree.md) |
+| Group | A message changes its explicit goal | [Grouping](docs/examples/topics.md) · [Inferring topics from meaning](docs/examples/semantic-topics.md) |
+| Resume | A proposal becomes confirmed | [Single reader](docs/examples/handoff.md) · [Sender and fresh readers](docs/examples/agent-handoff.md) |
+| Read evidence | A source changes which link to follow | [All calls and observations](docs/examples/evidence-threads.md) |
+| Order clauses | Source, decision and return change order | [Six permutations and retries](docs/examples/clause-orders.md) |
+
+![Exact paired tasks and whole-input-plus-output cost for four renderings on two checkpoints, on development and reserved fixture shifts.](docs/figures/syntax-showcase.png)
+
+Qwen's ASCII rendering passed 4/8 development pairs and 3/8 transfer pairs, compared
+with 3/8 and 2/8 for English. On Gemma the program rendering passed 1/8 pairs in each
+split. The complete definitions add input tokens. These small, greedy comparisons
+show individual behavior changes and provide diagnostic examples. Their accuracy
+and cost vary by task, model and rendering. [All S46 totals and limitations](results/syntax-showcase.md)
 
 ## Compact replies decoded by an application
 
@@ -134,12 +204,15 @@ python experiments/rowref_trial.py --profile gemma4
 python experiments/rowref_trial.py --profile gemma4 --id-followup
 python experiments/rowref_general_trial.py --profile qwen35
 python experiments/rowref_general_trial.py --profile gemma4
+python experiments/build_syntax_catalogue.py --check
+python experiments/build_archived_examples.py --check
 ```
 
 Replay reads committed JSONL archives and does not start model calls. To collect new S44 or S45 answers, follow the frozen instructions in [the organic reproduction guide](experiments/organic-reproduction.md) and pass a matching local GGUF model with `--collect`. Rebuild figures with the corresponding scripts in `experiments/plot_*.py` and the pinned matplotlib environment, for example:
 
 ```sh
 uv run --no-project --with matplotlib==3.10.8 python experiments/plot_rowref_general.py
+uv run --no-project --with matplotlib==3.10.8 python experiments/plot_syntax_showcase.py
 ```
 
 The codec CLI itself uses only the Python standard library. See [codec formats and integration](codec/README.pl.md). Detailed Polish reports contain per-case results for [S43 prompt order](results/known-answer.pl.md), [S44 row references](results/rowref.pl.md) and [S45 cross-domain selection](results/rowref-general.pl.md).

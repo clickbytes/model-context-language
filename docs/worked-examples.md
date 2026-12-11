@@ -1,5 +1,9 @@
 # What could MCL actually compress?
 
+For complete prompts and observed model outputs, use the
+[measured example catalogue](examples/README.md). The sketches on this page retain
+their original status as proposed development cases.
+
 Consider three messages a receiver might need: a rule to execute, a record of what another agent learned, and a reference to material both sides can retrieve. They have different costs and failure modes. A shorter rule saves instruction tokens. A shorter handoff can save rereading a long conversation. A short reference can move the cost into retrieval. Each deserves its own comparison.
 
 The nine examples below are **hypothetical development cases**. The answers are proposed scoring keys. No participant has been evaluated on them. Each notation fragment is a local design sketch; its meaning is defined in that example. A trial must send and charge the actual legend and output contract. Only the instruction lengths in example 1 have been measured.

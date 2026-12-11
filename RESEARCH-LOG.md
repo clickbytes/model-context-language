@@ -1,5 +1,10 @@
 # Research log
 
+The [complete example catalogue](docs/examples/README.md) contains full metaprompts,
+payloads, expected answers, observed replies and call costs across eleven syntax families.
+S46 adds 256 first attempts on eight paired tasks and a reserved fixture shift.
+[Aggregate results](results/syntax-showcase.md) · [Research graph](docs/research-plan.md)
+
 ## Chronology
 
 | Month | Work recorded |

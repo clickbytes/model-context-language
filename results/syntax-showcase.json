@@ -1,0 +1,138 @@
+{
+  "qwen35/development": {
+    "english": {
+      "exact": 7,
+      "format": 4,
+      "pairs": 3,
+      "input": 1482,
+      "output": 100,
+      "calls": 16
+    },
+    "named": {
+      "exact": 6,
+      "format": 6,
+      "pairs": 3,
+      "input": 1690,
+      "output": 121,
+      "calls": 16
+    },
+    "ascii": {
+      "exact": 9,
+      "format": 3,
+      "pairs": 4,
+      "input": 1642,
+      "output": 72,
+      "calls": 16
+    },
+    "program": {
+      "exact": 9,
+      "format": 3,
+      "pairs": 3,
+      "input": 1738,
+      "output": 125,
+      "calls": 16
+    }
+  },
+  "qwen35/transfer": {
+    "english": {
+      "exact": 6,
+      "format": 6,
+      "pairs": 2,
+      "input": 1558,
+      "output": 102,
+      "calls": 16
+    },
+    "named": {
+      "exact": 7,
+      "format": 6,
+      "pairs": 3,
+      "input": 1766,
+      "output": 122,
+      "calls": 16
+    },
+    "ascii": {
+      "exact": 7,
+      "format": 6,
+      "pairs": 3,
+      "input": 1718,
+      "output": 95,
+      "calls": 16
+    },
+    "program": {
+      "exact": 7,
+      "format": 4,
+      "pairs": 3,
+      "input": 1814,
+      "output": 90,
+      "calls": 16
+    }
+  },
+  "gemma4/development": {
+    "english": {
+      "exact": 0,
+      "format": 2,
+      "pairs": 0,
+      "input": 1420,
+      "output": 131,
+      "calls": 16
+    },
+    "named": {
+      "exact": 1,
+      "format": 4,
+      "pairs": 0,
+      "input": 1624,
+      "output": 139,
+      "calls": 16
+    },
+    "ascii": {
+      "exact": 1,
+      "format": 0,
+      "pairs": 0,
+      "input": 1580,
+      "output": 140,
+      "calls": 16
+    },
+    "program": {
+      "exact": 3,
+      "format": 4,
+      "pairs": 1,
+      "input": 1704,
+      "output": 138,
+      "calls": 16
+    }
+  },
+  "gemma4/transfer": {
+    "english": {
+      "exact": 0,
+      "format": 2,
+      "pairs": 0,
+      "input": 1498,
+      "output": 148,
+      "calls": 16
+    },
+    "named": {
+      "exact": 3,
+      "format": 2,
+      "pairs": 1,
+      "input": 1702,
+      "output": 131,
+      "calls": 16
+    },
+    "ascii": {
+      "exact": 1,
+      "format": 0,
+      "pairs": 0,
+      "input": 1658,
+      "output": 125,
+      "calls": 16
+    },
+    "program": {
+      "exact": 3,
+      "format": 1,
+      "pairs": 1,
+      "input": 1782,
+      "output": 171,
+      "calls": 16
+    }
+  }
+}
