@@ -1,0 +1,29 @@
+[
+  {
+    "family": "rail",
+    "source": "Use the feeder arrival, the minimum transfer time and the list of onward trains. Train times are minutes after midnight.",
+    "decide": "Catch a train only if it departs at least the minimum transfer time after the feeder arrives. Choose the catchable train with the earliest arrival. Break ties by train ID in alphabetical order.",
+    "return": "Return only the JSON array [train ID, arrival minute].",
+    "packet": {"feeder_arrival": 540, "minimum_transfer": 6, "trains": [{"id":"L2","depart":551,"arrive":596},{"id":"E7","depart":546,"arrive":582},{"id":"X4","depart":544,"arrive":570},{"id":"B3","depart":559,"arrive":604}]},
+    "change": {"feeder_arrival": 541},
+    "keys": [["E7",582],["L2",596]]
+  },
+  {
+    "family": "stock",
+    "source": "Use opening units and the ledger rows marked posted. Signed deltas are in units.",
+    "decide": "Add the qualifying deltas to each depot's opening units. Choose the depot with the most closing units; break ties by depot ID in alphabetical order. Compute its lead over the runner-up.",
+    "return": "Return only the JSON array [winning depot ID, lead in units].",
+    "packet": {"opening":{"K":18,"M":15,"R":14},"rows":[{"depot":"K","status":"posted","delta":-5},{"depot":"M","status":"posted","delta":2},{"depot":"R","status":"pending","delta":12},{"depot":"K","status":"posted","delta":3},{"depot":"R","status":"posted","delta":1}]},
+    "change": {"opening":{"K":19,"M":15,"R":14}},
+    "keys": [["M",1],["K",0]]
+  },
+  {
+    "family": "meeting",
+    "source": "Use the work window and both people's busy intervals. All endpoints are minutes after midnight. An event ending at a minute leaves that minute free.",
+    "decide": "Find the earliest uninterrupted slot of the requested duration within the window when both people are free.",
+    "return": "Return only the JSON array [start minute, end minute].",
+    "packet": {"window":[540,720],"duration":25,"busy":{"Ada":[[540,563],[610,638]],"Bo":[[585,607],[642,663]]}},
+    "change": {"duration":22},
+    "keys": [[663,688],[563,585]]
+  }
+]

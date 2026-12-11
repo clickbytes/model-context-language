@@ -8,6 +8,12 @@
 
 ## Learning which configuration to try next
 
+S44 tested a standalone binary row codec. Numeric positions produced eight out-of-range Qwen replies and a constant Gemma reply. Asking for an existing train ID yielded an encodable reply in all 20 follow-up calls. Exact selections were 4/10 on Qwen and 2/10 on Gemma. [Codec and standalone example](codec/README.pl.md) · [Costs, controls and archives](results/rowref.pl.md)
+
+S45 compared full projections with row IDs on 20 paired cases across five record types. Gemma solved 30/40 ID tasks and preserved 14 of 20 row-order pairs. Qwen solved 10/40 in both formats. [Cross-domain measurements and archives](results/rowref-general.pl.md)
+
+S43 measured prompts to the first exact answer on rail connections, warehouse ledgers and shared calendars. With up to three submissions per problem, Gemma solved three of six cases in 13 calls under the return–decision–source order. Qwen solved zero in 18 calls with that order. The English control solved two in 14 calls on each model. [Per-case counts and replay](results/known-answer.pl.md)
+
 S41 and S42 collected 160 first attempts on discovering and reusing a topic map. A separate audit regenerated 21 initially undecodable discovery answers and re-tokenized all 96 S41 inputs. The figure counts, within eight families, a correct known query, a correct novel query and both together using a human-authored map. The two arms share each input packet. [Report, economics and proposed iterations](results/topic-discovery.pl.md) · [S41 protocol](experiments/topic-protocol.pl.md) · [S42 protocol](experiments/topic-reader-protocol.pl.md)
 
 ![Known, new and paired exact outcomes per eight families for two answer formats on Qwen and Gemma.](docs/figures/topic-reader.png)

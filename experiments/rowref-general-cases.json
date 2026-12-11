@@ -1,0 +1,47 @@
+[
+  {
+    "domain":"delivery","fields":["id","arrival","carrier"],"rule":"Choose the delivery marked READY with the earliest arrival minute. Return its delivery ID, arrival minute and carrier.",
+    "queries":[
+      {"rows":[{"id":"D-17","status":"READY","arrival":604,"carrier":"North"},{"id":"D-23","status":"HELD","arrival":557,"carrier":"City"},{"id":"D-41","status":"READY","arrival":579,"carrier":"Rail"},{"id":"D-52","status":"READY","arrival":631,"carrier":"North"}],"expected":["D-41",579,"Rail"]},
+      {"rows":[{"id":"D-17","status":"READY","arrival":604,"carrier":"North"},{"id":"D-23","status":"READY","arrival":557,"carrier":"City"},{"id":"D-41","status":"READY","arrival":579,"carrier":"Rail"},{"id":"D-52","status":"READY","arrival":631,"carrier":"North"}],"expected":["D-23",557,"City"]},
+      {"rows":[{"id":"D-17","status":"HELD","arrival":521,"carrier":"North"},{"id":"D-23","status":"HELD","arrival":557,"carrier":"City"},{"id":"D-41","status":"HELD","arrival":579,"carrier":"Rail"},{"id":"D-52","status":"READY","arrival":631,"carrier":"North"}],"expected":["D-52",631,"North"]},
+      {"rows":[{"id":"D-17","status":"HELD","arrival":521,"carrier":"North"},{"id":"D-23","status":"HELD","arrival":557,"carrier":"City"},{"id":"D-41","status":"HELD","arrival":579,"carrier":"Rail"},{"id":"D-52","status":"HELD","arrival":631,"carrier":"North"}],"expected":null}
+    ]
+  },
+  {
+    "domain":"inventory","fields":["id","units","warehouse"],"rule":"Only consider batches with status PASS. Choose the batch with the most units. Return its batch ID, unit count and warehouse.",
+    "queries":[
+      {"rows":[{"id":"B-12","status":"PASS","units":48,"warehouse":"West"},{"id":"B-18","status":"HOLD","units":91,"warehouse":"North"},{"id":"B-27","status":"PASS","units":63,"warehouse":"East"},{"id":"B-31","status":"PASS","units":55,"warehouse":"West"}],"expected":["B-27",63,"East"]},
+      {"rows":[{"id":"B-12","status":"PASS","units":48,"warehouse":"West"},{"id":"B-18","status":"PASS","units":91,"warehouse":"North"},{"id":"B-27","status":"PASS","units":63,"warehouse":"East"},{"id":"B-31","status":"PASS","units":55,"warehouse":"West"}],"expected":["B-18",91,"North"]},
+      {"rows":[{"id":"B-12","status":"PASS","units":48,"warehouse":"West"},{"id":"B-18","status":"HOLD","units":91,"warehouse":"North"},{"id":"B-27","status":"HOLD","units":63,"warehouse":"East"},{"id":"B-31","status":"PASS","units":55,"warehouse":"West"}],"expected":["B-31",55,"West"]},
+      {"rows":[{"id":"B-12","status":"HOLD","units":48,"warehouse":"West"},{"id":"B-18","status":"HOLD","units":91,"warehouse":"North"},{"id":"B-27","status":"HOLD","units":63,"warehouse":"East"},{"id":"B-31","status":"HOLD","units":55,"warehouse":"West"}],"expected":null}
+    ]
+  },
+  {
+    "domain":"booking","fields":["id","start","room"],"rule":"Only consider slots with status OPEN. Find the earliest slot starting at or after 600 that lasts at least 30 minutes. Return its slot ID, start minute and room.",
+    "queries":[
+      {"rows":[{"id":"S-08","status":"OPEN","start":660,"length":45,"room":"A"},{"id":"S-11","status":"OPEN","start":615,"length":25,"room":"C"},{"id":"S-19","status":"OPEN","start":642,"length":40,"room":"B"},{"id":"S-24","status":"OPEN","start":710,"length":60,"room":"A"}],"expected":["S-19",642,"B"]},
+      {"rows":[{"id":"S-08","status":"OPEN","start":660,"length":45,"room":"A"},{"id":"S-11","status":"OPEN","start":615,"length":35,"room":"C"},{"id":"S-19","status":"OPEN","start":642,"length":40,"room":"B"},{"id":"S-24","status":"OPEN","start":710,"length":60,"room":"A"}],"expected":["S-11",615,"C"]},
+      {"rows":[{"id":"S-08","status":"OPEN","start":660,"length":20,"room":"A"},{"id":"S-11","status":"OPEN","start":615,"length":25,"room":"C"},{"id":"S-19","status":"OPEN","start":642,"length":20,"room":"B"},{"id":"S-24","status":"OPEN","start":710,"length":60,"room":"A"}],"expected":["S-24",710,"A"]},
+      {"rows":[{"id":"S-08","status":"CLOSED","start":660,"length":45,"room":"A"},{"id":"S-11","status":"CLOSED","start":615,"length":35,"room":"C"},{"id":"S-19","status":"CLOSED","start":642,"length":40,"room":"B"},{"id":"S-24","status":"CLOSED","start":710,"length":60,"room":"A"}],"expected":null}
+    ]
+  },
+  {
+    "domain":"support","fields":["id","severity","owner"],"rule":"Only consider tickets with status OPEN. Choose the ticket with the greatest severity. Return its ticket ID, severity and owner.",
+    "queries":[
+      {"rows":[{"id":"T-31","status":"OPEN","severity":2,"owner":"Lee"},{"id":"T-42","status":"CLOSED","severity":5,"owner":"Ari"},{"id":"T-53","status":"OPEN","severity":4,"owner":"Noa"},{"id":"T-64","status":"OPEN","severity":3,"owner":"Lee"}],"expected":["T-53",4,"Noa"]},
+      {"rows":[{"id":"T-31","status":"OPEN","severity":2,"owner":"Lee"},{"id":"T-42","status":"OPEN","severity":5,"owner":"Ari"},{"id":"T-53","status":"OPEN","severity":4,"owner":"Noa"},{"id":"T-64","status":"OPEN","severity":3,"owner":"Lee"}],"expected":["T-42",5,"Ari"]},
+      {"rows":[{"id":"T-31","status":"OPEN","severity":2,"owner":"Lee"},{"id":"T-42","status":"CLOSED","severity":5,"owner":"Ari"},{"id":"T-53","status":"CLOSED","severity":4,"owner":"Noa"},{"id":"T-64","status":"OPEN","severity":3,"owner":"Lee"}],"expected":["T-64",3,"Lee"]},
+      {"rows":[{"id":"T-31","status":"CLOSED","severity":2,"owner":"Lee"},{"id":"T-42","status":"CLOSED","severity":5,"owner":"Ari"},{"id":"T-53","status":"CLOSED","severity":4,"owner":"Noa"},{"id":"T-64","status":"CLOSED","severity":3,"owner":"Lee"}],"expected":null}
+    ]
+  },
+  {
+    "domain":"payments","fields":["id","amount","method"],"rule":"Only consider payments with status SETTLED. Choose the payment with the greatest amount. Return its payment ID, amount and method.",
+    "queries":[
+      {"rows":[{"id":"P-21","status":"SETTLED","amount":42,"method":"card"},{"id":"P-34","status":"PENDING","amount":90,"method":"cash"},{"id":"P-49","status":"SETTLED","amount":73,"method":"wire"},{"id":"P-58","status":"SETTLED","amount":61,"method":"card"}],"expected":["P-49",73,"wire"]},
+      {"rows":[{"id":"P-21","status":"SETTLED","amount":42,"method":"card"},{"id":"P-34","status":"SETTLED","amount":90,"method":"cash"},{"id":"P-49","status":"SETTLED","amount":73,"method":"wire"},{"id":"P-58","status":"SETTLED","amount":61,"method":"card"}],"expected":["P-34",90,"cash"]},
+      {"rows":[{"id":"P-21","status":"SETTLED","amount":42,"method":"card"},{"id":"P-34","status":"PENDING","amount":90,"method":"cash"},{"id":"P-49","status":"PENDING","amount":73,"method":"wire"},{"id":"P-58","status":"SETTLED","amount":61,"method":"card"}],"expected":["P-58",61,"card"]},
+      {"rows":[{"id":"P-21","status":"PENDING","amount":42,"method":"card"},{"id":"P-34","status":"PENDING","amount":90,"method":"cash"},{"id":"P-49","status":"PENDING","amount":73,"method":"wire"},{"id":"P-58","status":"PENDING","amount":61,"method":"card"}],"expected":null}
+    ]
+  }
+]

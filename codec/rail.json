@@ -1,0 +1,9 @@
+{
+  "return": ["id", "arrive"],
+  "rows": [
+    {"id": "L2", "depart": 551, "arrive": 596},
+    {"id": "E7", "depart": 546, "arrive": 582},
+    {"id": "X4", "depart": 544, "arrive": 570},
+    {"id": "B3", "depart": 559, "arrive": 604}
+  ]
+}

@@ -1,0 +1,7 @@
+# S45. Czy wybór rekordu przenosi się między typami danych?
+
+S44 porównało trzy sposoby odpowiedzi na jednej małej tabeli pociągów. S45 ustala dwadzieścia nowych zadań w pięciu typach danych: dostawach, partiach magazynowych, terminach, zgłoszeniach i płatnościach. Każdy ma cztery krótkie rekordy i znany wynik. Zadania obejmują warunek kwalifikujący, minimum, maksimum lub brak pasującego rekordu. Każde zadanie występuje w dwóch wersjach tego samego zestawu rekordów. Druga wersja przesuwa dwa pierwsze wiersze na koniec.
+
+Oba warianty widzą te same reguły i rekordy. `full` zwraca wymagane pola w stałej kolejności albo `null`. `id` zwraca identyfikator zwycięskiego rekordu lub `null`. Host wiąże odpowiedź ID z konkretną migawką tabeli, ustala indeks i dekoduje te same pola co w kontroli. Każdy epizod ma jeden świeży prompt, limit 64 tokenów wyjściowych i zachłanne próbkowanie. Kolejność jest stała według ziarna 45. Zapisany klucz musi pasować do rekordu lub braku kwalifikującego rekordu. Przed kolekcją sprawdzamy każdy klucz i jego dopasowanie po obu kolejnościach.
+
+Pełny plan to 5 typów × 4 zadania × 2 kolejności × 2 odpowiedzi × 2 modele = 160 wywołań. Raportujemy trafienia na 40 prób oraz pary zachowujące poprawną odpowiedź po przestawieniu. Rozdzielamy odpowiedzi niewłaściwego formatu od poprawnie uformowanych, lecz błędnych wyborów. Całkowity koszt to wejściowe i wyjściowe tokeny, również z odpowiedzi odrzuconych. Bajty odpowiedzi aplikacji mierzymy odrębnie.
