@@ -1,5 +1,10 @@
 # Report every iteration
 
+Publish each updated working paper to GitHub Releases with its PDF, expanded
+manuscript and evidence manifest. The paper-release workflow runs on main when
+paper sources or generated artifacts change. Confirm the release and its assets
+before reporting publication complete.
+
 For work in this repository, maintain the chronological [research log](RESEARCH-LOG.md). During a run, tell the user when a result, failure or change of direction affects the work. Record those events as they happen so an interrupted run can be resumed.
 
 Append each entry to `journal/YYYY-MM.md` and link new months from the top-level log. When a measured comparison benefits from a figure, embed it in the log with its units, population, source and reproduction command. Keep the underlying observations and full study report in `results/`. A failed run with no observations belongs in the chronology with its reason and denominator.

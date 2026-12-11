@@ -1,0 +1,59 @@
+name: Publish working paper
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "output/pdf/**"
+      - "paper/**"
+      - ".github/workflows/paper-release.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: paper-release
+  cancel-in-progress: false
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check committed paper artifacts
+        run: |
+          python - <<'PY'
+          import json
+          from hashlib import sha256
+          from pathlib import Path
+          for name in ("mcl-paper.pdf", "mcl-paper.md", "mcl-paper-manifest.json"):
+              path = Path("output/pdf") / name
+              if not path.is_file() or path.stat().st_size == 0:
+                  raise SystemExit(f"Missing paper artifact: {path}")
+          manifest = json.loads(Path("output/pdf/mcl-paper-manifest.json").read_text())
+          for name, expected in manifest["inputs"].items():
+              data = Path(name).read_bytes()
+              if not name.endswith(".png"):
+                  data = data.replace(b"\r\n", b"\n")
+              if sha256(data).hexdigest() != expected:
+                  raise SystemExit(f"Stale paper input: {name}. Rebuild the paper before publishing.")
+          PY
+      - name: Publish release and attach paper
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          tag="paper-$(date -u +%Y%m%d)-${GITHUB_SHA:0:7}"
+          cat > /tmp/paper-release-notes.md <<'NOTES'
+          Working preprint of Model Context Language.
+
+          Assets include the compiled PDF, expanded manuscript and evidence manifest.
+          Build instructions are in paper/README.md. Research limitations and
+          project-level authorship are described in the manuscript.
+          NOTES
+          if gh release view "$tag" > /dev/null 2>&1; then
+            gh release upload "$tag" output/pdf/mcl-paper.pdf output/pdf/mcl-paper.md output/pdf/mcl-paper-manifest.json --clobber
+          else
+            gh release create "$tag" output/pdf/mcl-paper.pdf output/pdf/mcl-paper.md output/pdf/mcl-paper-manifest.json --target "$GITHUB_SHA" --title "MCL working paper · $tag" --notes-file /tmp/paper-release-notes.md --latest
+          fi

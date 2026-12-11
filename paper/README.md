@@ -1,5 +1,11 @@
 # Compile the MCL working paper
 
+Published papers are available in [GitHub Releases](https://github.com/clickbytes/model-context-language/releases).
+Every update to paper sources or generated artifacts on main triggers the
+paper-release workflow. It verifies source hashes against the evidence manifest
+and attaches the committed PDF, expanded manuscript and manifest to a release
+tagged with the date and commit. Rebuild the artifacts before pushing source changes.
+
 The paper synthesizes S43-S46 and links the earlier research through the complete
 example catalogue. The editable source is [manuscript.md](manuscript.md).
 The author line, status, date and evidence revision are in
