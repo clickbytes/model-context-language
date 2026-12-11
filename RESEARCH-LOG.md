@@ -1,5 +1,9 @@
 # Research log
 
+The [working paper](output/pdf/mcl-paper.pdf) synthesizes S43-S46. Its
+[build](paper/README.md) replays the captures and compiles the article with
+generated result tables and an evidence manifest.
+
 The [complete example catalogue](docs/examples/README.md) contains full metaprompts,
 payloads, expected answers, observed replies and call costs across eleven syntax families.
 S46 adds 256 first attempts on eight paired tasks and a reserved fixture shift.

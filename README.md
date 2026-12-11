@@ -4,6 +4,10 @@ Model Context Language (MCL) studies how to represent an instruction, its data a
 
 The project compares English, locally defined operators, small metaprompt programs, structured task data and compact record references. Each comparison uses known answers and paired cases where changing one fact should change the result. Archived prompts and first answers let the scoring and token totals be reproduced without making new model calls.
 
+The research also compiles into a [working paper PDF](output/pdf/mcl-paper.pdf).
+Run `uv run paper/build.py` to replay the focal archives and rebuild its tables,
+expanded manuscript and evidence manifest. [Paper source and build instructions](paper/README.md)
+
 The [complete example catalogue](docs/examples/README.md) shows full metaprompts, payloads,
 answer keys and actual model replies. Browse by task or syntax. The
 [research graph](docs/research-plan.md) connects observed failures to completed and

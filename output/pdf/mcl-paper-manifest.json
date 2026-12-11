@@ -1,0 +1,1528 @@
+{
+  "evidence_revision": "2d99f346dc8211d17baa94016cd2e9c2a6c37c56",
+  "summaries": {
+    "s43": {
+      "qwen35": {
+        "by_order": {
+          "english": {
+            "prompts": 14,
+            "input": 2604,
+            "output": 128,
+            "1": 2,
+            "format_rejections": 8,
+            "unsolved": 4,
+            "solved": 2,
+            "prompts_per_solution": 7.0
+          },
+          "SDR": {
+            "prompts": 18,
+            "input": 3614,
+            "output": 210,
+            "unsolved": 6,
+            "format_rejections": 2,
+            "solved": 0,
+            "prompts_per_solution": null
+          },
+          "SRD": {
+            "prompts": 18,
+            "input": 3648,
+            "output": 236,
+            "format_rejections": 10,
+            "unsolved": 6,
+            "solved": 0,
+            "prompts_per_solution": null
+          },
+          "DSR": {
+            "prompts": 16,
+            "input": 3239,
+            "output": 188,
+            "format_rejections": 6,
+            "exact_inside_wrapper": 2,
+            "unsolved": 5,
+            "1": 1,
+            "solved": 1,
+            "prompts_per_solution": 16.0
+          },
+          "DRS": {
+            "prompts": 15,
+            "input": 3005,
+            "output": 175,
+            "1": 1,
+            "unsolved": 4,
+            "format_rejections": 6,
+            "exact_inside_wrapper": 2,
+            "2": 1,
+            "solved": 2,
+            "prompts_per_solution": 7.5
+          },
+          "RSD": {
+            "prompts": 16,
+            "input": 3209,
+            "output": 158,
+            "format_rejections": 12,
+            "unsolved": 5,
+            "1": 1,
+            "solved": 1,
+            "prompts_per_solution": 16.0
+          },
+          "RDS": {
+            "prompts": 18,
+            "input": 3579,
+            "output": 177,
+            "unsolved": 6,
+            "format_rejections": 12,
+            "solved": 0,
+            "prompts_per_solution": null
+          }
+        },
+        "episodes": [
+          {
+            "family": "stock",
+            "side": 0,
+            "order": "SDR",
+            "first_exact": null,
+            "prompts": 3,
+            "outcomes": [
+              "wrong",
+              "wrong",
+              "wrong"
+            ]
+          },
+          {
+            "family": "meeting",
+            "side": 1,
+            "order": "english",
+            "first_exact": 1,
+            "prompts": 1,
+            "outcomes": [
+              "exact"
+            ]
+          },
+          {
+            "family": "rail",
+            "side": 1,
+            "order": "DSR",
+            "first_exact": null,
+            "prompts": 3,
+            "outcomes": [
+              "format",
+              "format",
+              "format"
+            ]
+          },
+          {
+            "family": "rail",
+            "side": 0,
+            "order": "english",
+            "first_exact": null,
+            "prompts": 3,
+            "outcomes": [
+              "wrong",
+              "format",
+              "format"
+            ]
+          },
+          {
+            "family": "stock",
+            "side": 0,
+            "order": "SRD",
+            "first_exact": null,
+            "prompts": 3,
+            "outcomes": [
+              "format",
+              "format",
+              "format"
+            ]
+          },
+          {
+            "family": "stock",
+            "side": 1,
+            "order": "english",
+            "first_exact": null,
+            "prompts": 3,
+            "outcomes": [
+              "format",
+              "format",
+              "format"
+            ]
+          },
+          {
+            "family": "meeting",
+            "side": 0,
+            "order": "SRD",
+            "first_exact": null,
+            "prompts": 3,
+            "outcomes": [
+              "wrong",
+              "wrong",
+              "wrong"
+            ]
+          },
+          {
+            "family": "stock",
+            "side": 1,
+            "order": "RSD",
+            "first_exact": null,
+            "prompts": 3,
+            "outcomes": [
+              "format",
+              "format",
+              "format"
+            ]
+          },
+          {
+            "family": "stock",
+            "side": 0,
+            "order": "english",
+            "first_exact": null,
+            "prompts": 3,
+            "outcomes": [
+              "format",
+              "format",
+              "format"
+            ]
+          },
+          {
+            "family": "meeting",
+            "side": 1,
+            "order": "DRS",
+            "first_exact": 1,
+            "prompts": 1,
+            "outcomes": [
+              "exact"
+            ]
+          },
+          {
+            "family": "meeting",
+            "side": 1,
+            "order": "SDR",
+            "first_exact": null,
+            "prompts": 3,
+            "outcomes": [
+              "wrong",
+              "wrong",
+              "wrong"
+            ]
+          },
+          {
+            "family": "meeting",
+            "side": 1,
+            "order": "RDS",
+            "first_exact": null,
+            "prompts": 3,
+            "outcomes": [
+              "wrong",
+              "wrong",
+              "wrong"
+            ]
+          },
+          {
+            "family": "rail",
+            "side": 1,
+            "order": "english",
+            "first_exact": 1,
+            "prompts": 1,
+            "outcomes": [
+              "exact"
+            ]
+          },
+          {
+            "family": "stock",
+            "side": 1,
+            "order": "DRS",
+            "first_exact": null,
+            "prompts": 3,
+            "outcomes": [
+              "wrong",
+              "wrong",
+              "wrong"
+            ]
+          },
+          {
+            "family": "rail",
+            "side": 1,
+            "order": "SDR",
+            "first_exact": null,
+            "prompts": 3,
+            "outcomes": [
+              "format",
+              "wrong",
+              "wrong"
+            ]
+          },
+          {
+            "family": "stock",
+            "side": 1,
+            "order": "SDR",
+            "first_exact": null,
+            "prompts": 3,
+            "outcomes": [
+              "wrong",
+              "wrong",
+              "wrong"
+            ]
+          },
+          {
+            "family": "meeting",
+            "side": 0,
+            "order": "english",
+            "first_exact": null,
+            "prompts": 3,
+            "outcomes": [
+              "wrong",
+              "wrong",
+              "wrong"
+            ]
+          },
+          {
+            "family": "rail",
+            "side": 0,
+            "order": "DRS",
+            "first_exact": null,
+            "prompts": 3,
+            "outcomes": [
+              "format",
+              "format",
+              "format"
+            ]
+          },
+          {
+            "family": "meeting",
+            "side": 1,
+            "order": "SRD",
+            "first_exact": null,
+            "prompts": 3,
+            "outcomes": [
+              "wrong",
+              "wrong",
+              "wrong"
+            ]
+          },
+          {
+            "family": "stock",
+            "side": 0,
+            "order": "RDS",
+            "first_exact": null,
+            "prompts": 3,
+            "outcomes": [
+              "format",
+              "format",
+              "format"
+            ]
+          },
+          {
+            "family": "rail",
+            "side": 0,
+            "order": "DSR",
+            "first_exact": null,
+            "prompts": 3,
+            "outcomes": [
+              "format",
+              "format",
+              "format"
+            ]
+          },
+          {
+            "family": "meeting",
+            "side": 0,
+            "order": "RSD",
+            "first_exact": null,
+            "prompts": 3,
+            "outcomes": [
+              "wrong",
+              "wrong",
+              "wrong"
+            ]
+          },
+          {
+            "family": "rail",
+            "side": 0,
+            "order": "RSD",
+            "first_exact": null,
+            "prompts": 3,
+            "outcomes": [
+              "format",
+              "format",
+              "format"
+            ]
+          },
+          {
+            "family": "rail",
+            "side": 1,
+            "order": "RSD",
+            "first_exact": null,
+            "prompts": 3,
+            "outcomes": [
+              "format",
+              "format",
+              "format"
+            ]
+          },
+          {
+            "family": "rail",
+            "side": 1,
+            "order": "RDS",
+            "first_exact": null,
+            "prompts": 3,
+            "outcomes": [
+              "format",
+              "format",
+              "format"
+            ]
+          },
+          {
+            "family": "stock",
+            "side": 1,
+            "order": "DSR",
+            "first_exact": null,
+            "prompts": 3,
+            "outcomes": [
+              "wrong",
+              "wrong",
+              "wrong"
+            ]
+          },
+          {
+            "family": "stock",
+            "side": 0,
+            "order": "DSR",
+            "first_exact": null,
+            "prompts": 3,
+            "outcomes": [
+              "wrong",
+              "wrong",
+              "wrong"
+            ]
+          },
+          {
+            "family": "meeting",
+            "side": 0,
+            "order": "RDS",
+            "first_exact": null,
+            "prompts": 3,
+            "outcomes": [
+              "wrong",
+              "wrong",
+              "wrong"
+            ]
+          },
+          {
+            "family": "stock",
+            "side": 0,
+            "order": "RSD",
+            "first_exact": null,
+            "prompts": 3,
+            "outcomes": [
+              "format",
+              "format",
+              "format"
+            ]
+          },
+          {
+            "family": "rail",
+            "side": 1,
+            "order": "DRS",
+            "first_exact": null,
+            "prompts": 3,
+            "outcomes": [
+              "format",
+              "format",
+              "format"
+            ]
+          },
+          {
+            "family": "meeting",
+            "side": 1,
+            "order": "RSD",
+            "first_exact": 1,
+            "prompts": 1,
+            "outcomes": [
+              "exact"
+            ]
+          },
+          {
+            "family": "stock",
+            "side": 1,
+            "order": "RDS",
+            "first_exact": null,
+            "prompts": 3,
+            "outcomes": [
+              "format",
+              "format",
+              "format"
+            ]
+          },
+          {
+            "family": "meeting",
+            "side": 0,
+            "order": "DRS",
+            "first_exact": null,
+            "prompts": 3,
+            "outcomes": [
+              "wrong",
+              "wrong",
+              "wrong"
+            ]
+          },
+          {
+            "family": "rail",
+            "side": 0,
+            "order": "SDR",
+            "first_exact": null,
+            "prompts": 3,
+            "outcomes": [
+              "format",
+              "wrong",
+              "wrong"
+            ]
+          },
+          {
+            "family": "meeting",
+            "side": 0,
+            "order": "DSR",
+            "first_exact": null,
+            "prompts": 3,
+            "outcomes": [
+              "wrong",
+              "wrong",
+              "wrong"
+            ]
+          },
+          {
+            "family": "meeting",
+            "side": 1,
+            "order": "DSR",
+            "first_exact": 1,
+            "prompts": 1,
+            "outcomes": [
+              "exact"
+            ]
+          },
+          {
+            "family": "rail",
+            "side": 0,
+            "order": "RDS",
+            "first_exact": null,
+            "prompts": 3,
+            "outcomes": [
+              "format",
+              "format",
+              "format"
+            ]
+          },
+          {
+            "family": "stock",
+            "side": 1,
+            "order": "SRD",
+            "first_exact": null,
+            "prompts": 3,
+            "outcomes": [
+              "format",
+              "format",
+              "format"
+            ]
+          },
+          {
+            "family": "meeting",
+            "side": 0,
+            "order": "SDR",
+            "first_exact": null,
+            "prompts": 3,
+            "outcomes": [
+              "wrong",
+              "wrong",
+              "wrong"
+            ]
+          },
+          {
+            "family": "rail",
+            "side": 1,
+            "order": "SRD",
+            "first_exact": null,
+            "prompts": 3,
+            "outcomes": [
+              "format",
+              "format",
+              "format"
+            ]
+          },
+          {
+            "family": "stock",
+            "side": 0,
+            "order": "DRS",
+            "first_exact": 2,
+            "prompts": 2,
+            "outcomes": [
+              "wrong",
+              "exact"
+            ]
+          },
+          {
+            "family": "rail",
+            "side": 0,
+            "order": "SRD",
+            "first_exact": null,
+            "prompts": 3,
+            "outcomes": [
+              "wrong",
+              "wrong",
+              "format"
+            ]
+          }
+        ]
+      },
+      "gemma4": {
+        "by_order": {
+          "english": {
+            "prompts": 14,
+            "input": 2669,
+            "output": 228,
+            "format_rejections": 8,
+            "unsolved": 4,
+            "1": 2,
+            "solved": 2,
+            "prompts_per_solution": 7.0
+          },
+          "SDR": {
+            "prompts": 14,
+            "input": 2815,
+            "output": 202,
+            "format_rejections": 6,
+            "unsolved": 4,
+            "1": 2,
+            "solved": 2,
+            "prompts_per_solution": 7.0
+          },
+          "SRD": {
+            "prompts": 17,
+            "input": 3483,
+            "output": 290,
+            "format_rejections": 14,
+            "unsolved": 5,
+            "2": 1,
+            "solved": 1,
+            "prompts_per_solution": 17.0
+          },
+          "DSR": {
+            "prompts": 17,
+            "input": 3461,
+            "output": 247,
+            "format_rejections": 8,
+            "exact_inside_wrapper": 1,
+            "unsolved": 5,
+            "2": 1,
+            "solved": 1,
+            "prompts_per_solution": 17.0
+          },
+          "DRS": {
+            "prompts": 18,
+            "input": 3707,
+            "output": 332,
+            "3": 1,
+            "format_rejections": 12,
+            "unsolved": 5,
+            "exact_inside_wrapper": 1,
+            "solved": 1,
+            "prompts_per_solution": 18.0
+          },
+          "RSD": {
+            "prompts": 15,
+            "input": 3065,
+            "output": 224,
+            "format_rejections": 12,
+            "unsolved": 4,
+            "2": 1,
+            "1": 1,
+            "solved": 2,
+            "prompts_per_solution": 7.5
+          },
+          "RDS": {
+            "prompts": 13,
+            "input": 2704,
+            "output": 274,
+            "1": 2,
+            "format_rejections": 8,
+            "unsolved": 3,
+            "2": 1,
+            "solved": 3,
+            "prompts_per_solution": 4.333333333333333
+          }
+        },
+        "episodes": [
+          {
+            "family": "stock",
+            "side": 0,
+            "order": "SDR",
+            "first_exact": null,
+            "prompts": 3,
+            "outcomes": [
+              "format",
+              "format",
+              "format"
+            ]
+          },
+          {
+            "family": "meeting",
+            "side": 1,
+            "order": "english",
+            "first_exact": null,
+            "prompts": 3,
+            "outcomes": [
+              "wrong",
+              "format",
+              "format"
+            ]
+          },
+          {
+            "family": "rail",
+            "side": 1,
+            "order": "DSR",
+            "first_exact": null,
+            "prompts": 3,
+            "outcomes": [
+              "format",
+              "format",
+              "format"
+            ]
+          },
+          {
+            "family": "rail",
+            "side": 0,
+            "order": "english",
+            "first_exact": null,
+            "prompts": 3,
+            "outcomes": [
+              "wrong",
+              "format",
+              "format"
+            ]
+          },
+          {
+            "family": "stock",
+            "side": 0,
+            "order": "SRD",
+            "first_exact": null,
+            "prompts": 3,
+            "outcomes": [
+              "format",
+              "format",
+              "format"
+            ]
+          },
+          {
+            "family": "stock",
+            "side": 1,
+            "order": "english",
+            "first_exact": null,
+            "prompts": 3,
+            "outcomes": [
+              "wrong",
+              "format",
+              "format"
+            ]
+          },
+          {
+            "family": "meeting",
+            "side": 0,
+            "order": "SRD",
+            "first_exact": null,
+            "prompts": 3,
+            "outcomes": [
+              "format",
+              "wrong",
+              "wrong"
+            ]
+          },
+          {
+            "family": "stock",
+            "side": 1,
+            "order": "RSD",
+            "first_exact": null,
+            "prompts": 3,
+            "outcomes": [
+              "format",
+              "format",
+              "format"
+            ]
+          },
+          {
+            "family": "stock",
+            "side": 0,
+            "order": "english",
+            "first_exact": null,
+            "prompts": 3,
+            "outcomes": [
+              "wrong",
+              "format",
+              "format"
+            ]
+          },
+          {
+            "family": "meeting",
+            "side": 1,
+            "order": "DRS",
+            "first_exact": 3,
+            "prompts": 3,
+            "outcomes": [
+              "wrong",
+              "wrong",
+              "exact"
+            ]
+          },
+          {
+            "family": "meeting",
+            "side": 1,
+            "order": "SDR",
+            "first_exact": 1,
+            "prompts": 1,
+            "outcomes": [
+              "exact"
+            ]
+          },
+          {
+            "family": "meeting",
+            "side": 1,
+            "order": "RDS",
+            "first_exact": 1,
+            "prompts": 1,
+            "outcomes": [
+              "exact"
+            ]
+          },
+          {
+            "family": "rail",
+            "side": 1,
+            "order": "english",
+            "first_exact": 1,
+            "prompts": 1,
+            "outcomes": [
+              "exact"
+            ]
+          },
+          {
+            "family": "stock",
+            "side": 1,
+            "order": "DRS",
+            "first_exact": null,
+            "prompts": 3,
+            "outcomes": [
+              "format",
+              "format",
+              "format"
+            ]
+          },
+          {
+            "family": "rail",
+            "side": 1,
+            "order": "SDR",
+            "first_exact": 1,
+            "prompts": 1,
+            "outcomes": [
+              "exact"
+            ]
+          },
+          {
+            "family": "stock",
+            "side": 1,
+            "order": "SDR",
+            "first_exact": null,
+            "prompts": 3,
+            "outcomes": [
+              "format",
+              "format",
+              "format"
+            ]
+          },
+          {
+            "family": "meeting",
+            "side": 0,
+            "order": "english",
+            "first_exact": 1,
+            "prompts": 1,
+            "outcomes": [
+              "exact"
+            ]
+          },
+          {
+            "family": "rail",
+            "side": 0,
+            "order": "DRS",
+            "first_exact": null,
+            "prompts": 3,
+            "outcomes": [
+              "format",
+              "format",
+              "format"
+            ]
+          },
+          {
+            "family": "meeting",
+            "side": 1,
+            "order": "SRD",
+            "first_exact": 2,
+            "prompts": 2,
+            "outcomes": [
+              "format",
+              "exact"
+            ]
+          },
+          {
+            "family": "stock",
+            "side": 0,
+            "order": "RDS",
+            "first_exact": null,
+            "prompts": 3,
+            "outcomes": [
+              "format",
+              "format",
+              "format"
+            ]
+          },
+          {
+            "family": "rail",
+            "side": 0,
+            "order": "DSR",
+            "first_exact": null,
+            "prompts": 3,
+            "outcomes": [
+              "format",
+              "format",
+              "format"
+            ]
+          },
+          {
+            "family": "meeting",
+            "side": 0,
+            "order": "RSD",
+            "first_exact": 2,
+            "prompts": 2,
+            "outcomes": [
+              "wrong",
+              "exact"
+            ]
+          },
+          {
+            "family": "rail",
+            "side": 0,
+            "order": "RSD",
+            "first_exact": null,
+            "prompts": 3,
+            "outcomes": [
+              "format",
+              "format",
+              "format"
+            ]
+          },
+          {
+            "family": "rail",
+            "side": 1,
+            "order": "RSD",
+            "first_exact": null,
+            "prompts": 3,
+            "outcomes": [
+              "format",
+              "format",
+              "format"
+            ]
+          },
+          {
+            "family": "rail",
+            "side": 1,
+            "order": "RDS",
+            "first_exact": 1,
+            "prompts": 1,
+            "outcomes": [
+              "exact"
+            ]
+          },
+          {
+            "family": "stock",
+            "side": 1,
+            "order": "DSR",
+            "first_exact": null,
+            "prompts": 3,
+            "outcomes": [
+              "wrong",
+              "wrong",
+              "wrong"
+            ]
+          },
+          {
+            "family": "stock",
+            "side": 0,
+            "order": "DSR",
+            "first_exact": null,
+            "prompts": 3,
+            "outcomes": [
+              "wrong",
+              "wrong",
+              "wrong"
+            ]
+          },
+          {
+            "family": "meeting",
+            "side": 0,
+            "order": "RDS",
+            "first_exact": 2,
+            "prompts": 2,
+            "outcomes": [
+              "wrong",
+              "exact"
+            ]
+          },
+          {
+            "family": "stock",
+            "side": 0,
+            "order": "RSD",
+            "first_exact": null,
+            "prompts": 3,
+            "outcomes": [
+              "format",
+              "format",
+              "format"
+            ]
+          },
+          {
+            "family": "rail",
+            "side": 1,
+            "order": "DRS",
+            "first_exact": null,
+            "prompts": 3,
+            "outcomes": [
+              "format",
+              "format",
+              "format"
+            ]
+          },
+          {
+            "family": "meeting",
+            "side": 1,
+            "order": "RSD",
+            "first_exact": 1,
+            "prompts": 1,
+            "outcomes": [
+              "exact"
+            ]
+          },
+          {
+            "family": "stock",
+            "side": 1,
+            "order": "RDS",
+            "first_exact": null,
+            "prompts": 3,
+            "outcomes": [
+              "format",
+              "format",
+              "format"
+            ]
+          },
+          {
+            "family": "meeting",
+            "side": 0,
+            "order": "DRS",
+            "first_exact": null,
+            "prompts": 3,
+            "outcomes": [
+              "wrong",
+              "wrong",
+              "wrong"
+            ]
+          },
+          {
+            "family": "rail",
+            "side": 0,
+            "order": "SDR",
+            "first_exact": null,
+            "prompts": 3,
+            "outcomes": [
+              "wrong",
+              "wrong",
+              "wrong"
+            ]
+          },
+          {
+            "family": "meeting",
+            "side": 0,
+            "order": "DSR",
+            "first_exact": null,
+            "prompts": 3,
+            "outcomes": [
+              "format",
+              "wrong",
+              "wrong"
+            ]
+          },
+          {
+            "family": "meeting",
+            "side": 1,
+            "order": "DSR",
+            "first_exact": 2,
+            "prompts": 2,
+            "outcomes": [
+              "format",
+              "exact"
+            ]
+          },
+          {
+            "family": "rail",
+            "side": 0,
+            "order": "RDS",
+            "first_exact": null,
+            "prompts": 3,
+            "outcomes": [
+              "wrong",
+              "format",
+              "format"
+            ]
+          },
+          {
+            "family": "stock",
+            "side": 1,
+            "order": "SRD",
+            "first_exact": null,
+            "prompts": 3,
+            "outcomes": [
+              "format",
+              "format",
+              "format"
+            ]
+          },
+          {
+            "family": "meeting",
+            "side": 0,
+            "order": "SDR",
+            "first_exact": null,
+            "prompts": 3,
+            "outcomes": [
+              "wrong",
+              "wrong",
+              "wrong"
+            ]
+          },
+          {
+            "family": "rail",
+            "side": 1,
+            "order": "SRD",
+            "first_exact": null,
+            "prompts": 3,
+            "outcomes": [
+              "format",
+              "format",
+              "format"
+            ]
+          },
+          {
+            "family": "stock",
+            "side": 0,
+            "order": "DRS",
+            "first_exact": null,
+            "prompts": 3,
+            "outcomes": [
+              "format",
+              "format",
+              "format"
+            ]
+          },
+          {
+            "family": "rail",
+            "side": 0,
+            "order": "SRD",
+            "first_exact": null,
+            "prompts": 3,
+            "outcomes": [
+              "format",
+              "format",
+              "format"
+            ]
+          }
+        ]
+      }
+    },
+    "s44": {
+      "qwen35": {
+        "full": {
+          "exact": 0,
+          "format_errors": 10,
+          "input": 1880,
+          "output": 110,
+          "pairs": 0
+        },
+        "index": {
+          "exact": 1,
+          "format_errors": 8,
+          "input": 1880,
+          "output": 20,
+          "pairs": 0
+        },
+        "id": {
+          "exact": 4,
+          "format_errors": 0,
+          "input": 1830,
+          "output": 30,
+          "pairs": 1
+        }
+      },
+      "gemma4": {
+        "full": {
+          "exact": 4,
+          "format_errors": 0,
+          "input": 1840,
+          "output": 150,
+          "pairs": 1
+        },
+        "index": {
+          "exact": 2,
+          "format_errors": 0,
+          "input": 1850,
+          "output": 20,
+          "pairs": 0
+        },
+        "id": {
+          "exact": 2,
+          "format_errors": 0,
+          "input": 1790,
+          "output": 28,
+          "pairs": 0
+        }
+      }
+    },
+    "s45": {
+      "qwen35": {
+        "by_arm": {
+          "full": {
+            "exact": 10,
+            "format": 30,
+            "input": 6374,
+            "output": 576,
+            "pairs": 5
+          },
+          "id": {
+            "exact": 10,
+            "format": 30,
+            "input": 6214,
+            "output": 321,
+            "pairs": 5
+          }
+        },
+        "by_domain": {
+          "full": {
+            "delivery": {
+              "exact": 2,
+              "total": 8,
+              "format": 6,
+              "pairs": 1
+            },
+            "inventory": {
+              "exact": 2,
+              "total": 8,
+              "format": 6,
+              "pairs": 1
+            },
+            "booking": {
+              "exact": 2,
+              "total": 8,
+              "format": 6,
+              "pairs": 1
+            },
+            "support": {
+              "exact": 2,
+              "total": 8,
+              "format": 6,
+              "pairs": 1
+            },
+            "payments": {
+              "exact": 2,
+              "total": 8,
+              "format": 6,
+              "pairs": 1
+            }
+          },
+          "id": {
+            "delivery": {
+              "exact": 2,
+              "total": 8,
+              "format": 6,
+              "pairs": 1
+            },
+            "inventory": {
+              "exact": 2,
+              "total": 8,
+              "format": 6,
+              "pairs": 1
+            },
+            "booking": {
+              "exact": 2,
+              "total": 8,
+              "format": 6,
+              "pairs": 1
+            },
+            "support": {
+              "exact": 2,
+              "total": 8,
+              "format": 6,
+              "pairs": 1
+            },
+            "payments": {
+              "exact": 2,
+              "total": 8,
+              "format": 6,
+              "pairs": 1
+            }
+          }
+        }
+      },
+      "gemma4": {
+        "by_arm": {
+          "full": {
+            "exact": 4,
+            "format": 36,
+            "input": 6258,
+            "output": 1124,
+            "pairs": 2
+          },
+          "id": {
+            "exact": 30,
+            "format": 1,
+            "input": 6098,
+            "output": 177,
+            "pairs": 14
+          }
+        },
+        "by_domain": {
+          "full": {
+            "delivery": {
+              "exact": 0,
+              "total": 8,
+              "format": 8,
+              "pairs": 0
+            },
+            "inventory": {
+              "exact": 2,
+              "total": 8,
+              "format": 6,
+              "pairs": 1
+            },
+            "booking": {
+              "exact": 2,
+              "total": 8,
+              "format": 6,
+              "pairs": 1
+            },
+            "support": {
+              "exact": 0,
+              "total": 8,
+              "format": 8,
+              "pairs": 0
+            },
+            "payments": {
+              "exact": 0,
+              "total": 8,
+              "format": 8,
+              "pairs": 0
+            }
+          },
+          "id": {
+            "delivery": {
+              "exact": 4,
+              "total": 8,
+              "format": 0,
+              "pairs": 2
+            },
+            "inventory": {
+              "exact": 6,
+              "total": 8,
+              "format": 0,
+              "pairs": 2
+            },
+            "booking": {
+              "exact": 4,
+              "total": 8,
+              "format": 1,
+              "pairs": 2
+            },
+            "support": {
+              "exact": 8,
+              "total": 8,
+              "format": 0,
+              "pairs": 4
+            },
+            "payments": {
+              "exact": 8,
+              "total": 8,
+              "format": 0,
+              "pairs": 4
+            }
+          }
+        }
+      }
+    },
+    "s46": {
+      "qwen35/development": {
+        "english": {
+          "exact": 7,
+          "format": 4,
+          "pairs": 3,
+          "input": 1482,
+          "output": 100,
+          "calls": 16
+        },
+        "named": {
+          "exact": 6,
+          "format": 6,
+          "pairs": 3,
+          "input": 1690,
+          "output": 121,
+          "calls": 16
+        },
+        "ascii": {
+          "exact": 9,
+          "format": 3,
+          "pairs": 4,
+          "input": 1642,
+          "output": 72,
+          "calls": 16
+        },
+        "program": {
+          "exact": 9,
+          "format": 3,
+          "pairs": 3,
+          "input": 1738,
+          "output": 125,
+          "calls": 16
+        }
+      },
+      "qwen35/transfer": {
+        "english": {
+          "exact": 6,
+          "format": 6,
+          "pairs": 2,
+          "input": 1558,
+          "output": 102,
+          "calls": 16
+        },
+        "named": {
+          "exact": 7,
+          "format": 6,
+          "pairs": 3,
+          "input": 1766,
+          "output": 122,
+          "calls": 16
+        },
+        "ascii": {
+          "exact": 7,
+          "format": 6,
+          "pairs": 3,
+          "input": 1718,
+          "output": 95,
+          "calls": 16
+        },
+        "program": {
+          "exact": 7,
+          "format": 4,
+          "pairs": 3,
+          "input": 1814,
+          "output": 90,
+          "calls": 16
+        }
+      },
+      "gemma4/development": {
+        "english": {
+          "exact": 0,
+          "format": 2,
+          "pairs": 0,
+          "input": 1420,
+          "output": 131,
+          "calls": 16
+        },
+        "named": {
+          "exact": 1,
+          "format": 4,
+          "pairs": 0,
+          "input": 1624,
+          "output": 139,
+          "calls": 16
+        },
+        "ascii": {
+          "exact": 1,
+          "format": 0,
+          "pairs": 0,
+          "input": 1580,
+          "output": 140,
+          "calls": 16
+        },
+        "program": {
+          "exact": 3,
+          "format": 4,
+          "pairs": 1,
+          "input": 1704,
+          "output": 138,
+          "calls": 16
+        }
+      },
+      "gemma4/transfer": {
+        "english": {
+          "exact": 0,
+          "format": 2,
+          "pairs": 0,
+          "input": 1498,
+          "output": 148,
+          "calls": 16
+        },
+        "named": {
+          "exact": 3,
+          "format": 2,
+          "pairs": 1,
+          "input": 1702,
+          "output": 131,
+          "calls": 16
+        },
+        "ascii": {
+          "exact": 1,
+          "format": 0,
+          "pairs": 0,
+          "input": 1658,
+          "output": 125,
+          "calls": 16
+        },
+        "program": {
+          "exact": 3,
+          "format": 1,
+          "pairs": 1,
+          "input": 1782,
+          "output": 171,
+          "calls": 16
+        }
+      }
+    }
+  },
+  "text_hashing": "UTF-8 source bytes with CRLF normalized to LF",
+  "inputs": {
+    "paper/manuscript.md": "36ad7fec38c0dd89fa875c5b6a7838bb8b48c3a1559df909f1478509701d8ca0",
+    "paper/metadata.json": "756f20ab1707992c3ad52f6a7f7f67731e7621a5bf543ba4261a87a6aee80cb1",
+    "paper/build.py": "5b232a2009b2a389ee25d490fe70e49e27ddc4f6f6ccbb34ba595bec7ab7e7f9",
+    "docs/figures/syntax-showcase.png": "e637e8dd6016f65aec1b33f3d8d04f183c987661ea0a412962d26d5eefa70b56",
+    "docs/figures/rowref-general.png": "191b0d02436b09fe34a77378d63488aad0dff1bbb36e0c3a65fb8674cfaf52ec",
+    "results/s46-native-input-audit.json": "bf9e95721eb278f07649f6f72b12fa798667e1a743c63c83110c2a41c996dddf",
+    "results/s43-qwen35.jsonl": "eb795a331af6d4e1f5bc0e959522dfba803fde4c922f54eb25ac8b7e42fffc9a",
+    "results/s44-qwen35.jsonl": "bb0c4884c7a997f5a82765d8555035e648f81270e3659603a6fc43fd593d7ad4",
+    "results/s44-id-qwen35.jsonl": "947856ae09db6d19a9c1a5426376da875d007110560bbb39f7808fa4d8745a85",
+    "results/s45-qwen35.jsonl": "a8a7af64f782d5f42e36947e77606bcc8db1f573fc8083bf54ae7d505e1ec455",
+    "results/s46-development-qwen35.jsonl": "5b4bc630f5d3220fa599cf45fb7ec33adfbd41c5159baaff90d99aef267fafc0",
+    "results/s46-transfer-qwen35.jsonl": "fdb74f1cdac319f92ebece0db6fa89c627e551c164661326774c67499464c6cf",
+    "results/s43-gemma4.jsonl": "ed377d45c6c162b761c0c3c50348b6876ae92a7f7a9e690e34a5e3ef934fad70",
+    "results/s44-gemma4.jsonl": "4fa69dff8600515d4d6f6bc4c20e3d7cd661d105493c3d803d36ad8a206d8975",
+    "results/s44-id-gemma4.jsonl": "aad6fb6fa0b9e1dbcd68bcab79e4353811fb236d731bba26c5d616c7e26acea8",
+    "results/s45-gemma4.jsonl": "dc367e6ac172caa9497ce47f1ddc92d787fd6588da1baef74413876b623167f8",
+    "results/s46-development-gemma4.jsonl": "f4c2b482d18dfc4b22cf777022084f834c537c9fffae1ba187df5b944a1ea281",
+    "results/s46-transfer-gemma4.jsonl": "38c79ddb0be2f8a279aaecb69f697525c56e27f93ee5915e456b02d3306ee01a",
+    "experiments/known_answer.py": "0ba35cb2e9c3f7b2d4003225ac77c41bdc20d6a0415121471ec7c59d11af5462",
+    "experiments/organic_live.py": "b6e91a5efa66a4cb2ba4f39f46d8f06478bcddfaafe093408b6b70eeeadb65bb",
+    "experiments/rowref_trial.py": "694c8c83efb526d584042187243ab6adf935507280a6de82477c7b3a14561257",
+    "experiments/rowref_general_trial.py": "6ac09cb33c7264f268675c7f73b85bb3547c848a6274a8c208673c4c8459380c",
+    "experiments/syntax_showcase.py": "71b6694d35b57da7339b355feb0be1815ded3ef138398128b5f01d10c21f1119",
+    "experiments/known-answer-cases.json": "67e7e53d319863f38107f633bcee76c62285f59c81d654cc7378b128d24229a2",
+    "experiments/rowref-general-cases.json": "27007588caf50b76cba8fcfd795f746e61434e002487b1b5ba654e6505692df9",
+    "codec/rowref.py": "57ff378ece2988518c33ff9780bdd39064e03c4a4df05a7c8ab361954369645f",
+    "codec/rail.json": "9d4c75d0eb760c9e2d53eac407d72e1d66e4f5f38990848a256397d4e05d370e"
+  }
+}

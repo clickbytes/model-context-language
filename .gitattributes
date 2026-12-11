@@ -30,6 +30,12 @@ results/s45-*.jsonl text eol=lf
 results/s46-*.jsonl text eol=lf
 results/s46-*.json text eol=lf
 results/syntax-showcase.json text eol=lf
+paper/*.md text eol=lf
+paper/*.py text eol=lf
+paper/*.json text eol=lf
+output/pdf/*.md text eol=lf
+output/pdf/*.json text eol=lf
+output/pdf/*.pdf binary
 results/s3[0-9]-finalists.json text eol=lf
 results/s30-*.events text eol=lf
 results/organic-*.json text eol=lf
